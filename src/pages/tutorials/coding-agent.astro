@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { tutorialFragment } from '../../lib/tutorial';
+import '../../styles/tutorial.css';
+import '../../styles/tutorial-site.css';
+
+const fragment = tutorialFragment();
+const description =
+  'A hands-on tutorial: build a Python coding agent on the OpenAI API that writes files, runs them, and fixes them. Ten short chapters you type yourself.';
+---
+
+<Base title="Build Your Own Coding Agent in Python" description={description} fullBleed>
+  <div class="tutorial" set:html={fragment} />
+  <script is:inline src="/scripts/tutorial.js"></script>
+</Base>

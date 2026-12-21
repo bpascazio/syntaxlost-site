@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Post = CollectionEntry<'blog'>;
+export type TutorialDoc = CollectionEntry<'tutorials'>;
+
+function visible<T extends { data: { draft?: boolean; pubDate: Date } }>(entries: T[]): T[] {
+  const published = import.meta.env.PROD ? entries.filter((entry) => entry.data.draft !== true) : entries;
+  return published.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+
+export async function getPosts(): Promise<Post[]> {
+  return visible(await getCollection('blog'));
+}
+
+export async function getTutorialDocs(): Promise<TutorialDoc[]> {
+  const dir = path.join(process.cwd(), 'src/content/tutorials');
+  const hasMarkdown =
+    fs.existsSync(dir) && fs.readdirSync(dir).some((name) => name.endsWith('.md'));
+  if (!hasMarkdown) return [];
+  return visible(await getCollection('tutorials'));
+}

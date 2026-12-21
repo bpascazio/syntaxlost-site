@@ -1,0 +1,25 @@
+{
+  "name": "syntaxlost",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "predev": "node scripts/sync-downloads.mjs",
+    "prebuild": "node scripts/sync-downloads.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "postbuild": "node scripts/verify-dist.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.14",
+    "@astrojs/sitemap": "^3.6.1",
+    "@fontsource-variable/fraunces": "^5.2.8",
+    "@fontsource-variable/source-serif-4": "^5.2.6",
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "astro": "^5.16.0"
+  }
+}

@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { featuredTutorial } from '../../data/tutorials';
+import { getTutorialDocs } from '../../lib/posts';
+import { formatDate, isoDate } from '../../lib/dates';
+
+const more = await getTutorialDocs();
+const description =
+  'Code-along tutorials from Syntax Lost. Start by building your own coding agent in Python, one short chapter at a time.';
+---
+
+<Base title="Tutorials" description={description}>
+  <header class="page-head">
+    <p class="kicker">Code along</p>
+    <h1>Tutorials</h1>
+    <p class="lede">
+      The hands-on room. Simple examples you build yourself, so the ideas stay in your fingers and the
+      afternoon stays a little bit fun. The essays live on the <a href="/blog/">blog</a>.
+    </p>
+  </header>
+
+  <article class="feature">
+    <p class="card-meta">{featuredTutorial.meta.join(' · ')}</p>
+    <h2>{featuredTutorial.title}</h2>
+    <p>{featuredTutorial.description}</p>
+    <div class="actions">
+      <a class="button" href={featuredTutorial.href}>Start building</a>
+      <a class="button secondary" href={featuredTutorial.download} download>Download the code</a>
+    </div>
+    <ol class="chapter-index">
+      {
+        featuredTutorial.chapters.map((chapter, index) => (
+          <li>
+            <a href={`${featuredTutorial.href}#${chapter.id}`}>
+              <span>{index + 1}</span>
+              {chapter.title}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="chapter-note">
+      Plus three appendices: the finished <code>agent.py</code>, how the code was tested, and a
+      troubleshooting guide. Copy buttons sit on every code block.
+    </p>
+  </article>
+
+  {
+    more.length > 0 && (
+      <section class="more-tutorials">
+        <h2>More to type</h2>
+        <ol class="post-list">
+          {more.map((tutorial) => (
+            <li>
+              <article>
+                <p class="card-meta">
+                  <time datetime={isoDate(tutorial.data.pubDate)}>{formatDate(tutorial.data.pubDate)}</time>
+                  {tutorial.data.draft ? ' · draft' : ''}
+                </p>
+                <h3>
+                  <a href={`/tutorials/${tutorial.id}/`}>{tutorial.data.title}</a>
+                </h3>
+                <p>{tutorial.data.description}</p>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+</Base>

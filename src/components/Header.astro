@@ -1,0 +1,35 @@
+---
+const path = Astro.url.pathname;
+
+function current(href: string) {
+  if (href === '/') return path === '/' ? 'page' : undefined;
+  return path === href || path.startsWith(href) ? 'page' : undefined;
+}
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/tutorials/', label: 'Tutorials' },
+  { href: '/about/', label: 'About' },
+];
+---
+
+<header class="site-header">
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="site-header-inner">
+    <a class="logo" href="/" aria-label="Syntax Lost, home">syntax lost<span class="logo-cursor" aria-hidden="true">_</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={current(link.href)}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+      <span class="when-light">Dark</span>
+      <span class="when-dark">Light</span>
+    </button>
+  </div>
+</header>

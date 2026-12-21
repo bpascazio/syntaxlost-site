@@ -1,0 +1,47 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+import { formatDate, isoDate, readingMinutes } from '../../lib/dates';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingMinutes(post.body ?? '');
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  pubDate={post.data.pubDate}
+>
+  <article class="post">
+    <header class="page-head">
+      <p class="kicker"><a href="/blog/">Blog</a></p>
+      <h1>{post.data.title}</h1>
+      <p class="dateline">
+        <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+        <span aria-hidden="true"> · </span>
+        Bob Pascazio
+        <span aria-hidden="true"> · </span>
+        {minutes} min read
+        {post.data.draft ? ' · draft' : ''}
+      </p>
+    </header>
+    <div class="essay">
+      <Content />
+    </div>
+    <p class="end-links">
+      <a href="/blog/">All notes</a>
+      <a href="/tutorials/coding-agent/">Or go code along</a>
+    </p>
+  </article>
+</Base>

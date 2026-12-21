@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+import { formatDate, isoDate } from '../../lib/dates';
+
+const posts = await getPosts();
+const description =
+  'Essays from Syntax Lost. Reflective notes on AI, coding, and where the work of programming is going.';
+---
+
+<Base title="Blog" description={description}>
+  <header class="page-head">
+    <p class="kicker">Look up</p>
+    <h1>Blog</h1>
+    <p class="lede">
+      The reflective room. Notes on where we are, now that a lot of the typing can be done for us, and
+      on where the work might be going. The code-along lives under
+      <a href="/tutorials/">Tutorials</a>.
+    </p>
+  </header>
+  {
+    posts.length === 0 ? (
+      <p>No notes yet. The chair is still warm.</p>
+    ) : (
+      <ol class="post-list">
+        {posts.map((post) => (
+          <li>
+            <article>
+              <p class="card-meta">
+                <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+                {post.data.draft ? ' · draft' : ''}
+              </p>
+              <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+              <p>{post.data.description}</p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  <p class="room-more"><a href="/rss.xml">Subscribe with RSS</a></p>
+</Base>

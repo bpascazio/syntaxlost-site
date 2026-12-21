@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+
+const description =
+  'About Bob Pascazio and Syntax Lost, a personal site for coding along and thinking about where AI is taking the work.';
+---
+
+<Base title="About" description={description}>
+  <article class="post">
+    <header class="page-head">
+      <p class="kicker">syntaxlost.com</p>
+      <h1>About</h1>
+      <p class="lede">
+        Syntax Lost is my corner of the web, and a kind of coding therapy. You write a small program
+        by hand, remember that you like this, and then think honestly about the tools that now write
+        a lot of it for you.
+      </p>
+    </header>
+    <div class="essay">
+      <h2>Two rooms</h2>
+      <p>
+        The <a href="/tutorials/">tutorials</a> are the code-along. Simple, hands-on examples, short
+        enough to finish, meant to be typed rather than generated. They are how this site asks
+        “where are we?” with fingers on the keys: what it feels like to build a small system once
+        the model can build one too, and why that is still a good afternoon.
+      </p>
+      <p>
+        The <a href="/blog/">blog</a> is the reflective room. Where the work of coding seems to be
+        going. What is still worth knowing deeply when you are the person steering an AI-built
+        system. I want that conversation to stay warm and a little playful. The machines are
+        astonishing. We can still enjoy the work.
+      </p>
+      <p>
+        Computer science did not clock out. Taste, systems, and the habit of looking closely are
+        how you tell a fluent answer from a sound one. This site is a place to practice both the
+        looking and the typing.
+      </p>
+
+      <h2 id="bio">Bob</h2>
+      <aside class="personalize">
+        <p class="personalize-label">For Bob — please personalize</p>
+        <p>
+          Replace the stand-in below with a few sentences in your own voice. What you like working
+          on, what you hope this site becomes, a way for people to reach you. Add a link if you want
+          one. Nothing here should invent an employer, a title, or a credential.
+        </p>
+        <p class="standin-label">Stand-in bio</p>
+        <p>
+          I'm Bob Pascazio, a software developer. I'm interested in AI, the history of programming,
+          and aviation. I started Syntax Lost as a kind of coding therapy: a place to build small
+          examples by hand, and to think about what it feels like when the tools start writing the
+          syntax.
+        </p>
+      </aside>
+
+      <h2>Colophon</h2>
+      <p>
+        Titles are set in Fraunces, reading text in Source Serif 4, and the terminal-ish bits in
+        IBM Plex Mono. The green is phosphor, used sparingly so the pages stay easy on the eyes.
+        The wooden frame on the home page is a nod to the boxes people built around early boards
+        like the Apple I. Light and dark are both welcome, and the choice stays in this browser.
+      </p>
+      <p>
+        The site is static. Essays are Markdown files. The long Python tutorial keeps its chapters,
+        code, and copy buttons, restyled to live here.
+        <a href="/blog/why-syntax-lost/">The welcome note</a> says the rest.
+      </p>
+    </div>
+  </article>
+</Base>

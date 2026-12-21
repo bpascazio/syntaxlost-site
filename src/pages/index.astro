@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Machine from '../components/Machine.astro';
+import { getPosts } from '../lib/posts';
+import { formatDate, isoDate } from '../lib/dates';
+import { featuredTutorial } from '../data/tutorials';
+
+const posts = (await getPosts()).slice(0, 3);
+const description =
+  'Coding therapy from Bob Pascazio: hands-on tutorials you type yourself, and essays on where AI is taking the work of programming.';
+---
+
+<Base title="Syntax Lost" description={description} mainClass="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">syntaxlost.com</p>
+      <h1>Syntax Lost</h1>
+      <p class="tagline">A little coding therapy.</p>
+      <p class="lede">
+        Simple, hands-on examples for understanding where we are — AI abstracting the act of coding —
+        and where we might be going. An excuse to have fun writing code again. The tutorials are the
+        part you type. The blog is the part where you look up.
+      </p>
+      <div class="actions">
+        <a class="button" href={featuredTutorial.href}>Code along</a>
+        <a class="button secondary" href="/blog/why-syntax-lost/">Read the welcome</a>
+      </div>
+    </div>
+    <Machine />
+  </section>
+
+  <section class="rooms" aria-label="Tutorials and the latest notes">
+    <div class="room">
+      <p class="kicker">Code along</p>
+      <h2>Tutorials</h2>
+      <p>Type it yourself. Short examples, built by hand, for the pleasure of the keys and a clearer sense of the tools.</p>
+      <a class="card" href={featuredTutorial.href}>
+        <p class="card-meta">{featuredTutorial.meta.join(' · ')}</p>
+        <h3>{featuredTutorial.title}</h3>
+        <p>{featuredTutorial.description}</p>
+        <span class="card-go">Start the tutorial</span>
+      </a>
+      <p class="room-more"><a href="/tutorials/">All tutorials</a></p>
+    </div>
+    <div class="room">
+      <p class="kicker">Look up</p>
+      <h2>Blog</h2>
+      <p>The reflective room. Notes on where the work of coding is, and where it seems to be headed.</p>
+      {
+        posts.map((post) => (
+          <a class="card" href={`/blog/${post.id}/`}>
+            <p class="card-meta">
+              <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+              {post.data.draft ? ' · draft' : ''}
+            </p>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.description}</p>
+            <span class="card-go">Read the note</span>
+          </a>
+        ))
+      }
+      <p class="room-more"><a href="/blog/">All notes</a></p>
+    </div>
+  </section>
+</Base>

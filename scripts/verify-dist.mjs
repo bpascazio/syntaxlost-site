@@ -1,0 +1,204 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const dist = path.join(root, 'dist');
+const failures = [];
+
+function fail(message) {
+  failures.push(message);
+}
+
+function read(rel) {
+  const file = path.join(dist, rel);
+  if (!fs.existsSync(file)) {
+    fail(`missing ${rel}`);
+    return '';
+  }
+  return fs.readFileSync(file, 'utf8');
+}
+
+function decode(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&hellip;/g, '…')
+    .replace(/&rsquo;|&lsquo;/g, "'")
+    .replace(/&ldquo;|&rdquo;/g, '"')
+    .replace(/&middot;/g, '·')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
+    .replace(/\s+/g, ' ')
+    .replace(/ ([,.;:!?])/g, '$1')
+    .trim();
+}
+
+const pages = [
+  'index.html',
+  'blog/index.html',
+  'blog/why-syntax-lost/index.html',
+  'tutorials/index.html',
+  'tutorials/coding-agent/index.html',
+  'about/index.html',
+  '404.html',
+  'rss.xml',
+];
+
+for (const page of pages) read(page);
+
+for (const asset of [
+  'favicon.svg',
+  'favicon-32.png',
+  'apple-touch-icon.png',
+  'og.png',
+  'robots.txt',
+  'downloads/coding-agent/agent.py',
+  'downloads/coding-agent/requirements.txt',
+  'downloads/coding-agent/coding-agent-tutorial.zip',
+  'scripts/tutorial.js',
+]) {
+  const file = path.join(dist, asset);
+  if (!fs.existsSync(file)) fail(`missing ${asset}`);
+}
+
+for (let n = 1; n <= 8; n += 1) {
+  const name = `ch0${n}_`;
+  const dir = path.join(dist, 'downloads/coding-agent/chapters');
+  const found = fs.existsSync(dir) && fs.readdirSync(dir).some((file) => file.startsWith(name));
+  if (!found) fail(`missing chapter file ${name}`);
+}
+
+const home = read('index.html');
+const blog = read('blog/index.html');
+const post = read('blog/why-syntax-lost/index.html');
+const tutorials = read('tutorials/index.html');
+const about = read('about/index.html');
+const tutorial = read('tutorials/coding-agent/index.html');
+const feed = read('rss.xml');
+
+for (const [name, html] of [
+  ['home', home],
+  ['blog', blog],
+  ['post', post],
+  ['tutorials', tutorials],
+  ['about', about],
+  ['tutorial', tutorial],
+]) {
+  for (const href of ['href="/"', 'href="/blog/"', 'href="/tutorials/"', 'href="/about/"']) {
+    if (!html.includes(href)) fail(`${name} missing nav ${href}`);
+  }
+  if (!html.includes('property="og:title"') || !html.includes('og.png')) fail(`${name} missing Open Graph tags`);
+  if (!html.includes('syntaxlost-theme')) fail(`${name} missing theme script`);
+}
+
+if (!home.includes('A little coding therapy.')) fail('home tagline missing');
+if (!home.includes('Code along')) fail('home tutorial teaser missing');
+if (!home.includes('Why Syntax Lost')) fail('home post teaser missing');
+if (!post.includes('coding therapy')) fail('welcome post missing');
+if (!post.includes('For Bob') && !about.includes('please personalize')) fail('about placeholder missing');
+if (!about.includes('please personalize')) fail('about placeholder missing');
+if (!about.includes("I'm Bob Pascazio")) fail('stand-in bio missing');
+if (!feed.includes('Why Syntax Lost')) fail('RSS missing the welcome post');
+if (!feed.includes('<rss')) fail('RSS is not a feed');
+if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing the tutorial');
+if (!tutorials.includes('coding-agent-tutorial.zip')) fail('tutorials index missing the download');
+
+const ids = [
+  'intro',
+  'ch1',
+  'ch2',
+  'ch3',
+  'ch4',
+  'ch5',
+  'ch6',
+  'ch7',
+  'ch8',
+  'ch9',
+  'ch10',
+  'appendix-a',
+  'appendix-b',
+  'appendix-c',
+];
+for (const id of ids) {
+  if (!tutorial.includes(`id="${id}"`)) fail(`tutorial missing #${id}`);
+}
+const copies = tutorial.match(/class="copy"/g)?.length ?? 0;
+if (copies < 85) fail(`tutorial has ${copies} copy buttons`);
+if (!tutorial.includes('/scripts/tutorial.js')) fail('tutorial copy script missing');
+if (!tutorial.includes('coding-agent-tutorial.zip')) fail('tutorial download missing');
+if (!tutorial.includes('Troubleshooting')) fail('troubleshooting appendix missing');
+if (!tutorial.includes('ModuleNotFoundError')) fail('troubleshooting example missing');
+
+const original = fs.readFileSync(path.join(root, 'vendor/coding-agent-tutorial/index.html'), 'utf8');
+const mainStart = original.indexOf('<main>');
+const mainEnd = original.lastIndexOf('</main>');
+const originalMain = original.slice(mainStart, mainEnd);
+const builtText = decode(tutorial);
+
+function blocks(html, tag) {
+  const re = new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, 'gi');
+  const found = [];
+  for (const match of html.matchAll(re)) {
+    const text = decode(match[1]);
+    if (text.length > 24) found.push(text);
+  }
+  return found;
+}
+
+const pieces = ['p', 'li', 'h1', 'h2', 'h3', 'td', 'pre'].flatMap((tag) => blocks(originalMain, tag));
+const missing = pieces.filter((piece) => !builtText.includes(piece));
+if (missing.length) {
+  fail(`${missing.length} tutorial blocks missing. First: ${missing[0].slice(0, 180)}`);
+}
+if (pieces.length < 80) fail(`only extracted ${pieces.length} tutorial blocks`);
+
+const zip = path.join(dist, 'downloads/coding-agent/coding-agent-tutorial.zip');
+if (fs.existsSync(zip)) {
+  const header = fs.readFileSync(zip).subarray(0, 2).toString();
+  if (header !== 'PK') fail('zip does not look like a zip');
+  if (fs.statSync(zip).size < 40_000) fail('zip is unexpectedly small');
+}
+
+function localTargets(html) {
+  const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+  return hrefs.filter((href) => href.startsWith('/') && !href.startsWith('//'));
+}
+
+function distFile(urlPath) {
+  const clean = urlPath.split('#')[0].split('?')[0].replace(/^\//, '');
+  if (clean === '' || clean.endsWith('/')) return path.join(dist, clean, 'index.html');
+  return path.join(dist, clean);
+}
+
+for (const page of ['index.html', 'blog/index.html', 'blog/why-syntax-lost/index.html', 'tutorials/index.html', 'tutorials/coding-agent/index.html', 'about/index.html']) {
+  const html = read(page);
+  for (const href of [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1])) {
+    if (href.startsWith('#') && href.length > 1 && !html.includes(`id="${href.slice(1)}"`)) {
+      fail(`${page} links to missing ${href}`);
+    }
+  }
+  for (const href of localTargets(html)) {
+    const file = distFile(href);
+    if (!fs.existsSync(file)) {
+      fail(`${page} links to missing ${href}`);
+      continue;
+    }
+    const hash = href.split('#')[1];
+    if (hash && !fs.readFileSync(file, 'utf8').includes(`id="${hash}"`)) {
+      fail(`${page} links to missing #${hash} on ${href}`);
+    }
+  }
+}
+
+if (failures.length) {
+  console.error(failures.map((item) => `- ${item}`).join('\n'));
+  process.exit(1);
+}
+console.log(`verified dist (${pieces.length} tutorial blocks, ${copies} copy buttons)`);

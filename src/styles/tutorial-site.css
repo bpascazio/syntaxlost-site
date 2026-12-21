@@ -1,0 +1,165 @@
+.tutorial {
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+}
+
+.tutorial h1,
+.tutorial h2,
+.tutorial h3 {
+  font-family: var(--display);
+  font-weight: 560;
+}
+
+.tutorial h1 {
+  font-size: clamp(2.15rem, 4vw, 2.95rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.tutorial h2 {
+  flex-wrap: wrap;
+  letter-spacing: -0.025em;
+}
+
+.tutorial h2 .chnum {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .tutorial h2 .chnum {
+  color: #102118;
+}
+
+.tutorial nav.toc {
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  background: var(--bg);
+}
+
+.tutorial .toc .brand {
+  font-family: var(--display);
+  font-weight: 560;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.tutorial .toc .num,
+.tutorial .eyebrow,
+.tutorial .meta,
+.tutorial .cmd-label,
+.tutorial th,
+.tutorial .sep {
+  font-family: var(--mono);
+}
+
+.tutorial details.toc-mobile {
+  top: var(--header-h);
+  z-index: 30;
+}
+
+.tutorial .copy,
+.tutorial .copy.done {
+  font-family: var(--mono);
+}
+
+[data-theme='dark'] .tutorial .copy.done {
+  color: #102118;
+}
+
+.tutorial .downloads {
+  margin: 0.4rem 0 0.2rem;
+  padding: 1rem 1.1rem 1.05rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.tutorial .downloads > p {
+  margin-top: 0;
+}
+
+.tutorial .download-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tutorial .download-links a {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.38rem 0.75rem;
+}
+
+.tutorial .download-links a.primary {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.tutorial .download-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tutorial .download-links a.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tutorial details.filelist {
+  margin-top: 0.85rem;
+}
+
+.tutorial details.filelist > summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--link);
+}
+
+.tutorial .file-columns {
+  list-style: none;
+  margin: 0.55rem 0 0.2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.15rem 1.2rem;
+}
+
+.tutorial .file-columns a {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.tutorial .file-columns code {
+  background: none;
+  padding: 0;
+}
+
+.tutorial footer {
+  font-family: var(--serif);
+}
+
+@media (max-width: 62rem) {
+  html:has(.tutorial) {
+    scroll-padding-top: calc(var(--header-h) + 3.25rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .tutorial .file-columns {
+    grid-template-columns: 1fr;
+  }
+}

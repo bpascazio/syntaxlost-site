@@ -1,0 +1,98 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+  pubDate?: Date;
+  fullBleed?: boolean;
+  mainClass?: string;
+}
+
+const { title, description, ogType = 'website', pubDate, fullBleed = false, mainClass } = Astro.props;
+const fullTitle = title === 'Syntax Lost' ? title : `${title} · Syntax Lost`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og.png', Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ogType === 'article' ? 'BlogPosting' : 'WebSite',
+  name: ogType === 'article' ? undefined : 'Syntax Lost',
+  headline: ogType === 'article' ? title : 'Syntax Lost',
+  url: canonical.href,
+  description,
+  inLanguage: 'en',
+  datePublished: pubDate?.toISOString(),
+  author: { '@type': 'Person', name: 'Bob Pascazio' },
+};
+const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('syntaxlost-theme');
+          var theme =
+            stored ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          if (theme !== 'light' && theme !== 'dark') theme = 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Bob Pascazio" />
+    <meta name="theme-color" content="#f4efe6" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Syntax Lost" href={new URL('/rss.xml', Astro.site)} />
+    <meta property="og:site_name" content="Syntax Lost" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    {pubDate && <meta property="article:published_time" content={pubDate.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <script type="application/ld+json" set:html={json} />
+  </head>
+  <body>
+    <Header />
+    {
+      fullBleed ? (
+        <slot />
+      ) : (
+        <main id="content" class:list={['page', mainClass]} tabindex="-1">
+          <slot />
+        </main>
+      )
+    }
+    <Footer />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

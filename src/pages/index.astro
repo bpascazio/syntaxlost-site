@@ -45,7 +45,7 @@ const description =
     <div class="room">
       <p class="kicker">Thoughts</p>
       <h2>Blog</h2>
-      <p>The reflective room. Notes on where the work of coding is, and where it seems to be headed.</p>
+      <p>My personal thoughts on the AI revolution.</p>
       {
         posts.map((post) => (
           <a class="card" href={`/blog/${post.id}/`}>
@@ -55,11 +55,11 @@ const description =
             </p>
             <h3>{post.data.title}</h3>
             <p>{post.data.description}</p>
-            <span class="card-go">Read the note</span>
+            <span class="card-go">Read the post</span>
           </a>
         ))
       }
-      <p class="room-more"><a href="/blog/">All notes</a></p>
+      <p class="room-more"><a href="/blog/">All posts</a></p>
     </div>
   </section>
 </Base>

@@ -569,6 +569,13 @@ p {
   line-height: 1.75;
 }
 
+.essay img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+}
+
 .essay h2 {
   font-size: 1.7rem;
   margin: 2.2rem 0 0.4rem;

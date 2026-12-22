@@ -21,7 +21,7 @@ def og() -> None:
     draw.rectangle((14, 14, 1185, 615), outline="#c4a06a", width=3)
     draw.text((88, 148), "SYNTAXLOST.COM", font=font("LiberationMono-Regular.ttf", 22), fill="#135c3e")
     draw.text((80, 196), "Syntax Lost", font=font("LiberationSerif-Bold.ttf", 108), fill="#1c1914")
-    draw.text((86, 340), "A little coding therapy.", font=font("LiberationSerif-Italic.ttf", 46), fill="#135c3e")
+    draw.text((86, 340), "A little AI coding therapy.", font=font("LiberationSerif-Italic.ttf", 46), fill="#135c3e")
     draw.text((88, 500), "code along    ·    look up", font=font("LiberationMono-Regular.ttf", 22), fill="#5c564c")
     image.save(PUBLIC / "og.png", optimize=True)
 

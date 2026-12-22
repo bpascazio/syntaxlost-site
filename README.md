@@ -2,7 +2,7 @@
 
 Personal site for Bob Pascazio, built to ship as a static site at [syntaxlost.com](https://syntaxlost.com).
 
-The voice is coding therapy: warm, reflective, and a little playful. Tutorials are the code-along. The blog is where we look up from the keyboard and talk about where AI has taken the work of programming, and where it might be going.
+The voice is AI coding therapy: warm, reflective, and a little playful. Tutorials are the code-along. The blog is where we look up from the keyboard and talk about where AI has taken the work of programming, and where it might be going.
 
 ## Run locally
 

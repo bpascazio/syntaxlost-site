@@ -98,14 +98,14 @@ for (const [name, html] of [
   if (!html.includes('syntaxlost-theme')) fail(`${name} missing theme script`);
 }
 
-if (!home.includes('A little coding therapy.')) fail('home tagline missing');
+if (!home.includes('A little AI coding therapy.')) fail('home tagline missing');
 if (!home.includes('Code along')) fail('home tutorial teaser missing');
-if (!home.includes('Why Syntax Lost')) fail('home post teaser missing');
-if (!post.includes('coding therapy')) fail('welcome post missing');
+if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser missing');
+if (!post.includes('Paradise Lost')) fail('welcome post missing');
 if (!post.includes('For Bob') && !about.includes('please personalize')) fail('about placeholder missing');
 if (!about.includes('please personalize')) fail('about placeholder missing');
 if (!about.includes("I'm Bob Pascazio")) fail('stand-in bio missing');
-if (!feed.includes('Why Syntax Lost')) fail('RSS missing the welcome post');
+if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
 if (!feed.includes('<rss')) fail('RSS is not a feed');
 if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing the tutorial');
 if (!tutorials.includes('coding-agent-tutorial.zip')) fail('tutorials index missing the download');

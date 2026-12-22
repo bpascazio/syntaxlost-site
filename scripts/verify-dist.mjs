@@ -46,6 +46,7 @@ const pages = [
   'blog/why-syntax-lost/index.html',
   'tutorials/index.html',
   'tutorials/coding-agent/index.html',
+  'first-principles/index.html',
   'about/index.html',
   '404.html',
   'rss.xml',
@@ -79,6 +80,7 @@ const home = read('index.html');
 const blog = read('blog/index.html');
 const post = read('blog/why-syntax-lost/index.html');
 const tutorials = read('tutorials/index.html');
+const principles = read('first-principles/index.html');
 const about = read('about/index.html');
 const tutorial = read('tutorials/coding-agent/index.html');
 const feed = read('rss.xml');
@@ -88,10 +90,17 @@ for (const [name, html] of [
   ['blog', blog],
   ['post', post],
   ['tutorials', tutorials],
+  ['first-principles', principles],
   ['about', about],
   ['tutorial', tutorial],
 ]) {
-  for (const href of ['href="/"', 'href="/blog/"', 'href="/tutorials/"', 'href="/about/"']) {
+  for (const href of [
+    'href="/"',
+    'href="/blog/"',
+    'href="/tutorials/"',
+    'href="/first-principles/"',
+    'href="/about/"',
+  ]) {
     if (!html.includes(href)) fail(`${name} missing nav ${href}`);
   }
   if (!html.includes('property="og:title"') || !html.includes('og.png')) fail(`${name} missing Open Graph tags`);
@@ -101,6 +110,9 @@ for (const [name, html] of [
 if (!home.includes('A little AI coding therapy.')) fail('home tagline missing');
 if (!home.includes('Code along')) fail('home tutorial teaser missing');
 if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser missing');
+if (!home.includes('First Principles')) fail('home first principles teaser missing');
+if (!principles.includes('Context window')) fail('first principles missing Context window');
+if (!principles.includes('A model connected to tools')) fail('first principles missing Agent definition');
 if (!post.includes('Paradise Lost')) fail('welcome post missing');
 if (!post.includes('For Bob') && !about.includes('please personalize')) fail('about placeholder missing');
 if (!about.includes('please personalize')) fail('about placeholder missing');
@@ -177,7 +189,15 @@ function distFile(urlPath) {
   return path.join(dist, clean);
 }
 
-for (const page of ['index.html', 'blog/index.html', 'blog/why-syntax-lost/index.html', 'tutorials/index.html', 'tutorials/coding-agent/index.html', 'about/index.html']) {
+for (const page of [
+  'index.html',
+  'blog/index.html',
+  'blog/why-syntax-lost/index.html',
+  'tutorials/index.html',
+  'tutorials/coding-agent/index.html',
+  'first-principles/index.html',
+  'about/index.html',
+]) {
   const html = read(page);
   for (const href of [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1])) {
     if (href.startsWith('#') && href.length > 1 && !html.includes(`id="${href.slice(1)}"`)) {

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { firstPrinciples } from '../../data/first-principles';
+
+const description =
+  'Essential AI vocabulary from Syntax Lost: model, transformer, tokens, attention, agents, and the other first principles behind modern AI.';
+---
+
+<Base title="First Principles" description={description}>
+  <header class="page-head">
+    <p class="kicker">The vocabulary</p>
+    <h1>First Principles</h1>
+    <p class="lede">
+      Ten concrete definitions for the ideas behind modern AI. Short enough to scan, plain enough
+      to keep. The hands-on work lives in the <a href="/tutorials/">tutorials</a>; the longer
+      thinking lives on the <a href="/blog/">blog</a>.
+    </p>
+  </header>
+
+  <section class="term-grid" aria-label="First principles">
+    {
+      firstPrinciples.map((item, index) => (
+        <article class="term-card" id={item.slug}>
+          <p class="card-meta">
+            {String(index + 1).padStart(2, '0')} · {item.term}
+          </p>
+          <h2>{item.term}</h2>
+          <p>{item.definition}</p>
+        </article>
+      ))
+    }
+  </section>
+</Base>

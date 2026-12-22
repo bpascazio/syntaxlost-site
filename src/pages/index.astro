@@ -4,8 +4,10 @@ import Machine from '../components/Machine.astro';
 import { getPosts } from '../lib/posts';
 import { formatDate, isoDate } from '../lib/dates';
 import { featuredTutorial } from '../data/tutorials';
+import { firstPrinciples } from '../data/first-principles';
 
 const posts = (await getPosts()).slice(0, 3);
+const principlePreview = firstPrinciples.slice(0, 3);
 const description =
   'AI coding therapy from Bob Pascazio: hands-on tutorials you type yourself, and essays on where AI is taking the work of programming.';
 ---
@@ -60,5 +62,26 @@ const description =
       }
       <p class="room-more"><a href="/blog/">All posts</a></p>
     </div>
+  </section>
+
+  <section class="principles-preview" aria-label="First principles">
+    <p class="kicker">The vocabulary</p>
+    <h2>First Principles</h2>
+    <p>Ten essential AI ideas, defined plainly — so the tutorials and the essays share a common language.</p>
+    <div class="term-grid term-grid-preview">
+      {
+        principlePreview.map((item, index) => (
+          <a class="term-card" href={`/first-principles/#${item.slug}`}>
+            <p class="card-meta">
+              {String(index + 1).padStart(2, '0')} · {item.term}
+            </p>
+            <h3>{item.term}</h3>
+            <p>{item.definition}</p>
+            <span class="card-go">Read the definition</span>
+          </a>
+        ))
+      }
+    </div>
+    <p class="room-more"><a href="/first-principles/">All first principles</a></p>
   </section>
 </Base>

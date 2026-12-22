@@ -529,6 +529,63 @@ p {
   margin: 0.9rem 0 0;
 }
 
+.principles-preview {
+  margin-top: 2.6rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.principles-preview h2 {
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  margin: 0 0 0.45rem;
+}
+
+.principles-preview > p {
+  color: var(--muted);
+  max-width: 40rem;
+}
+
+.term-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.15rem;
+}
+
+.term-grid-preview {
+  margin-top: 1.1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.term-card {
+  display: block;
+  padding: 1.15rem 1.2rem 1.2rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  scroll-margin-top: 5rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+a.term-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  transform: translateY(-2px);
+}
+
+.term-card h2,
+.term-card h3 {
+  margin: 0.25rem 0 0.4rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  color: var(--fg);
+}
+
+.term-card > p:last-of-type {
+  margin: 0;
+  color: var(--muted);
+}
+
 .post-list {
   list-style: none;
   margin: 0;
@@ -771,7 +828,9 @@ p {
 @media (max-width: 860px) {
   .home .hero,
   .rooms,
-  .chapter-index {
+  .chapter-index,
+  .term-grid,
+  .term-grid-preview {
     grid-template-columns: 1fr;
   }
 
@@ -813,7 +872,12 @@ p {
     transition: none;
   }
 
-  .card:hover {
+  .card:hover,
+  a.term-card:hover {
     transform: none;
+  }
+
+  .term-card {
+    transition: none;
   }
 }

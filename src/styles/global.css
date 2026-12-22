@@ -292,6 +292,14 @@ p {
   margin-bottom: 2rem;
 }
 
+/* Center the reading column on individual blog posts (AI-chat-style layout). */
+.blog-post .page-head,
+.blog-post .essay,
+.blog-post .end-links {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .page-head h1,
 .home .hero h1,
 .post h1 {

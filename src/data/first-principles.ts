@@ -81,6 +81,31 @@ export const firstPrinciples: Principle[] = [
     slug: 'agent',
     definition:
       'A model connected to tools in a loop so it can take actions, read results, and keep working toward a goal.',
+    deepDive: {
+      body: 'A model connected to tools in a loop so it can take actions, read results, and keep working toward a goal. There\'s no single official definition, but most people now agree on three ingredients, summed up in Simon Willison\'s one-liner: "An LLM agent runs tools in a loop to achieve a goal."',
+      bullets: [
+        {
+          lead: 'A goal',
+          text: 'a task to finish, not just a question to answer. Reaching it is what tells the loop to stop.',
+        },
+        {
+          lead: 'Tools',
+          text: 'ways to act on the world, like searching, reading files or running code (see Tool use).',
+        },
+        {
+          lead: 'A loop',
+          text: 'act, look at the result, decide what to do next, and repeat until the goal is met.',
+        },
+        {
+          lead: 'The real test is who decides the next step.',
+          text: 'If your code runs fixed steps, it\'s a workflow. If the model chooses which tool to use and when it\'s done, it\'s an agent. That split comes from Anthropic\'s guide "Building effective agents".',
+        },
+        {
+          lead: 'The older, broader meaning',
+          text: 'the classic AI textbook by Russell and Norvig calls an agent anything that perceives its surroundings and acts on them, which even includes a thermostat. Today\'s "AI agent" is the narrower, model-driven version.',
+        },
+      ],
+    },
   },
 ];
 

@@ -139,6 +139,11 @@ if (!principles.includes('Read more')) fail('first principles missing Model expa
 if (!principles.includes('principle-dialog-model')) fail('first principles missing Model dialog');
 if (!principles.includes('Physically, a model is two things')) fail('first principles missing Model deep dive');
 if (!principles.includes('The model has no memory')) fail('first principles missing Model deep-dive bullets');
+if (!principles.includes('principle-dialog-agent')) fail('first principles missing Agent dialog');
+if (!principles.includes('Simon Willison')) fail('first principles missing Agent deep dive');
+if (!principles.includes('The real test is who decides the next step')) {
+  fail('first principles missing Agent deep-dive bullets');
+}
 if (!post.includes('Paradise Lost')) fail('welcome post missing');
 if (!post.includes('For Bob') && !about.includes('please personalize')) fail('about placeholder missing');
 if (!about.includes('please personalize')) fail('about placeholder missing');

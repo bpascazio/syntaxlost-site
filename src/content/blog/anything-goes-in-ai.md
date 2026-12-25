@@ -4,13 +4,13 @@ description: How language models turn sloppy, typo-filled prompts into meaning�
 pubDate: 2026-12-25
 ---
 
-![Woodcut engraving of a bearded man pushing a water-spilling wheelbarrow toward a startled goose in a sunlit field with a cottage on a hill](/images/anything-goes-in-ai.jpg)
-
 In 1934 Cole Porter wrote “Anything Goes,” a song that looks back on a buttoned-up time when the smallest slip was a scandal, and shrugs that these days, well, anything goes.
 
 The computers I learned on were the opposite of that song. The blinking READY prompt waited patiently, but one wrong character and it turned on you: SYNTAX ERROR. A missing quote, a misspelled PRINT, a comma where a semicolon belonged, and the machine refused to do anything at all. You learned to be exact, because the computer would never meet you halfway.
 
 Now I type into AI chats the way I scribble a note to myself. Misspellings, wrong words, half a sentence, no capital letters, and it understands me anyway. I tried it on the little model from my first tutorial, the half-a-billion-parameter one running on my own laptop. I typed “wat is a sintax eror?? anser in 1 sentance pls” and it came straight back with “A syntax error is a type of programming error that occurs when the structure of a program is incorrect or incomplete.” It ignored my request for one sentence and wrote four, but it knew exactly what I was asking. So how does it work out what I mean?
+
+![Woodcut engraving of a bearded man pushing a water-spilling wheelbarrow toward a startled goose in a sunlit field with a cottage on a hill](/images/anything-goes-in-ai.jpg)
 
 The first thing to know is that nothing breaks. Before a model reads anything, a tokenizer cuts your text into pieces it knows. A word it has seen a lot becomes a single piece, and a misspelled word just becomes smaller pieces. On my laptop, “programming” is one piece, but “progamming” becomes prog, am and ming. “Syntax” is one piece, and “sintax” becomes sint and ax. “Error” is one, and “eror” is er and or. There’s no SYNTAX ERROR waiting at the door. Anything you can type turns into something the model can work with.
 

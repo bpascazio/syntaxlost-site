@@ -115,6 +115,10 @@ for (const [name, html] of [
 }
 
 if (!home.includes('A little AI coding therapy.')) fail('home tagline missing');
+if (!home.includes('home-printing-press-woodcut.jpg')) fail('home missing printing press woodcut');
+if (!fs.existsSync(path.join(dist, 'images/home-printing-press-woodcut.jpg'))) {
+  fail('missing home-printing-press-woodcut.jpg');
+}
 if (!home.includes('Code along')) fail('home tutorial teaser missing');
 if (!home.includes('Download a model, open it up, and talk to it')) fail('home missing Tutorial 1');
 if (!home.includes('/tutorials/download-a-model/')) fail('home missing Tutorial 1 link');

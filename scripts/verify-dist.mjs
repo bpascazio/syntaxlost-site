@@ -44,6 +44,7 @@ const pages = [
   'index.html',
   'blog/index.html',
   'blog/why-syntax-lost/index.html',
+  'blog/anything-goes-in-ai/index.html',
   'tutorials/index.html',
   'tutorials/download-a-model/index.html',
   'tutorials/python-api/index.html',
@@ -124,6 +125,8 @@ if (!home.includes('Build a chatbot that remembers')) fail('home missing Tutoria
 if (!home.includes('Build Your Own Coding Agent in Python')) fail('home missing Tutorial 5');
 if (!home.includes('Connect to a cloud model gateway')) fail('home missing Tutorial 6');
 if (!home.includes('Six short lessons')) fail('home missing six-part teaser');
+if (!home.includes('Anything Goes in AI')) fail('home missing Anything Goes in AI');
+if (!home.includes('/blog/anything-goes-in-ai/')) fail('home missing Anything Goes in AI link');
 if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser missing');
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
 if (!principles.includes('Context window')) fail('first principles missing Context window');
@@ -132,8 +135,16 @@ if (!post.includes('Paradise Lost')) fail('welcome post missing');
 if (!post.includes('For Bob') && !about.includes('please personalize')) fail('about placeholder missing');
 if (!about.includes('please personalize')) fail('about placeholder missing');
 if (!about.includes("I'm Bob Pascazio")) fail('stand-in bio missing');
+if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
 if (!feed.includes('<rss')) fail('RSS is not a feed');
+if (!blog.includes('Anything Goes in AI')) fail('blog index missing Anything Goes in AI');
+if (!blog.includes('Why Did I Create Syntax Lost?')) fail('blog index missing welcome post');
+const anythingGoes = read('blog/anything-goes-in-ai/index.html');
+if (!anythingGoes.includes('anything-goes-in-ai.jpg')) fail('Anything Goes post missing woodcut');
+if (!anythingGoes.includes('wat is a sintax eror??')) fail('Anything Goes post missing illustrative typos');
+if (!anythingGoes.includes('/tutorials/download-a-model/')) fail('Anything Goes post missing tutorial link');
+if (!fs.existsSync(path.join(dist, 'images/anything-goes-in-ai.jpg'))) fail('missing anything-goes-in-ai.jpg');
 if (!tutorials.includes('Download a model, open it up, and talk to it')) fail('tutorials index missing Tutorial 1');
 if (!tutorials.includes('Put your model behind an API')) fail('tutorials index missing Tutorial 2');
 if (!tutorials.includes('Make it fast with llama-server')) fail('tutorials index missing Tutorial 3');
@@ -253,6 +264,7 @@ for (const page of [
   'index.html',
   'blog/index.html',
   'blog/why-syntax-lost/index.html',
+  'blog/anything-goes-in-ai/index.html',
   'tutorials/index.html',
   'tutorials/download-a-model/index.html',
   'tutorials/python-api/index.html',

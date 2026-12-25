@@ -135,6 +135,10 @@ if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser miss
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
 if (!principles.includes('Context window')) fail('first principles missing Context window');
 if (!principles.includes('A model connected to tools')) fail('first principles missing Agent definition');
+if (!principles.includes('Read more')) fail('first principles missing Model expand cue');
+if (!principles.includes('principle-dialog-model')) fail('first principles missing Model dialog');
+if (!principles.includes('Physically, a model is two things')) fail('first principles missing Model deep dive');
+if (!principles.includes('The model has no memory')) fail('first principles missing Model deep-dive bullets');
 if (!post.includes('Paradise Lost')) fail('welcome post missing');
 if (!post.includes('For Bob') && !about.includes('please personalize')) fail('about placeholder missing');
 if (!about.includes('please personalize')) fail('about placeholder missing');

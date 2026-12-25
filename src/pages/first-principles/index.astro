@@ -1,9 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { firstPrinciples } from '../../data/first-principles';
+import { firstPrinciples, highlightConcepts } from '../../data/first-principles';
 
 const description =
   'Essential AI vocabulary from Syntax Lost: model, transformer, tokens, attention, agents, and the other first principles behind modern AI.';
+const withDeepDive = firstPrinciples.filter((item) => item.deepDive);
 ---
 
 <Base title="First Principles" description={description}>
@@ -19,15 +20,64 @@ const description =
 
   <section class="term-grid" aria-label="First principles">
     {
-      firstPrinciples.map((item, index) => (
-        <article class="term-card" id={item.slug}>
-          <p class="card-meta">
-            {String(index + 1).padStart(2, '0')} · {item.term}
-          </p>
-          <h2>{item.term}</h2>
-          <p>{item.definition}</p>
-        </article>
-      ))
+      firstPrinciples.map((item, index) =>
+        item.deepDive ? (
+          <article class="term-card term-card-expandable" id={item.slug}>
+            <button
+              type="button"
+              class="term-card-trigger"
+              data-principle-open={item.slug}
+              aria-haspopup="dialog"
+              aria-controls={`principle-dialog-${item.slug}`}
+            >
+              <p class="card-meta">
+                {String(index + 1).padStart(2, '0')} · {item.term}
+              </p>
+              <h2>{item.term}</h2>
+              <p>{item.definition}</p>
+              <span class="term-more">Read more →</span>
+            </button>
+          </article>
+        ) : (
+          <article class="term-card" id={item.slug}>
+            <p class="card-meta">
+              {String(index + 1).padStart(2, '0')} · {item.term}
+            </p>
+            <h2>{item.term}</h2>
+            <p>{item.definition}</p>
+          </article>
+        ),
+      )
     }
   </section>
+
+  {
+    withDeepDive.map((item) => (
+      <dialog class="principle-dialog" id={`principle-dialog-${item.slug}`} data-principle={item.slug}>
+        <div class="principle-dialog-panel">
+          <button type="button" class="principle-dialog-close" data-principle-close aria-label={`Close ${item.term}`}>
+            ×
+          </button>
+          <p class="kicker">First principle</p>
+          <h2>{item.term}</h2>
+          <div class="principle-dialog-body">
+            <p set:html={highlightConcepts(item.deepDive!.body)} />
+            <ul>
+              {item.deepDive!.bullets.map((bullet) => (
+                <li>
+                  <strong set:html={highlightConcepts(bullet.lead)} />
+                  {' — '}
+                  <span set:html={highlightConcepts(bullet.text)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </dialog>
+    ))
+  }
+
+  <script>
+    import '../../scripts/principle-dialog.ts';
+  </script>
 </Base>

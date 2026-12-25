@@ -1,12 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { featuredTutorial } from '../../data/tutorials';
-import { getTutorialDocs } from '../../lib/posts';
-import { formatDate, isoDate } from '../../lib/dates';
+import { codingAgentTutorial, tutorialSeries } from '../../data/tutorials';
 
-const more = await getTutorialDocs();
 const description =
-  'Code-along tutorials from Syntax Lost. Start by building your own coding agent in Python, one short chapter at a time.';
+  'A four-part code-along sequence from Syntax Lost: download a local model, serve it, call the cloud, then build a coding agent.';
 ---
 
 <Base title="Tutorials" description={description}>
@@ -14,58 +11,61 @@ const description =
     <p class="kicker">Code along</p>
     <h1>Tutorials</h1>
     <p class="lede">
-      The hands-on room. Simple examples you build yourself, so the ideas stay in your fingers and the
-      afternoon stays a little bit fun. The essays live on the <a href="/blog/">blog</a>.
+      Four short lessons in order. Start on your own machine with a real model, then serve it, reach the
+      cloud, and finally build an agent that uses tools. Type it yourself — the essays live on the
+      <a href="/blog/">blog</a>.
     </p>
   </header>
 
-  <article class="feature">
-    <p class="card-meta">{featuredTutorial.meta.join(' · ')}</p>
-    <h2>{featuredTutorial.title}</h2>
-    <p>{featuredTutorial.description}</p>
-    <div class="actions">
-      <a class="button" href={featuredTutorial.href}>Start building</a>
-      <a class="button secondary" href={featuredTutorial.download} download>Download the code</a>
-    </div>
-    <ol class="chapter-index">
-      {
-        featuredTutorial.chapters.map((chapter, index) => (
-          <li>
-            <a href={`${featuredTutorial.href}#${chapter.id}`}>
-              <span>{index + 1}</span>
-              {chapter.title}
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-    <p class="chapter-note">
-      Plus three appendices: the finished <code>agent.py</code>, how the code was tested, and a
-      troubleshooting guide. Copy buttons sit on every code block.
-    </p>
-  </article>
-
-  {
-    more.length > 0 && (
-      <section class="more-tutorials">
-        <h2>More to type</h2>
-        <ol class="post-list">
-          {more.map((tutorial) => (
-            <li>
-              <article>
-                <p class="card-meta">
-                  <time datetime={isoDate(tutorial.data.pubDate)}>{formatDate(tutorial.data.pubDate)}</time>
-                  {tutorial.data.draft ? ' · draft' : ''}
+  <ol class="tutorial-series">
+    {
+      tutorialSeries.map((tutorial) => (
+        <li class:list={['series-item', { soon: tutorial.status === 'coming-soon' }]}>
+          <article>
+            <p class="card-meta">{tutorial.meta.join(' · ')}</p>
+            <h2>
+              <span class="series-num">{tutorial.order}</span>
+              <a href={tutorial.href}>{tutorial.title}</a>
+              {tutorial.status === 'coming-soon' && <span class="soon-badge">Coming soon</span>}
+            </h2>
+            <p>{tutorial.description}</p>
+            <div class="actions">
+              {tutorial.status === 'live' ? (
+                <a class="button" href={tutorial.href}>
+                  {tutorial.order === 1 ? 'Start here' : 'Open tutorial'}
+                </a>
+              ) : (
+                <a class="button secondary" href={tutorial.href}>
+                  Preview
+                </a>
+              )}
+              {tutorial.download && (
+                <a class="button secondary" href={tutorial.download} download>
+                  Download the code
+                </a>
+              )}
+            </div>
+            {tutorial.slug === codingAgentTutorial.slug && tutorial.chapters && (
+              <>
+                <ol class="chapter-index">
+                  {tutorial.chapters.map((chapter, index) => (
+                    <li>
+                      <a href={`${tutorial.href}#${chapter.id}`}>
+                        <span>{index + 1}</span>
+                        {chapter.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+                <p class="chapter-note">
+                  Plus three appendices: the finished <code>agent.py</code>, how the code was tested, and a
+                  troubleshooting guide. Copy buttons sit on every code block.
                 </p>
-                <h3>
-                  <a href={`/tutorials/${tutorial.id}/`}>{tutorial.data.title}</a>
-                </h3>
-                <p>{tutorial.data.description}</p>
-              </article>
-            </li>
-          ))}
-        </ol>
-      </section>
-    )
-  }
+              </>
+            )}
+          </article>
+        </li>
+      ))
+    }
+  </ol>
 </Base>

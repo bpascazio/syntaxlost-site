@@ -107,6 +107,11 @@ export function tutorialFragment(): string {
 
   let html = raw.slice(start, end).trim();
   html = mustReplace(html, '<main>', '<main id="content">');
+  html = mustReplace(
+    html,
+    '<p class="brand">Build Your Own Coding Agent<small>in Python</small></p>',
+    '<p class="brand">Build Your Own Coding Agent<small>Tutorial 4 · in Python</small></p>',
+  );
   html = mustReplace(html, '</header>', `${downloads()}\n</header>`);
   html = linkAppendix(html);
 

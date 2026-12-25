@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Machine from '../components/Machine.astro';
 import { getPosts } from '../lib/posts';
 import { formatDate, isoDate } from '../lib/dates';
-import { featuredTutorial } from '../data/tutorials';
+import { featuredTutorial, tutorialSeries } from '../data/tutorials';
 import { firstPrinciples } from '../data/first-principles';
 
 const posts = (await getPosts()).slice(0, 3);
@@ -34,13 +34,26 @@ const description =
     <div class="room">
       <p class="kicker">Code along</p>
       <h2>Tutorials</h2>
-      <p>Type it yourself. Short examples, built by hand, for the pleasure of the keys and a clearer sense of the tools.</p>
+      <p>Four short lessons. Start with a real model on your laptop, then work up to a coding agent.</p>
       <a class="card" href={featuredTutorial.href}>
         <p class="card-meta">{featuredTutorial.meta.join(' · ')}</p>
         <h3>{featuredTutorial.title}</h3>
         <p>{featuredTutorial.description}</p>
-        <span class="card-go">Start the tutorial</span>
+        <span class="card-go">Start here</span>
       </a>
+      <ol class="series-preview">
+        {
+          tutorialSeries.map((tutorial) => (
+            <li class:list={{ soon: tutorial.status === 'coming-soon' }}>
+              <a href={tutorial.href}>
+                <span class="series-num">{tutorial.order}</span>
+                <span class="series-title">{tutorial.title}</span>
+                {tutorial.status === 'coming-soon' && <span class="soon-badge">Soon</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
       <p class="room-more"><a href="/tutorials/">All tutorials</a></p>
     </div>
     <div class="room">

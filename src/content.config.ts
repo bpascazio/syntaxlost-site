@@ -9,6 +9,11 @@ const postSchema = z.object({
   draft: z.boolean().optional(),
 });
 
+const tutorialSchema = postSchema.extend({
+  order: z.number(),
+  comingSoon: z.boolean().optional(),
+});
+
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: postSchema,
@@ -21,7 +26,7 @@ const hasTutorialMarkdown =
 const tutorials = hasTutorialMarkdown
   ? defineCollection({
       loader: glob({ pattern: '**/*.md', base: tutorialDir }),
-      schema: postSchema,
+      schema: tutorialSchema,
     })
   : undefined;
 

@@ -50,21 +50,25 @@ Write the note in Markdown. First person is the house style.
 
 ## Add a tutorial
 
-Shorter tutorials are Markdown, same shape as a post, in `src/content/tutorials/`. `src/content/tutorials/tiny-shell.md` becomes `/tutorials/tiny-shell/` and shows up on the tutorials index under the featured one.
+The site’s tutorials are a numbered four-part sequence (see `src/data/tutorials.ts`). Shorter lessons are Markdown in `src/content/tutorials/`. `src/content/tutorials/download-a-model.md` becomes `/tutorials/download-a-model/`.
 
 ```markdown
 ---
 title: A tiny shell, badly
 description: Twenty minutes of typing, and a better feel for what a shell is doing.
 pubDate: 2026-12-09
+order: 5
+comingSoon: false
 ---
 
 The lesson goes here. Fence code blocks if you need them.
 ```
 
-Do not use the slug `coding-agent`. That URL belongs to the long Python tutorial.
+- `order` sets the sequence number on the index and homepage.
+- Set `comingSoon: true` for a lightweight placeholder page.
+- Do not use the slug `coding-agent`. That URL belongs to Tutorial 4, the long Python tutorial.
 
-### The coding-agent tutorial
+### The coding-agent tutorial (Tutorial 4)
 
 “Build Your Own Coding Agent in Python” is not a Markdown file. The chapter text, sidebar, code blocks, and copy buttons live in `vendor/coding-agent-tutorial/index.html`. The site wraps that document in the shared header, footer, and theme, and adds download links. All ten chapters and the three appendices are kept.
 
@@ -90,7 +94,7 @@ To change the lesson:
 
 4. Run `npm run build`. Downloads, including the zip, refresh from the vendor folder.
 
-The page template is `src/pages/tutorials/coding-agent.astro`. Download links are added in `src/lib/tutorial.ts`. The featured card and chapter list on the tutorials index come from `src/data/tutorials.ts`.
+The page template is `src/pages/tutorials/coding-agent.astro`. Download links are added in `src/lib/tutorial.ts`. The ordered series, homepage preview, and Tutorial 4 chapter list come from `src/data/tutorials.ts`.
 
 ## Project map
 

@@ -691,6 +691,202 @@ a.term-card:hover {
   font-size: 0.86rem;
 }
 
+.essay table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.3rem 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.essay th,
+.essay td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.essay th {
+  background: var(--code-head);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.essay .code {
+  position: relative;
+  margin: 1.3rem 0;
+  border: 1px solid var(--code-border);
+  border-radius: 0.8rem;
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+.essay .code pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.essay .copy {
+  display: none;
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  font: 600 0.76rem var(--sans);
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--code-border);
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+
+html.js .essay .copy {
+  display: inline-block;
+}
+
+.essay .copy:hover {
+  background: var(--accent-soft);
+}
+
+.essay .copy.done {
+  background: var(--tip-bd);
+  color: #fff;
+  border-color: var(--tip-bd);
+}
+
+.tutorial-series {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 46rem;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.series-item {
+  padding: 1.25rem 1.3rem 1.35rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.series-item.soon {
+  opacity: 0.92;
+  background: color-mix(in srgb, var(--card) 70%, var(--bg));
+}
+
+.series-item h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 0.75rem;
+  margin: 0.35rem 0 0.45rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.series-item h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.series-item h2 a:hover {
+  color: var(--accent);
+}
+
+.series-num {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  min-width: 1.1rem;
+}
+
+.soon-badge {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  padding: 0.18rem 0.45rem;
+}
+
+.series-preview {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.series-preview a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 0.7rem;
+  text-decoration: none;
+  color: var(--fg);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.series-preview li:last-child a {
+  border-bottom: 0;
+}
+
+.series-preview a:hover {
+  color: var(--accent);
+}
+
+.series-preview .series-title {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.series-preview .soon .series-title {
+  color: var(--muted);
+}
+
+.tutorial-series-badge {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tutorial-series-badge a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tutorial-series-badge a:hover {
+  text-decoration: underline;
+}
+
+.coming-soon .essay > p:first-of-type {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
 .end-links {
   display: flex;
   flex-wrap: wrap;

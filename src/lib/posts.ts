@@ -19,5 +19,13 @@ export async function getTutorialDocs(): Promise<TutorialDoc[]> {
   const hasMarkdown =
     fs.existsSync(dir) && fs.readdirSync(dir).some((name) => name.endsWith('.md'));
   if (!hasMarkdown) return [];
-  return visible(await getCollection('tutorials'));
+  const entries = await getCollection('tutorials');
+  const published = import.meta.env.PROD
+    ? entries.filter((entry) => entry.data.draft !== true)
+    : entries;
+  return published.sort((a, b) => {
+    const orderDiff = (a.data.order ?? 0) - (b.data.order ?? 0);
+    if (orderDiff !== 0) return orderDiff;
+    return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+  });
 }

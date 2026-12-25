@@ -45,6 +45,9 @@ const pages = [
   'blog/index.html',
   'blog/why-syntax-lost/index.html',
   'tutorials/index.html',
+  'tutorials/download-a-model/index.html',
+  'tutorials/llama-server/index.html',
+  'tutorials/openrouter/index.html',
   'tutorials/coding-agent/index.html',
   'first-principles/index.html',
   'about/index.html',
@@ -64,6 +67,7 @@ for (const asset of [
   'downloads/coding-agent/requirements.txt',
   'downloads/coding-agent/coding-agent-tutorial.zip',
   'scripts/tutorial.js',
+  'scripts/essay-copy.js',
 ]) {
   const file = path.join(dist, asset);
   if (!fs.existsSync(file)) fail(`missing ${asset}`);
@@ -109,6 +113,11 @@ for (const [name, html] of [
 
 if (!home.includes('A little AI coding therapy.')) fail('home tagline missing');
 if (!home.includes('Code along')) fail('home tutorial teaser missing');
+if (!home.includes('Download a model, open it up, and talk to it')) fail('home missing Tutorial 1');
+if (!home.includes('/tutorials/download-a-model/')) fail('home missing Tutorial 1 link');
+if (!home.includes('Serve your local model with llama-server')) fail('home missing Tutorial 2');
+if (!home.includes('Connect to a cloud model gateway')) fail('home missing Tutorial 3');
+if (!home.includes('Build Your Own Coding Agent in Python')) fail('home missing Tutorial 4');
 if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser missing');
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
 if (!principles.includes('Context window')) fail('first principles missing Context window');
@@ -119,8 +128,25 @@ if (!about.includes('please personalize')) fail('about placeholder missing');
 if (!about.includes("I'm Bob Pascazio")) fail('stand-in bio missing');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
 if (!feed.includes('<rss')) fail('RSS is not a feed');
-if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing the tutorial');
+if (!tutorials.includes('Download a model, open it up, and talk to it')) fail('tutorials index missing Tutorial 1');
+if (!tutorials.includes('Serve your local model with llama-server')) fail('tutorials index missing Tutorial 2');
+if (!tutorials.includes('Connect to a cloud model gateway')) fail('tutorials index missing Tutorial 3');
+if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing Tutorial 4');
+if (!tutorials.includes('Coming soon')) fail('tutorials index missing coming-soon labels');
 if (!tutorials.includes('coding-agent-tutorial.zip')) fail('tutorials index missing the download');
+
+const tutorial1 = read('tutorials/download-a-model/index.html');
+const tutorial2 = read('tutorials/llama-server/index.html');
+const tutorial3 = read('tutorials/openrouter/index.html');
+if (!tutorial1.includes('Jensen Huang')) fail('Tutorial 1 missing Jensen Huang fix');
+if (tutorial1.includes('Jason Huang')) fail('Tutorial 1 still has Jason Huang typo');
+if (tutorial1.includes('DRAFT for Bob')) fail('Tutorial 1 still has draft comment');
+if (!tutorial1.includes('/tutorials/llama-server/')) fail('Tutorial 1 missing Tutorial 2 link');
+if (!tutorial1.includes('essay-copy.js')) fail('Tutorial 1 missing copy script');
+if (!tutorial1.includes('<table')) fail('Tutorial 1 missing tables');
+if (!tutorial2.includes('Coming soon')) fail('Tutorial 2 placeholder missing Coming soon');
+if (!tutorial3.includes('Coming soon')) fail('Tutorial 3 placeholder missing Coming soon');
+if (!tutorial.includes('Tutorial 4')) fail('coding-agent page missing Tutorial 4 label');
 
 const ids = [
   'intro',
@@ -194,6 +220,9 @@ for (const page of [
   'blog/index.html',
   'blog/why-syntax-lost/index.html',
   'tutorials/index.html',
+  'tutorials/download-a-model/index.html',
+  'tutorials/llama-server/index.html',
+  'tutorials/openrouter/index.html',
   'tutorials/coding-agent/index.html',
   'first-principles/index.html',
   'about/index.html',

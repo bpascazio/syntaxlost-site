@@ -14,12 +14,19 @@ export async function getStaticPaths() {
 
 const { tutorial } = Astro.props;
 const { Content } = await render(tutorial);
+const comingSoon = tutorial.data.comingSoon === true;
+const order = tutorial.data.order;
 ---
 
 <Base title={tutorial.data.title} description={tutorial.data.description}>
-  <article class="post">
+  <article class:list={['post', 'tutorial-doc', { 'coming-soon': comingSoon }]}>
     <header class="page-head">
-      <p class="kicker"><a href="/tutorials/">Tutorial</a></p>
+      <p class="kicker">
+        <a href="/tutorials/">Tutorials</a>
+        <span aria-hidden="true"> · </span>
+        Tutorial {order}
+        {comingSoon ? ' · Coming soon' : ''}
+      </p>
       <h1>{tutorial.data.title}</h1>
       <p class="dateline">
         <time datetime={isoDate(tutorial.data.pubDate)}>{formatDate(tutorial.data.pubDate)}</time>
@@ -35,4 +42,5 @@ const { Content } = await render(tutorial);
       <a href="/tutorials/">All tutorials</a>
     </p>
   </article>
+  <script is:inline src="/scripts/essay-copy.js"></script>
 </Base>

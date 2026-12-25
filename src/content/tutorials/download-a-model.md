@@ -606,4 +606,4 @@ This function uses Python's slicing feature (`s[::-1]`) which creates a new stri
 
 
 
-Next: [Tutorial 2](/tutorials/llama-server/) puts the model behind an HTTP API, the same idea as OpenAI's, makes it fast with `llama-server`, and builds a chatbot that remembers the conversation.
+Next: [Tutorial 2](/tutorials/llama-server/) puts the model behind a fast OpenAI-compatible HTTP API with `llama-server`.

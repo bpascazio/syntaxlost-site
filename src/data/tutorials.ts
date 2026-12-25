@@ -36,23 +36,13 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     order: 3,
-    slug: 'openrouter',
-    title: 'Connect to a cloud model gateway (OpenRouter)',
-    description:
-      'Reuse the same OpenAI-compatible client from Tutorial 2, swap only base_url, api_key, and model, and call frontier and open models through OpenRouter with one API key.',
-    href: '/tutorials/openrouter/',
-    status: 'coming-soon',
-    meta: ['Tutorial 3', 'Coming soon'],
-  },
-  {
-    order: 4,
     slug: 'coding-agent',
     title: 'Build Your Own Coding Agent in Python',
     description:
       'Ten short chapters. You write a Python agent that creates files, runs them, reads the errors, and tries again. Every line is yours to type.',
     href: '/tutorials/coding-agent/',
     status: 'live',
-    meta: ['Tutorial 4', '10 chapters', 'Python'],
+    meta: ['Tutorial 3', '10 chapters', 'Python'],
     download: '/downloads/coding-agent/coding-agent-tutorial.zip',
     chapters: [
       { id: 'ch1', title: 'Setup and the first call' },
@@ -67,10 +57,20 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       { id: 'ch10', title: 'Next steps' },
     ],
   },
+  {
+    order: 4,
+    slug: 'openrouter',
+    title: 'Connect to a cloud model gateway (OpenRouter)',
+    description:
+      'Take the coding agent from Tutorial 3 and swap different frontier and open models through OpenRouter — same OpenAI-compatible client, one API key, side-by-side quality, speed, and cost.',
+    href: '/tutorials/openrouter/',
+    status: 'coming-soon',
+    meta: ['Tutorial 4', 'Coming soon'],
+  },
 ];
 
 /** First live tutorial — homepage starting point. */
 export const featuredTutorial = tutorialSeries[0];
 
-/** Long coding-agent tutorial (slot 4). */
-export const codingAgentTutorial = tutorialSeries[3];
+/** Long coding-agent tutorial (slot 3). */
+export const codingAgentTutorial = tutorialSeries[2];

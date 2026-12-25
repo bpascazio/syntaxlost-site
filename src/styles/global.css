@@ -331,7 +331,7 @@ p {
 
 .home .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.78fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 40rem);
   gap: 2.5rem 3.5rem;
   align-items: center;
   padding: 1.2rem 0 2.8rem;
@@ -385,10 +385,14 @@ p {
 
 .machine {
   margin: 0;
+  width: 100%;
+  max-width: 40rem; /* Match .essay / blog reading column */
 }
 
 .hero-woodcut {
   margin: 0;
+  width: 100%;
+  max-width: 40rem;
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: var(--card);
@@ -977,8 +981,9 @@ html.js .essay .copy {
     grid-template-columns: 1fr;
   }
 
-  .machine {
-    max-width: 26rem;
+  .machine,
+  .hero-woodcut {
+    max-width: 40rem;
   }
 
   .site-header-inner {

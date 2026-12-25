@@ -606,4 +606,4 @@ This function uses Python's slicing feature (`s[::-1]`) which creates a new stri
 
 
 
-Next: [Tutorial 2](/tutorials/llama-server/) puts the model behind a fast OpenAI-compatible HTTP API with `llama-server`.
+Next: [Tutorial 2](/tutorials/python-api/) puts the model behind a tiny HTTP API in Python. Then [Tutorial 3](/tutorials/llama-server/) makes that API fast with `llama-server`.

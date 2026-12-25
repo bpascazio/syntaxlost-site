@@ -1,108 +1,17 @@
 ---
-title: Put your model behind an API, then make it fast
-description: Put the model behind an HTTP API — first with a few lines of Python, then with llama-server, a fast server that speaks the real OpenAI format. Same model, same laptop, still free.
+title: Make it fast with llama-server
+description: Swap the tiny Python server for llama-server — a fast OpenAI-compatible local API — and pick the best free open-weight models for your machine’s memory.
 pubDate: 2026-12-25
-order: 2
+order: 3
 ---
 
-**TL;DR:** In [Tutorial 1](/tutorials/download-a-model/) you ran a model by hand. Now we put it behind an HTTP API, the same idea as OpenAI's: first with a few lines of Python, then with `llama-server`, a fast server that speaks the real OpenAI format. Same model, same laptop, still free.
+**TL;DR:** In [Tutorial 2](/tutorials/python-api/) you put the model behind a tiny Python HTTP server. Now we swap that for `llama-server` from llama.cpp: it speaks the real OpenAI format, runs about five times faster on the same laptop, and opens a built-in chat UI in your browser. Then we'll look at the best free open-weight models you can serve locally, as of December 2026. Same idea, still free.
 
-You'll need the `qwen-tutorial` folder from Tutorial 1, with its virtual environment and the downloaded model.
+You'll need the `qwen-tutorial` folder from Tutorial 1. You don't need the Python `server.py` from Tutorial 2 still running — `llama-server` replaces it.
 
 ---
 
-## 1. A tiny HTTP server in Python
-
-This turns the model into a small API you can call with `curl`, the way a coding agent or an app would talk to it. Save it as `server.py` in your `qwen-tutorial` folder:
-
-```python
-import json, torch
-from http.server import HTTPServer, BaseHTTPRequestHandler
-from transformers import AutoTokenizer, AutoModelForCausalLM
-
-name = "Qwen2.5-0.5B-Instruct"
-tok = AutoTokenizer.from_pretrained(name)
-model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32)
-
-class Handler(BaseHTTPRequestHandler):
-    def do_POST(self):
-        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-        text = tok.apply_chat_template([{"role": "user", "content": body["prompt"]}],
-                                       tokenize=False, add_generation_prompt=True)
-        ids = tok(text, return_tensors="pt").input_ids
-        with torch.no_grad():
-            out = model.generate(ids, max_new_tokens=body.get("max_new_tokens", 200),
-                                 do_sample=False)
-        reply = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
-        data = json.dumps({"response": reply, "prompt_tokens": ids.shape[1],
-                           "new_tokens": out.shape[1] - ids.shape[1]}).encode()
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.end_headers()
-        self.wfile.write(data)
-
-print("Listening on http://localhost:8000")
-HTTPServer(("localhost", 8000), Handler).serve_forever()
-```
-
-Start it with `python server.py`, then in another terminal, send it a question:
-
-```bash
-curl -s -X POST http://localhost:8000 -H 'Content-Type: application/json' \
-  -d '{"prompt": "Explain what model weights are, in two sentences."}'
-```
-
-It answers:
-
-```
-{"response": "Model weights represent the parameters and coefficients used to train a machine learning model, which are crucial for understanding how well the model is performing on a specific task or dataset.", "prompt_tokens": 40, "new_tokens": 34}
-```
-
-Try another:
-
-```bash
-curl -s -X POST http://localhost:8000 -H 'Content-Type: application/json' \
-  -d '{"prompt": "Write a haiku about debugging."}'
-```
-
-```
-{"response": "Debugging through code,\nErrors and bugs abound,\nFixing each one.", "prompt_tokens": 36, "new_tokens": 16}
-```
-
-The first reply came back in about a second. You now have a model running on your own machine, answering over HTTP.
-
-### How fast is it?
-
-`curl` can time itself. Add `-w '\nTook %{time_total} seconds\n'` to the command, and curl prints how long the request took once the reply arrives:
-
-```bash
-curl -s -w '\nTook %{time_total} seconds\n' -X POST http://localhost:8000 -H 'Content-Type: application/json' \
-  -d '{"prompt": "Write a haiku about debugging."}'
-```
-
-```
-{"response": "Debugging through code,\nErrors and bugs abound,\nFixing each one.", "prompt_tokens": 36, "new_tokens": 16}
-Took 0.509985 seconds
-```
-
-Divide the tokens the model wrote by that time and you get **tokens per second**, the speed number people quote for models. Here it's 16 ÷ 0.51, about 31.
-
-## 2. This is the OpenAI API in miniature
-
-When an app uses OpenAI's models (or Claude, or Gemini), it does what our `curl` did: it sends a request over HTTP and gets JSON back. The details differ, but OpenAI's version looks like this:
-
-```
-POST https://api.openai.com/v1/chat/completions
-{"model": "...", "messages": [{"role": "user", "content": "What is a syntax error?"}]}
-```
-
-The parts line up with what you've built:
-
-- **`messages`** carry roles like `system`, `user` and `assistant`. They get turned into a chat template like the one in Tutorial 1, step 4, with the same labels you saw printed in step 6.
-- **The reply** comes back with a `usage` section counting `prompt_tokens` and `completion_tokens`, just like our server's `prompt_tokens` and `new_tokens`. That's how these APIs charge you: per token. Yours is free.
-- **What the big services add** is everything around the loop: API keys, much bigger models running on GPUs, many users at once, and streaming, which sends each token as soon as it's picked instead of waiting for the whole answer.
-
-## 3. Make it fast with llama-server
+## 1. Make it fast with llama-server
 
 Python is great for looking inside a model, but it's slow. `llama-server`, from the llama.cpp project, is a fast local server that speaks the real OpenAI format. It needs the model packed into a single file in its own format, called GGUF, which it downloads from Hugging Face.
 
@@ -143,4 +52,62 @@ Took 0.403892 seconds
 
 That reply, 62 tokens, took about 0.4 seconds on a Mac's CPU. `llama-server` also measures itself: every reply ends with a `timings` section. For the same haiku as before, it showed `"predicted_per_second": 145.3`, its writing speed, almost five times the Python server's 31 tokens per second, and `"prompt_per_second": 1051.0`, how fast it read the prompt.
 
-Next: [Tutorial 3](/tutorials/chat-with-memory/) uses this server to build a chatbot that remembers the conversation, a tiny version of ChatGPT.
+`llama-server` also ships with a built-in browser chat UI. With the server running, open [http://localhost:8080](http://localhost:8080) in your browser and you can chat without writing any more code.
+
+## 2. Best free models to serve locally with llama-server
+
+The 0.5B model is a good teacher: small enough to download in minutes and open by hand. For daily chat and coding you'll want something larger. Everything below is free and open-weight, served the same way with `llama-server -hf ...`. Sizes and picks are as of December 2026; local leaderboards move fast, so treat this as a starting map, not a forever list.
+
+### How to pick a model for your machine
+
+Three practical rules:
+
+1. **Quantization (`Q4_K_M` vs `Q8_0`).** GGUF files store each weight in fewer bits than the original training format. `Q8_0` is about 8 bits per weight — close to the full-precision file from Tutorial 1, and what we used above for the tiny starter. `Q4_K_M` averages about 4.9 bits per weight: roughly half the file size of `Q8_0`, with only a small quality drop for most chat and coding work. It's the sweet-spot default. If you omit the tag on `llama-server -hf <repo>`, llama.cpp picks `Q4_K_M` for you.
+
+2. **RAM headroom.** The GGUF file size is not the whole story. Leave about 20–25% of your RAM (or GPU VRAM) free above the file size for the context window — the KV cache that grows as the conversation lengthens — and for the operating system. A 7 GB file on an 8 GB machine will load and then starve; the same file on 12–16 GB is comfortable.
+
+3. **Dense vs. Mixture-of-Experts (MoE).** A dense 27B model uses all ~27 billion weights on every token. An MoE name like `30B-A3B` means about 30 billion weights sit in RAM, but only about 3 billion are activated for each token. You pay the memory cost of the big model and get much of the speed of a small one — useful when you want more knowledge without waiting forever.
+
+### Picks by machine memory (December 2026)
+
+| Machine | Model | Approx. size | Notes |
+|---|---|---|---|
+| Any laptop / 8 GB RAM | **Qwen2.5-0.5B-Instruct** | ~676 MB (`Q8_0`) | Tiny starter from Tutorial 1. Runs anywhere. |
+| Any laptop / 8 GB RAM | **Qwen3.5-4B** | ~3.0 GB (`Q4_K_M`) | Big leap over 0.5B: 256K context, strong chat & coding, tool calling, optional thinking mode. Fits comfortably on 8 GB. |
+| 16 GB Mac / 12–16 GB GPU | **Gemma 4 12B** | ~7.2 GB (4-bit QAT) | Google's late-2026 standout for this memory band: crisp writing, solid coding. |
+| 16 GB Mac / 12–16 GB GPU | **Phi-4 14B** | ~9.1 GB | Microsoft's compact reasoning and coding model. |
+| 16 GB Mac / 12–16 GB GPU | **gpt-oss-20b** | ~14–15 GB (`Q4_K_M`) | OpenAI's open-weight 20B with tool calling; fits 16 GB if you leave less headroom for long context. |
+| 32 GB Mac / 24 GB GPU | **Qwen3.8-27B** | ~17.4 GB (`Q4_K_M`) | Top late-2026 single-GPU / 32 GB Mac pick for coding, reasoning, and tool calling. Apache 2.0. |
+| 32 GB Mac / 24 GB GPU | **Qwen3-Coder 30B-A3B** | ~17–19 GB (`Q4_K_M`) | MoE coder (30.5B total, ~3.3B active per token). Faster than a dense 27B; built for agent tool calling. Apache 2.0. |
+| 32 GB Mac / 24 GB GPU | **Devstral Small 2 (24B)** | ~14–15 GB | Mistral's agentic coding model for multi-file edits. Apache 2.0. |
+| 64 GB Mac / 48 GB+ workstation | **Qwen4-35B-A3B** | ~35–37 GB (4-bit) | MoE with up to 1M context. Apache 2.0. |
+
+### Concrete commands
+
+Same port, same API — only the `-hf` tag changes. Start the tiny starter (what you already ran above):
+
+```bash
+llama-server -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080
+```
+
+For an everyday 8–16 GB laptop, step up to Qwen3.5-4B:
+
+```bash
+llama-server -hf bartowski/Qwen_Qwen3.5-4B-GGUF:Q4_K_M --port 8080
+```
+
+For a 32 GB Mac or 24 GB GPU, try the dense coding pick or the MoE coder:
+
+```bash
+llama-server -hf bartowski/Qwen3.8-27B-GGUF:Q4_K_M --port 8080
+```
+
+```bash
+llama-server -hf unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:Q4_K_M --port 8080
+```
+
+Because the HTTP API on `http://localhost:8080` stays identical, every script in [Tutorials 4](/tutorials/chat-with-memory/) and [5](/tutorials/coding-agent/) works unchanged with any of these models. You swap the server command, not the Python.
+
+> **Leaderboards move.** These picks are dated December 2026. Check Hugging Face's GGUF search and a current local-LLM leaderboard before you download a multi-gigabyte file, in case a newer release has taken the crown for your memory band.
+
+Next: [Tutorial 4](/tutorials/chat-with-memory/) uses this server to build a chatbot that remembers the conversation, a tiny version of ChatGPT.

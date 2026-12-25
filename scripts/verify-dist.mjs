@@ -46,6 +46,7 @@ const pages = [
   'blog/why-syntax-lost/index.html',
   'tutorials/index.html',
   'tutorials/download-a-model/index.html',
+  'tutorials/python-api/index.html',
   'tutorials/llama-server/index.html',
   'tutorials/chat-with-memory/index.html',
   'tutorials/coding-agent/index.html',
@@ -116,11 +117,13 @@ if (!home.includes('A little AI coding therapy.')) fail('home tagline missing');
 if (!home.includes('Code along')) fail('home tutorial teaser missing');
 if (!home.includes('Download a model, open it up, and talk to it')) fail('home missing Tutorial 1');
 if (!home.includes('/tutorials/download-a-model/')) fail('home missing Tutorial 1 link');
-if (!home.includes('Put your model behind an API, then make it fast')) fail('home missing Tutorial 2');
-if (!home.includes('Build a chatbot that remembers')) fail('home missing Tutorial 3');
-if (!home.includes('Build Your Own Coding Agent in Python')) fail('home missing Tutorial 4');
-if (!home.includes('Connect to a cloud model gateway')) fail('home missing Tutorial 5');
-if (!home.includes('Five short lessons')) fail('home missing five-part teaser');
+if (!home.includes('Put your model behind an API')) fail('home missing Tutorial 2');
+if (!home.includes('/tutorials/python-api/')) fail('home missing Tutorial 2 link');
+if (!home.includes('Make it fast with llama-server')) fail('home missing Tutorial 3');
+if (!home.includes('Build a chatbot that remembers')) fail('home missing Tutorial 4');
+if (!home.includes('Build Your Own Coding Agent in Python')) fail('home missing Tutorial 5');
+if (!home.includes('Connect to a cloud model gateway')) fail('home missing Tutorial 6');
+if (!home.includes('Six short lessons')) fail('home missing six-part teaser');
 if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser missing');
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
 if (!principles.includes('Context window')) fail('first principles missing Context window');
@@ -132,47 +135,52 @@ if (!about.includes("I'm Bob Pascazio")) fail('stand-in bio missing');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
 if (!feed.includes('<rss')) fail('RSS is not a feed');
 if (!tutorials.includes('Download a model, open it up, and talk to it')) fail('tutorials index missing Tutorial 1');
-if (!tutorials.includes('Put your model behind an API, then make it fast')) fail('tutorials index missing Tutorial 2');
-if (!tutorials.includes('Build a chatbot that remembers')) fail('tutorials index missing Tutorial 3');
-if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing Tutorial 4');
-if (!tutorials.includes('Connect to a cloud model gateway')) fail('tutorials index missing Tutorial 5');
+if (!tutorials.includes('Put your model behind an API')) fail('tutorials index missing Tutorial 2');
+if (!tutorials.includes('Make it fast with llama-server')) fail('tutorials index missing Tutorial 3');
+if (!tutorials.includes('Build a chatbot that remembers')) fail('tutorials index missing Tutorial 4');
+if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing Tutorial 5');
+if (!tutorials.includes('Connect to a cloud model gateway')) fail('tutorials index missing Tutorial 6');
 if (!tutorials.includes('Coming soon')) fail('tutorials index missing coming-soon labels');
 if (!tutorials.includes('coding-agent-tutorial.zip')) fail('tutorials index missing the download');
 if (!tutorials.includes('Tutorial 2 · HTTP API')) fail('tutorials index missing Tutorial 2 live badge');
-if (!tutorials.includes('Tutorial 3 · Chatbot')) fail('tutorials index missing Tutorial 3 live badge');
-if (!tutorials.includes('Tutorial 4 · 10 chapters')) fail('tutorials index missing Tutorial 4 badge');
-if (!tutorials.includes('Tutorial 5 · Coming soon')) fail('tutorials index missing Tutorial 5 badge');
-if ((tutorials.match(/Coming soon/g) || []).length < 1) fail('tutorials index should still mark Tutorial 5 coming soon');
-if (!tutorials.includes('Five short lessons')) fail('tutorials index missing five-part lede');
+if (!tutorials.includes('Tutorial 3 · llama-server')) fail('tutorials index missing Tutorial 3 live badge');
+if (!tutorials.includes('Tutorial 4 · Chatbot')) fail('tutorials index missing Tutorial 4 live badge');
+if (!tutorials.includes('Tutorial 5 · 10 chapters')) fail('tutorials index missing Tutorial 5 badge');
+if (!tutorials.includes('Tutorial 6 · Coming soon')) fail('tutorials index missing Tutorial 6 badge');
+if (!tutorials.includes('Six short lessons')) fail('tutorials index missing six-part lede');
 
 const tutorial1 = read('tutorials/download-a-model/index.html');
-const tutorial2 = read('tutorials/llama-server/index.html');
-const tutorial3 = read('tutorials/chat-with-memory/index.html');
-const tutorial5 = read('tutorials/openrouter/index.html');
+const tutorial2 = read('tutorials/python-api/index.html');
+const tutorial3 = read('tutorials/llama-server/index.html');
+const tutorial4 = read('tutorials/chat-with-memory/index.html');
+const tutorial6 = read('tutorials/openrouter/index.html');
 if (!tutorial1.includes('Jensen Huang')) fail('Tutorial 1 missing Jensen Huang fix');
 if (tutorial1.includes('Jason Huang')) fail('Tutorial 1 still has Jason Huang typo');
 if (tutorial1.includes('DRAFT for Bob')) fail('Tutorial 1 still has draft comment');
-if (!tutorial1.includes('/tutorials/llama-server/')) fail('Tutorial 1 missing Tutorial 2 link');
-if (tutorial1.includes('builds a chatbot that remembers')) fail('Tutorial 1 Next line still mentions chatbot memory');
+if (!tutorial1.includes('/tutorials/python-api/')) fail('Tutorial 1 missing Tutorial 2 link');
+if (!tutorial1.includes('/tutorials/llama-server/')) fail('Tutorial 1 missing Tutorial 3 link');
 if (!tutorial1.includes('essay-copy.js')) fail('Tutorial 1 missing copy script');
 if (!tutorial1.includes('<table')) fail('Tutorial 1 missing tables');
-if (tutorial2.includes('DRAFT for Bob')) fail('Tutorial 2 still has draft comment');
-if (tutorial2.includes('Coming soon')) fail('Tutorial 2 should be live, not coming soon');
-if (!tutorial2.includes('/tutorials/download-a-model/')) fail('Tutorial 2 missing Tutorial 1 link');
-if (!tutorial2.includes('/tutorials/chat-with-memory/')) fail('Tutorial 2 missing Tutorial 3 link');
+if (!tutorial2.includes('server.py')) fail('Tutorial 2 missing server.py');
+if (!tutorial2.includes('/tutorials/llama-server/')) fail('Tutorial 2 missing Tutorial 3 Next link');
 if (!tutorial2.includes('essay-copy.js')) fail('Tutorial 2 missing copy script');
-if (!tutorial2.includes('llama-server')) fail('Tutorial 2 missing llama-server content');
-if (tutorial3.includes('DRAFT for Bob')) fail('Tutorial 3 still has draft comment');
-if (tutorial3.includes('Coming soon')) fail('Tutorial 3 should be live, not coming soon');
-if (!tutorial3.includes('/tutorials/llama-server/')) fail('Tutorial 3 missing Tutorial 2 link');
-if (!tutorial3.includes('/tutorials/download-a-model/')) fail('Tutorial 3 missing Tutorial 1 link');
-if (!tutorial3.includes('/tutorials/coding-agent/')) fail('Tutorial 3 missing coding-agent Next link');
+if (tutorial2.includes('Coming soon')) fail('Tutorial 2 should be live, not coming soon');
+if (!tutorial3.includes('llama-server')) fail('Tutorial 3 missing llama-server content');
+if (!tutorial3.includes('Q4_K_M')) fail('Tutorial 3 missing quantization guidance');
+if (!tutorial3.includes('Qwen3.5-4B')) fail('Tutorial 3 missing local model picks');
+if (!tutorial3.includes('localhost:8080')) fail('Tutorial 3 missing browser UI note');
+if (!tutorial3.includes('/tutorials/chat-with-memory/')) fail('Tutorial 3 missing Tutorial 4 Next link');
 if (!tutorial3.includes('essay-copy.js')) fail('Tutorial 3 missing copy script');
-if (!tutorial3.includes('chatbot.py')) fail('Tutorial 3 missing chatbot.py');
-if (!tutorial5.includes('Coming soon')) fail('Tutorial 5 placeholder missing Coming soon');
-if (!tutorial5.includes('Tutorial 4')) fail('Tutorial 5 should reference the coding agent as Tutorial 4');
-if (!tutorial.includes('Tutorial 4')) fail('coding-agent page missing Tutorial 4 label');
-if (tutorial.includes('Tutorial 3 · in Python')) fail('coding-agent page still labeled Tutorial 3');
+if (tutorial3.includes('Coming soon')) fail('Tutorial 3 should be live, not coming soon');
+if (!tutorial4.includes('chatbot.py')) fail('Tutorial 4 missing chatbot.py');
+if (!tutorial4.includes('/tutorials/llama-server/')) fail('Tutorial 4 missing Tutorial 3 link');
+if (!tutorial4.includes('/tutorials/python-api/')) fail('Tutorial 4 missing Tutorial 2 messages link');
+if (!tutorial4.includes('/tutorials/coding-agent/')) fail('Tutorial 4 missing coding-agent Next link');
+if (!tutorial4.includes('essay-copy.js')) fail('Tutorial 4 missing copy script');
+if (!tutorial6.includes('Coming soon')) fail('Tutorial 6 placeholder missing Coming soon');
+if (!tutorial6.includes('Tutorial 5')) fail('Tutorial 6 should reference the coding agent as Tutorial 5');
+if (!tutorial.includes('Tutorial 5')) fail('coding-agent page missing Tutorial 5 label');
+if (tutorial.includes('Tutorial 4 · in Python')) fail('coding-agent page still labeled Tutorial 4');
 
 const ids = [
   'intro',
@@ -247,6 +255,7 @@ for (const page of [
   'blog/why-syntax-lost/index.html',
   'tutorials/index.html',
   'tutorials/download-a-model/index.html',
+  'tutorials/python-api/index.html',
   'tutorials/llama-server/index.html',
   'tutorials/chat-with-memory/index.html',
   'tutorials/coding-agent/index.html',

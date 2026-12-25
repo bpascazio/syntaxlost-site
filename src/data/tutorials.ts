@@ -12,7 +12,7 @@ export type TutorialSeriesItem = {
   chapters?: Array<{ id: string; title: string }>;
 };
 
-/** Ordered 5-part tutorial sequence for the index and homepage. */
+/** Ordered 6-part tutorial sequence for the index and homepage. */
 export const tutorialSeries: TutorialSeriesItem[] = [
   {
     order: 1,
@@ -26,33 +26,43 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     order: 2,
-    slug: 'llama-server',
-    title: 'Put your model behind an API, then make it fast',
+    slug: 'python-api',
+    title: 'Put your model behind an API',
     description:
-      'Put the model behind an HTTP API — first with a few lines of Python, then with llama-server, a fast server that speaks the real OpenAI format. Same model, same laptop, still free.',
-    href: '/tutorials/llama-server/',
+      'Put the model behind a tiny HTTP API in Python — the same idea as OpenAI’s — so a coding agent or an app can call it with curl. Same model, same laptop, still free.',
+    href: '/tutorials/python-api/',
     status: 'live',
-    meta: ['Tutorial 2', 'HTTP API', 'llama-server'],
+    meta: ['Tutorial 2', 'HTTP API', 'Python'],
   },
   {
     order: 3,
+    slug: 'llama-server',
+    title: 'Make it fast with llama-server',
+    description:
+      'Swap the tiny Python server for llama-server — a fast OpenAI-compatible local API — and pick the best free open-weight models for your machine’s memory.',
+    href: '/tutorials/llama-server/',
+    status: 'live',
+    meta: ['Tutorial 3', 'llama-server', 'Local models'],
+  },
+  {
+    order: 4,
     slug: 'chat-with-memory',
     title: 'Build a chatbot that remembers',
     description:
       'Build a command-line chatbot that talks to local llama-server and remembers the conversation — and see where that memory really lives.',
     href: '/tutorials/chat-with-memory/',
     status: 'live',
-    meta: ['Tutorial 3', 'Chatbot', 'Memory'],
+    meta: ['Tutorial 4', 'Chatbot', 'Memory'],
   },
   {
-    order: 4,
+    order: 5,
     slug: 'coding-agent',
     title: 'Build Your Own Coding Agent in Python',
     description:
       'Ten short chapters. You write a Python agent that creates files, runs them, reads the errors, and tries again. Every line is yours to type.',
     href: '/tutorials/coding-agent/',
     status: 'live',
-    meta: ['Tutorial 4', '10 chapters', 'Python'],
+    meta: ['Tutorial 5', '10 chapters', 'Python'],
     download: '/downloads/coding-agent/coding-agent-tutorial.zip',
     chapters: [
       { id: 'ch1', title: 'Setup and the first call' },
@@ -68,19 +78,19 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     ],
   },
   {
-    order: 5,
+    order: 6,
     slug: 'openrouter',
     title: 'Connect to a cloud model gateway (OpenRouter)',
     description:
-      'Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your Tutorial 4 coding agent.',
+      'Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your Tutorial 5 coding agent.',
     href: '/tutorials/openrouter/',
     status: 'coming-soon',
-    meta: ['Tutorial 5', 'Coming soon'],
+    meta: ['Tutorial 6', 'Coming soon'],
   },
 ];
 
 /** First live tutorial — homepage starting point. */
 export const featuredTutorial = tutorialSeries[0];
 
-/** Long coding-agent tutorial (slot 4). */
-export const codingAgentTutorial = tutorialSeries[3];
+/** Long coding-agent tutorial (slot 5). */
+export const codingAgentTutorial = tutorialSeries[4];

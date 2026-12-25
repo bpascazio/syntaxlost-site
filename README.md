@@ -50,7 +50,7 @@ Write the note in Markdown. First person is the house style.
 
 ## Add a tutorial
 
-The site’s tutorials are a numbered five-part sequence (see `src/data/tutorials.ts`). Shorter lessons are Markdown in `src/content/tutorials/`. `src/content/tutorials/download-a-model.md` becomes `/tutorials/download-a-model/`.
+The site’s tutorials are a numbered six-part sequence (see `src/data/tutorials.ts`). Shorter lessons are Markdown in `src/content/tutorials/`. `src/content/tutorials/download-a-model.md` becomes `/tutorials/download-a-model/`.
 
 ```markdown
 ---
@@ -66,9 +66,9 @@ The lesson goes here. Fence code blocks if you need them.
 
 - `order` sets the sequence number on the index and homepage.
 - Set `comingSoon: true` for a lightweight placeholder page.
-- Do not use the slug `coding-agent`. That URL belongs to Tutorial 4, the long Python tutorial.
+- Do not use the slug `coding-agent`. That URL belongs to Tutorial 5, the long Python tutorial.
 
-### The coding-agent tutorial (Tutorial 4)
+### The coding-agent tutorial (Tutorial 5)
 
 “Build Your Own Coding Agent in Python” is not a Markdown file. The chapter text, sidebar, code blocks, and copy buttons live in `vendor/coding-agent-tutorial/index.html`. The site wraps that document in the shared header, footer, and theme, and adds download links. All ten chapters and the three appendices are kept.
 
@@ -94,7 +94,7 @@ To change the lesson:
 
 4. Run `npm run build`. Downloads, including the zip, refresh from the vendor folder.
 
-The page template is `src/pages/tutorials/coding-agent.astro`. Download links are added in `src/lib/tutorial.ts`. The ordered series, homepage preview, and Tutorial 4 chapter list come from `src/data/tutorials.ts`.
+The page template is `src/pages/tutorials/coding-agent.astro`. Download links are added in `src/lib/tutorial.ts`. The ordered series, homepage preview, and Tutorial 5 chapter list come from `src/data/tutorials.ts`.
 
 ## Project map
 

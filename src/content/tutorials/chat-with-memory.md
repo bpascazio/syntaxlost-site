@@ -2,12 +2,12 @@
 title: Build a chatbot that remembers
 description: Build a command-line chatbot that talks to local llama-server and remembers the conversation — and see where that memory really lives.
 pubDate: 2026-12-25
-order: 3
+order: 4
 ---
 
-**TL;DR:** We'll build a chatbot for the command line, a tiny version of ChatGPT, the app that made LLMs a household name. It's one short Python file that talks to the local `llama-server` from [Tutorial 2](/tutorials/llama-server/), and it remembers the conversation. Along the way you'll see where that memory really lives. Same model, same laptop, still free.
+**TL;DR:** We'll build a chatbot for the command line, a tiny version of ChatGPT, the app that made LLMs a household name. It's one short Python file that talks to the local `llama-server` from [Tutorial 3](/tutorials/llama-server/), and it remembers the conversation. Along the way you'll see where that memory really lives. Same model, same laptop, still free.
 
-You'll need `llama-server` from Tutorial 2, section 3, running on port 8080. If it isn't running, start it in a terminal and leave it open:
+You'll need `llama-server` from [Tutorial 3](/tutorials/llama-server/) running on port 8080. If it isn't running, start it in a terminal and leave it open:
 
 ```bash
 llama-server -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080
@@ -17,7 +17,7 @@ llama-server -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080
 
 ## 1. Where a chatbot's memory lives
 
-Chatbots seem to remember what you said earlier. The model doesn't: as [Tutorial 1](/tutorials/download-a-model/) showed, it starts from scratch on every request. The memory lives in the chat program. It keeps a list of every message so far and sends the whole list each time, the same `messages` you saw in Tutorial 2, section 2.
+Chatbots seem to remember what you said earlier. The model doesn't: as [Tutorial 1](/tutorials/download-a-model/) showed, it starts from scratch on every request. The memory lives in the chat program. It keeps a list of every message so far and sends the whole list each time, the same `messages` you saw in [Tutorial 2](/tutorials/python-api/), section 2.
 
 ## 2. The chatbot
 
@@ -26,7 +26,7 @@ Save this as `chatbot.py` in your `qwen-tutorial` folder, and run it with `pytho
 ```python
 import json, sys, urllib.request
 
-URL = "http://localhost:8080/v1/chat/completions"   # the llama-server from Tutorial 2
+URL = "http://localhost:8080/v1/chat/completions"   # the llama-server from Tutorial 3
 VERBOSE = "--verbose" in sys.argv                   # run with --verbose to see what gets sent
 messages = [{"role": "system", "content": "You are a friendly assistant. Keep answers short."}]
 

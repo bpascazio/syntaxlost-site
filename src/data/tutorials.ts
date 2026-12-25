@@ -27,22 +27,22 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     order: 2,
     slug: 'llama-server',
-    title: 'Serve your local model with llama-server',
+    title: 'Put your model behind an API, then make it fast',
     description:
-      'Put the local Qwen model behind a fast OpenAI-compatible HTTP API with llama.cpp\'s llama-server.',
+      'Put the model behind an HTTP API — first with a few lines of Python, then with llama-server, a fast server that speaks the real OpenAI format. Same model, same laptop, still free.',
     href: '/tutorials/llama-server/',
-    status: 'coming-soon',
-    meta: ['Tutorial 2', 'Coming soon'],
+    status: 'live',
+    meta: ['Tutorial 2', 'HTTP API', 'llama-server'],
   },
   {
     order: 3,
     slug: 'chat-with-memory',
-    title: 'Create a chat interface with memory',
+    title: 'Build a chatbot that remembers',
     description:
-      'Build a real chat interface against the local llama-server API that keeps conversation history across turns — because models are stateless and only see what\'s sent in the context window.',
+      'Build a command-line chatbot that talks to local llama-server and remembers the conversation — and see where that memory really lives.',
     href: '/tutorials/chat-with-memory/',
-    status: 'coming-soon',
-    meta: ['Tutorial 3', 'Coming soon'],
+    status: 'live',
+    meta: ['Tutorial 3', 'Chatbot', 'Memory'],
   },
   {
     order: 4,

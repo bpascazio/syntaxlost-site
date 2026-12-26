@@ -120,15 +120,18 @@ if (!fs.existsSync(path.join(dist, 'images/home-printing-press-woodcut.jpg'))) {
   fail('missing home-printing-press-woodcut.jpg');
 }
 if (!home.includes('Code along')) fail('home tutorial teaser missing');
-if (!home.includes('Understand models, tokens, and inference all in Python.')) fail('home missing Tutorial 1');
-if (!home.includes('/tutorials/download-a-model/')) fail('home missing Tutorial 1 link');
-if (!home.includes('Put your model behind an API')) fail('home missing Tutorial 2');
-if (!home.includes('/tutorials/python-api/')) fail('home missing Tutorial 2 link');
-if (!home.includes('Make it fast with llama-server')) fail('home missing Tutorial 3');
-if (!home.includes('Build a chatbot that remembers')) fail('home missing Tutorial 4');
-if (!home.includes('Build Your Own Coding Agent in Python')) fail('home missing Tutorial 5');
-if (!home.includes('Connect to a cloud model gateway')) fail('home missing Tutorial 6');
-if (!home.includes('Six short lessons')) fail('home missing six-part teaser');
+if (!home.includes('Apprentice')) fail('home missing Apprentice tier');
+if (!home.includes('Journeyman')) fail('home missing Journeyman tier');
+if (!home.includes('Craftsman')) fail('home missing Craftsman tier');
+if (!home.includes('Understand models, tokens, and inference all in Python.')) fail('home missing Apprentice Tutorial 1');
+if (!home.includes('/tutorials/download-a-model/')) fail('home missing Apprentice Tutorial 1 link');
+if (!home.includes('Put your model behind an API')) fail('home missing Apprentice Tutorial 2');
+if (!home.includes('/tutorials/python-api/')) fail('home missing Apprentice Tutorial 2 link');
+if (!home.includes('Make it fast with llama-server')) fail('home missing Apprentice Tutorial 3');
+if (!home.includes('Build a chatbot that remembers')) fail('home missing Apprentice Tutorial 4');
+if (!home.includes('Build Your Own Coding Agent in Python')) fail('home missing Journeyman Tutorial 1');
+if (!home.includes('Connect to a cloud model gateway')) fail('home missing Journeyman Tutorial 2');
+if (!home.includes('Three craft benches')) fail('home missing craft-benches teaser');
 if (!home.includes('Anything Goes in AI')) fail('home missing Anything Goes in AI');
 if (!home.includes('/blog/anything-goes-in-ai/')) fail('home missing Anything Goes in AI link');
 if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser missing');
@@ -158,74 +161,89 @@ if (!anythingGoes.includes('anything-goes-in-ai.jpg')) fail('Anything Goes post 
 if (!anythingGoes.includes('wat is a sintax eror??')) fail('Anything Goes post missing illustrative typos');
 if (!anythingGoes.includes('/tutorials/download-a-model/')) fail('Anything Goes post missing tutorial link');
 if (!fs.existsSync(path.join(dist, 'images/anything-goes-in-ai.jpg'))) fail('missing anything-goes-in-ai.jpg');
-if (!tutorials.includes('Understand models, tokens, and inference all in Python.')) fail('tutorials index missing Tutorial 1');
-if (!tutorials.includes('Put your model behind an API')) fail('tutorials index missing Tutorial 2');
-if (!tutorials.includes('Make it fast with llama-server')) fail('tutorials index missing Tutorial 3');
-if (!tutorials.includes('Build a chatbot that remembers')) fail('tutorials index missing Tutorial 4');
-if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing Tutorial 5');
-if (!tutorials.includes('Connect to a cloud model gateway')) fail('tutorials index missing Tutorial 6');
+if (!tutorials.includes('id="tier-apprentice"')) fail('tutorials index missing Apprentice section');
+if (!tutorials.includes('id="tier-journeyman"')) fail('tutorials index missing Journeyman section');
+if (!tutorials.includes('id="tier-craftsman"')) fail('tutorials index missing Craftsman section');
+if (!tutorials.includes('Understand models, tokens, and inference all in Python.')) fail('tutorials index missing Apprentice Tutorial 1');
+if (!tutorials.includes('Put your model behind an API')) fail('tutorials index missing Apprentice Tutorial 2');
+if (!tutorials.includes('Make it fast with llama-server')) fail('tutorials index missing Apprentice Tutorial 3');
+if (!tutorials.includes('Build a chatbot that remembers')) fail('tutorials index missing Apprentice Tutorial 4');
+if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing Journeyman Tutorial 1');
+if (!tutorials.includes('Connect to a cloud model gateway')) fail('tutorials index missing Journeyman Tutorial 2');
 if (!tutorials.includes('Coming soon')) fail('tutorials index missing coming-soon labels');
 if (!tutorials.includes('coding-agent-tutorial.zip')) fail('tutorials index missing the download');
-if (!tutorials.includes('Tutorial 2 · HTTP API')) fail('tutorials index missing Tutorial 2 live badge');
-if (!tutorials.includes('Tutorial 3 · llama-server')) fail('tutorials index missing Tutorial 3 live badge');
-if (!tutorials.includes('Tutorial 4 · Chatbot')) fail('tutorials index missing Tutorial 4 live badge');
-if (!tutorials.includes('Tutorial 5 · 10 chapters')) fail('tutorials index missing Tutorial 5 badge');
-if (!tutorials.includes('Tutorial 6 · Coming soon')) fail('tutorials index missing Tutorial 6 badge');
-if (!tutorials.includes('Six short lessons')) fail('tutorials index missing six-part lede');
+if (!tutorials.includes('Apprentice · Tutorial 1')) fail('tutorials index missing Apprentice Tutorial 1 badge');
+if (!tutorials.includes('Apprentice · Tutorial 2 · HTTP API')) fail('tutorials index missing Apprentice Tutorial 2 badge');
+if (!tutorials.includes('Apprentice · Tutorial 3 · llama-server')) fail('tutorials index missing Apprentice Tutorial 3 badge');
+if (!tutorials.includes('Apprentice · Tutorial 4 · Chatbot')) fail('tutorials index missing Apprentice Tutorial 4 badge');
+if (!tutorials.includes('Journeyman · Tutorial 1 · 10 chapters')) fail('tutorials index missing Journeyman Tutorial 1 badge');
+if (!tutorials.includes('Journeyman · Tutorial 2 · Coming soon')) fail('tutorials index missing Journeyman Tutorial 2 badge');
+if (!tutorials.includes('Three benches in the shop')) fail('tutorials index missing craft lede');
+if (!tutorials.includes('Nothing on this bench yet')) fail('tutorials index missing Craftsman placeholder');
 
 const tutorial1 = read('tutorials/download-a-model/index.html');
 const tutorial2 = read('tutorials/python-api/index.html');
 const tutorial3 = read('tutorials/llama-server/index.html');
 const tutorial4 = read('tutorials/chat-with-memory/index.html');
 const tutorial6 = read('tutorials/openrouter/index.html');
+if (!tutorial1.includes('Apprentice · Tutorial 1')) fail('Apprentice Tutorial 1 missing tier badge');
 if (!tutorial1.includes('Understand models, tokens, and inference all in Python.')) {
-  fail('Tutorial 1 missing updated title');
+  fail('Apprentice Tutorial 1 missing updated title');
 }
 if (tutorial1.includes('Download a model, open it up, and talk to it')) {
-  fail('Tutorial 1 still has old title');
+  fail('Apprentice Tutorial 1 still has old title');
 }
 if (!tutorial1.includes('tailored specifically for coding')) {
-  fail('Tutorial 1 missing rewritten million-models side note');
+  fail('Apprentice Tutorial 1 missing rewritten million-models side note');
 }
 if (!tutorial1.includes('transformers</code> Python library')) {
-  fail('Tutorial 1 missing transformers Python library phrasing');
+  fail('Apprentice Tutorial 1 missing transformers Python library phrasing');
 }
-if (!tutorial1.includes('essay-callout')) fail('Tutorial 1 missing callout markup');
+if (!tutorial1.includes('essay-callout')) fail('Apprentice Tutorial 1 missing callout markup');
 if (!tutorial1.includes('/images/callouts/sidenote-key-pen.jpg')) {
-  fail('Tutorial 1 missing sidenote key-pen woodcut');
+  fail('Apprentice Tutorial 1 missing sidenote key-pen woodcut');
 }
 if (!tutorial1.includes('/images/callouts/sidenote-fountain-pen.jpg')) {
-  fail('Tutorial 1 missing sidenote fountain-pen woodcut');
+  fail('Apprentice Tutorial 1 missing sidenote fountain-pen woodcut');
 }
 if (!tutorial1.includes('/images/callouts/funfact-mouse.jpg')) {
-  fail('Tutorial 1 missing funfact mouse woodcut');
+  fail('Apprentice Tutorial 1 missing funfact mouse woodcut');
 }
-if (!tutorial1.includes('Jensen Huang')) fail('Tutorial 1 missing Jensen Huang fix');
-if (tutorial1.includes('Jason Huang')) fail('Tutorial 1 still has Jason Huang typo');
-if (tutorial1.includes('DRAFT for Bob')) fail('Tutorial 1 still has draft comment');
-if (!tutorial1.includes('/tutorials/python-api/')) fail('Tutorial 1 missing Tutorial 2 link');
-if (!tutorial1.includes('/tutorials/llama-server/')) fail('Tutorial 1 missing Tutorial 3 link');
-if (!tutorial1.includes('essay-copy.js')) fail('Tutorial 1 missing copy script');
-if (!tutorial1.includes('<table')) fail('Tutorial 1 missing tables');
-if (!tutorial2.includes('server.py')) fail('Tutorial 2 missing server.py');
-if (!tutorial2.includes('/tutorials/llama-server/')) fail('Tutorial 2 missing Tutorial 3 Next link');
-if (!tutorial2.includes('essay-copy.js')) fail('Tutorial 2 missing copy script');
-if (tutorial2.includes('Coming soon')) fail('Tutorial 2 should be live, not coming soon');
-if (!tutorial3.includes('llama-server')) fail('Tutorial 3 missing llama-server content');
-if (!tutorial3.includes('Q4_K_M')) fail('Tutorial 3 missing quantization guidance');
-if (!tutorial3.includes('Qwen3.5-4B')) fail('Tutorial 3 missing local model picks');
-if (!tutorial3.includes('localhost:8080')) fail('Tutorial 3 missing browser UI note');
-if (!tutorial3.includes('/tutorials/chat-with-memory/')) fail('Tutorial 3 missing Tutorial 4 Next link');
-if (!tutorial3.includes('essay-copy.js')) fail('Tutorial 3 missing copy script');
-if (tutorial3.includes('Coming soon')) fail('Tutorial 3 should be live, not coming soon');
-if (!tutorial4.includes('chatbot.py')) fail('Tutorial 4 missing chatbot.py');
-if (!tutorial4.includes('/tutorials/llama-server/')) fail('Tutorial 4 missing Tutorial 3 link');
-if (!tutorial4.includes('/tutorials/python-api/')) fail('Tutorial 4 missing Tutorial 2 messages link');
-if (!tutorial4.includes('/tutorials/coding-agent/')) fail('Tutorial 4 missing coding-agent Next link');
-if (!tutorial4.includes('essay-copy.js')) fail('Tutorial 4 missing copy script');
-if (!tutorial6.includes('Coming soon')) fail('Tutorial 6 placeholder missing Coming soon');
-if (!tutorial6.includes('Tutorial 5')) fail('Tutorial 6 should reference the coding agent as Tutorial 5');
-if (!tutorial.includes('Tutorial 5')) fail('coding-agent page missing Tutorial 5 label');
+if (!tutorial1.includes('Jensen Huang')) fail('Apprentice Tutorial 1 missing Jensen Huang fix');
+if (tutorial1.includes('Jason Huang')) fail('Apprentice Tutorial 1 still has Jason Huang typo');
+if (tutorial1.includes('DRAFT for Bob')) fail('Apprentice Tutorial 1 still has draft comment');
+if (!tutorial1.includes('/tutorials/python-api/')) fail('Apprentice Tutorial 1 missing Tutorial 2 link');
+if (!tutorial1.includes('/tutorials/llama-server/')) fail('Apprentice Tutorial 1 missing Tutorial 3 link');
+if (!tutorial1.includes('essay-copy.js')) fail('Apprentice Tutorial 1 missing copy script');
+if (!tutorial1.includes('<table')) fail('Apprentice Tutorial 1 missing tables');
+if (!tutorial2.includes('Apprentice · Tutorial 2')) fail('Apprentice Tutorial 2 missing tier badge');
+if (!tutorial2.includes('server.py')) fail('Apprentice Tutorial 2 missing server.py');
+if (!tutorial2.includes('/tutorials/llama-server/')) fail('Apprentice Tutorial 2 missing Tutorial 3 Next link');
+if (!tutorial2.includes('essay-copy.js')) fail('Apprentice Tutorial 2 missing copy script');
+if (tutorial2.includes('Coming soon')) fail('Apprentice Tutorial 2 should be live, not coming soon');
+if (!tutorial3.includes('Apprentice · Tutorial 3')) fail('Apprentice Tutorial 3 missing tier badge');
+if (!tutorial3.includes('llama-server')) fail('Apprentice Tutorial 3 missing llama-server content');
+if (!tutorial3.includes('Q4_K_M')) fail('Apprentice Tutorial 3 missing quantization guidance');
+if (!tutorial3.includes('Qwen3.5-4B')) fail('Apprentice Tutorial 3 missing local model picks');
+if (!tutorial3.includes('localhost:8080')) fail('Apprentice Tutorial 3 missing browser UI note');
+if (!tutorial3.includes('/tutorials/chat-with-memory/')) fail('Apprentice Tutorial 3 missing Tutorial 4 Next link');
+if (!tutorial3.includes('essay-copy.js')) fail('Apprentice Tutorial 3 missing copy script');
+if (tutorial3.includes('Coming soon')) fail('Apprentice Tutorial 3 should be live, not coming soon');
+if (!tutorial4.includes('Apprentice · Tutorial 4')) fail('Apprentice Tutorial 4 missing tier badge');
+if (!tutorial4.includes('chatbot.py')) fail('Apprentice Tutorial 4 missing chatbot.py');
+if (!tutorial4.includes('/tutorials/llama-server/')) fail('Apprentice Tutorial 4 missing Tutorial 3 link');
+if (!tutorial4.includes('/tutorials/python-api/')) fail('Apprentice Tutorial 4 missing Tutorial 2 messages link');
+if (!tutorial4.includes('Journeyman · Tutorial 1')) fail('Apprentice Tutorial 4 missing Journeyman Next link');
+if (!tutorial4.includes('/tutorials/coding-agent/')) fail('Apprentice Tutorial 4 missing coding-agent Next link');
+if (!tutorial4.includes('essay-copy.js')) fail('Apprentice Tutorial 4 missing copy script');
+if (!tutorial6.includes('Journeyman · Tutorial 2')) fail('Journeyman Tutorial 2 missing tier badge');
+if (!tutorial6.includes('Coming soon')) fail('Journeyman Tutorial 2 placeholder missing Coming soon');
+if (!tutorial6.includes('Journeyman Tutorial 1')) {
+  fail('Journeyman Tutorial 2 should reference the coding agent as Journeyman Tutorial 1');
+}
+if (tutorial6.includes('Tutorial 5')) fail('Journeyman Tutorial 2 still references Tutorial 5');
+if (!tutorial.includes('Journeyman · Tutorial 1')) fail('coding-agent page missing Journeyman Tutorial 1 label');
+if (tutorial.includes('Tutorial 5')) fail('coding-agent page still labeled Tutorial 5');
 if (tutorial.includes('Tutorial 4 · in Python')) fail('coding-agent page still labeled Tutorial 4');
 
 const ids = [

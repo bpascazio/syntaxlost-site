@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { getTutorialDocs } from '../../lib/posts';
 import { formatDate, isoDate } from '../../lib/dates';
+import { getTutorialBySlug, tutorialBadge } from '../../data/tutorials';
 
 export async function getStaticPaths() {
   const tutorials = await getTutorialDocs();
@@ -15,7 +16,10 @@ export async function getStaticPaths() {
 const { tutorial } = Astro.props;
 const { Content } = await render(tutorial);
 const comingSoon = tutorial.data.comingSoon === true;
-const order = tutorial.data.order;
+const seriesItem = getTutorialBySlug(tutorial.id);
+const badge = seriesItem
+  ? tutorialBadge(seriesItem)
+  : `Tutorial ${tutorial.data.order}`;
 ---
 
 <Base title={tutorial.data.title} description={tutorial.data.description}>
@@ -24,7 +28,7 @@ const order = tutorial.data.order;
       <p class="kicker">
         <a href="/tutorials/">Tutorials</a>
         <span aria-hidden="true"> · </span>
-        Tutorial {order}
+        {badge}
         {comingSoon ? ' · Coming soon' : ''}
       </p>
       <h1>{tutorial.data.title}</h1>

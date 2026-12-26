@@ -880,6 +880,70 @@ html.js .essay .copy {
   border-color: var(--tip-bd);
 }
 
+.craft-tier {
+  max-width: 46rem;
+  margin: 2.4rem 0 0;
+}
+
+.craft-tier:first-of-type {
+  margin-top: 1.6rem;
+}
+
+.craft-tier-head {
+  margin-bottom: 1rem;
+}
+
+.craft-tier-head h2 {
+  margin: 0.2rem 0 0.35rem;
+  font-size: clamp(1.55rem, 2.8vw, 2rem);
+}
+
+.craft-tier-lede {
+  margin: 0;
+  color: var(--muted);
+  max-width: 38rem;
+}
+
+.craft-placeholder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1.1rem 1.2rem;
+  background: color-mix(in srgb, var(--card) 70%, var(--bg));
+  border: 1px dashed var(--border);
+  border-radius: 1rem;
+  color: var(--muted);
+}
+
+.craft-placeholder p {
+  margin: 0;
+}
+
+.craft-preview {
+  margin-top: 1.1rem;
+}
+
+.craft-preview-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.7rem;
+  margin: 0 0 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.craft-preview-empty {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .tutorial-series {
   list-style: none;
   margin: 0;
@@ -902,7 +966,8 @@ html.js .essay .copy {
   background: color-mix(in srgb, var(--card) 70%, var(--bg));
 }
 
-.series-item h2 {
+.series-item h2,
+.series-item h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -912,12 +977,14 @@ html.js .essay .copy {
   line-height: 1.25;
 }
 
-.series-item h2 a {
+.series-item h2 a,
+.series-item h3 a {
   color: inherit;
   text-decoration: none;
 }
 
-.series-item h2 a:hover {
+.series-item h2 a:hover,
+.series-item h3 a:hover {
   color: var(--accent);
 }
 

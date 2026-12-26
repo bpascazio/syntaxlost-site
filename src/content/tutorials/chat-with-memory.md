@@ -101,4 +101,4 @@ It remembered, because the second request carried the first exchange with it. Wa
 
 And because `llama-server` speaks the OpenAI format, you could point this same file at OpenAI's real API with just a few small changes.
 
-Next: turn this chatbot into a [coding agent](/tutorials/coding-agent/), running on the same local server, that can read files and run commands, not just talk.
+Next: [Journeyman · Tutorial 1](/tutorials/coding-agent/) turns this chatbot into a coding agent, running on the same local server, that can read files and run commands, not just talk.

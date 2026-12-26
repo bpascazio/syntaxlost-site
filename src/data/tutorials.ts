@@ -36,7 +36,7 @@ export const tutorialTiers: TutorialTier[] = [
   {
     id: 'craftsman',
     label: 'Craftsman',
-    description: 'Advanced craft for later in the shop — still on the bench.',
+    description: 'Advanced craft — embeddings, search by meaning, and deeper tools on the press.',
   },
 ];
 
@@ -120,6 +120,17 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     href: '/tutorials/openrouter/',
     status: 'coming-soon',
     meta: ['Journeyman · Tutorial 2', 'Coming soon'],
+  },
+  {
+    tier: 'craftsman',
+    order: 1,
+    slug: 'search-a-codebase-by-meaning',
+    title: 'Search a codebase by meaning',
+    description:
+      'Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.',
+    href: '/tutorials/search-a-codebase-by-meaning/',
+    status: 'live',
+    meta: ['Craftsman · Tutorial 1', 'Embeddings', 'RAG'],
   },
 ];
 

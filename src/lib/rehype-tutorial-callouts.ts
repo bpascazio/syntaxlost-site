@@ -53,13 +53,29 @@ function calloutKind(label: string): 'sidenote' | 'funfact' | null {
   return null;
 }
 
+function hashIndex(key: string, modulo: number): number {
+  let hash = 0;
+  for (let i = 0; i < key.length; i += 1) {
+    hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  }
+  return hash % modulo;
+}
+
+function funFactThumb(label: string, body: string) {
+  // Bare "Fun fact:" labels (body carries the punchline) rotate through rabbit/turtle.
+  // Titled fun facts (e.g. "Fun fact: is this the real deal?") stay in the full set.
+  if (/^fun\s*fact:?$/i.test(label)) {
+    return FUN_FACT_THUMBS[1 + hashIndex(body, FUN_FACT_THUMBS.length - 1)];
+  }
+  return FUN_FACT_THUMBS[hashIndex(label, FUN_FACT_THUMBS.length)];
+}
+
 /**
  * Turns Tutorial markdown blockquotes that begin with **Side note:** or
  * **Fun fact:** into editorial callouts with rotating woodcut thumbnails.
  */
 export function rehypeTutorialCallouts() {
   let sideNoteIndex = 0;
-  let funFactIndex = 0;
 
   return (tree: HastNode) => {
     const visit = (node: HastNode, index: number | null, parent: HastNode | null) => {
@@ -78,7 +94,7 @@ export function rehypeTutorialCallouts() {
       const thumb =
         kind === 'sidenote'
           ? SIDE_NOTE_THUMBS[sideNoteIndex++ % SIDE_NOTE_THUMBS.length]
-          : FUN_FACT_THUMBS[funFactIndex++ % FUN_FACT_THUMBS.length];
+          : funFactThumb(label, textOf(node));
 
       const bodyChildren = node.children ?? [];
       const replacement: HastNode = {

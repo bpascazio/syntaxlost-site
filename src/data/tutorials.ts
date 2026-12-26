@@ -1,11 +1,18 @@
 export type TutorialStatus = 'live' | 'coming-soon';
 
-export type TutorialTierId = 'apprentice' | 'journeyman' | 'craftsman' | 'master';
+export type TutorialTierId =
+  | 'apprentice'
+  | 'journeyman'
+  | 'craftsman'
+  | 'master'
+  | 'industrial-revolution';
 
 export type TutorialTier = {
   id: TutorialTierId;
   label: string;
   description: string;
+  /** Shown when the tier has no tutorials yet. */
+  placeholder?: string;
 };
 
 export type TutorialSeriesItem = {
@@ -41,7 +48,15 @@ export const tutorialTiers: TutorialTier[] = [
   {
     id: 'master',
     label: 'Master',
-    description: 'Big-picture systems — Grok-style agents, AI code review, and how the pieces fit.',
+    description:
+      'Big-picture systems — Grok-style agents, AI code review, prompt evals, and how the pieces fit.',
+  },
+  {
+    id: 'industrial-revolution',
+    label: 'Industrial Revolution',
+    description: 'Software factories — teams of agents building, testing, and shipping at scale.',
+    placeholder:
+      'Factory tutorials are still on the press. Check back when the assembly line is ready.',
   },
 ];
 
@@ -158,6 +173,17 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     href: '/tutorials/build-an-ai-code-reviewer/',
     status: 'live',
     meta: ['Master · Tutorial 2', 'Code review', 'CI'],
+  },
+  {
+    tier: 'master',
+    order: 3,
+    slug: 'test-prompts-with-promptfoo',
+    title: 'Test your prompts and LLM apps with promptfoo',
+    description:
+      'Use promptfoo to test prompts and LLM apps against local models — catch brittle prompts and dangerous RAG answers with a pass/fail grid, all on your laptop for free.',
+    href: '/tutorials/test-prompts-with-promptfoo/',
+    status: 'live',
+    meta: ['Master · Tutorial 3', 'promptfoo', 'Eval'],
   },
 ];
 

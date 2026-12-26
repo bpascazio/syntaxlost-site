@@ -8,7 +8,7 @@ import {
 } from '../../data/tutorials';
 
 const description =
-  'Syntax Lost tutorials by craft: Apprentice foundations, Journeyman agents, Craftsman search, and Master deep dives on Grok-style agents and AI code review.';
+  'Syntax Lost tutorials by craft: Apprentice, Journeyman, Craftsman, Master, and Industrial Revolution — from local models to software factories.';
 ---
 
 <Base title="Tutorials" description={description}>
@@ -16,10 +16,11 @@ const description =
     <p class="kicker">Code along</p>
     <h1>Tutorials</h1>
     <p class="lede">
-      Four benches in the shop. Start as an <strong>Apprentice</strong> with a real model on your
+      Five benches in the shop. Start as an <strong>Apprentice</strong> with a real model on your
       machine, move up through <strong>Journeyman</strong> agents and <strong>Craftsman</strong>
-      search, then take on <strong>Master</strong> deep dives — Grok-style agents and AI code
-      review. Type it yourself — the essays live on the <a href="/blog/">blog</a>.
+      search, take on <strong>Master</strong> deep dives, then watch for the
+      <strong>Industrial Revolution</strong> — software factories still on the press. Type it
+      yourself — the essays live on the <a href="/blog/">blog</a>.
     </p>
   </header>
 
@@ -37,7 +38,9 @@ const description =
           {items.length === 0 ? (
             <div class="craft-placeholder">
               <span class="soon-badge">Coming soon</span>
-              <p>Nothing on this bench yet. Check back when the ink is dry.</p>
+              <p>
+                {tier.placeholder ?? 'Nothing on this bench yet. Check back when the ink is dry.'}
+              </p>
             </div>
           ) : (
             <ol class="tutorial-series">

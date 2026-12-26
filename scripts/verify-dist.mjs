@@ -55,6 +55,7 @@ const pages = [
   'tutorials/search-a-codebase-by-meaning/index.html',
   'tutorials/build-a-grok-style-agent/index.html',
   'tutorials/build-an-ai-code-reviewer/index.html',
+  'tutorials/test-prompts-with-promptfoo/index.html',
   'first-principles/index.html',
   'about/index.html',
   '404.html',
@@ -140,8 +141,11 @@ if (!home.includes('How to build a Grok-style agent')) fail('home missing Master
 if (!home.includes('/tutorials/build-a-grok-style-agent/')) fail('home missing Master Tutorial 1 link');
 if (!home.includes('How to build an AI code reviewer')) fail('home missing Master Tutorial 2');
 if (!home.includes('/tutorials/build-an-ai-code-reviewer/')) fail('home missing Master Tutorial 2 link');
-if (!home.includes('Four craft benches')) fail('home missing craft-benches teaser');
-if (home.includes('Still on the bench')) fail('home still shows empty-bench placeholder');
+if (!home.includes('Test your prompts and LLM apps with promptfoo')) fail('home missing Master Tutorial 3');
+if (!home.includes('/tutorials/test-prompts-with-promptfoo/')) fail('home missing Master Tutorial 3 link');
+if (!home.includes('Five craft benches')) fail('home missing craft-benches teaser');
+if (!home.includes('Industrial Revolution')) fail('home missing Industrial Revolution tier');
+if (!home.includes('Still on the bench')) fail('home missing Industrial Revolution placeholder');
 if (!home.includes('Anything Goes in AI')) fail('home missing Anything Goes in AI');
 if (!home.includes('/blog/anything-goes-in-ai/')) fail('home missing Anything Goes in AI link');
 if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser missing');
@@ -185,6 +189,9 @@ if (!tutorials.includes('id="tier-apprentice"')) fail('tutorials index missing A
 if (!tutorials.includes('id="tier-journeyman"')) fail('tutorials index missing Journeyman section');
 if (!tutorials.includes('id="tier-craftsman"')) fail('tutorials index missing Craftsman section');
 if (!tutorials.includes('id="tier-master"')) fail('tutorials index missing Master section');
+if (!tutorials.includes('id="tier-industrial-revolution"')) {
+  fail('tutorials index missing Industrial Revolution section');
+}
 if (!tutorials.includes('Understand models, tokens, and inference all in Python.')) fail('tutorials index missing Apprentice Tutorial 1');
 if (!tutorials.includes('Put your model behind an API')) fail('tutorials index missing Apprentice Tutorial 2');
 if (!tutorials.includes('Make it fast with llama-server')) fail('tutorials index missing Apprentice Tutorial 3');
@@ -194,6 +201,7 @@ if (!tutorials.includes('Connect to a cloud model gateway')) fail('tutorials ind
 if (!tutorials.includes('Search a codebase by meaning')) fail('tutorials index missing Craftsman Tutorial 1');
 if (!tutorials.includes('How to build a Grok-style agent')) fail('tutorials index missing Master Tutorial 1');
 if (!tutorials.includes('How to build an AI code reviewer')) fail('tutorials index missing Master Tutorial 2');
+if (!tutorials.includes('Test your prompts and LLM apps with promptfoo')) fail('tutorials index missing Master Tutorial 3');
 if (!tutorials.includes('Coming soon')) fail('tutorials index missing coming-soon labels');
 if (!tutorials.includes('coding-agent-tutorial.zip')) fail('tutorials index missing the download');
 if (!tutorials.includes('Apprentice · Tutorial 1')) fail('tutorials index missing Apprentice Tutorial 1 badge');
@@ -205,8 +213,12 @@ if (!tutorials.includes('Journeyman · Tutorial 2 · Coming soon')) fail('tutori
 if (!tutorials.includes('Craftsman · Tutorial 1 · Embeddings')) fail('tutorials index missing Craftsman Tutorial 1 badge');
 if (!tutorials.includes('Master · Tutorial 1 · Agent loop')) fail('tutorials index missing Master Tutorial 1 badge');
 if (!tutorials.includes('Master · Tutorial 2 · Code review')) fail('tutorials index missing Master Tutorial 2 badge');
-if (!tutorials.includes('Four benches in the shop')) fail('tutorials index missing craft lede');
-if (tutorials.includes('Nothing on this bench yet')) fail('tutorials index still has empty-bench placeholder');
+if (!tutorials.includes('Master · Tutorial 3 · promptfoo')) fail('tutorials index missing Master Tutorial 3 badge');
+if (!tutorials.includes('Five benches in the shop')) fail('tutorials index missing craft lede');
+if (!tutorials.includes('Industrial Revolution')) fail('tutorials index missing Industrial Revolution label');
+if (!tutorials.includes('Factory tutorials are still on the press')) {
+  fail('tutorials index missing Industrial Revolution placeholder');
+}
 
 const tutorial1 = read('tutorials/download-a-model/index.html');
 const tutorial2 = read('tutorials/python-api/index.html');
@@ -335,6 +347,36 @@ if (!master2.includes('/tutorials/build-a-grok-style-agent/')) {
 }
 if (!master2.includes('essay-copy.js')) fail('Master Tutorial 2 missing copy script');
 if (!master2.includes('response_format')) fail('Master Tutorial 2 missing structured-output code');
+if (!master2.includes('/tutorials/test-prompts-with-promptfoo/')) {
+  fail('Master Tutorial 2 missing Master Tutorial 3 Next link');
+}
+
+const master3 = read('tutorials/test-prompts-with-promptfoo/index.html');
+if (!master3.includes('Master · Tutorial 3')) fail('Master Tutorial 3 missing tier badge');
+if (!master3.includes('Test your prompts and LLM apps with promptfoo')) {
+  fail('Master Tutorial 3 missing title');
+}
+if (master3.includes('DRAFT for Bob')) fail('Master Tutorial 3 still has draft comment');
+if (master3.includes('[[')) fail('Master Tutorial 3 still has raw wiki-links');
+if (master3.includes('Tutorial 5:')) fail('Master Tutorial 3 still has draft H1');
+if (!master3.includes('/tutorials/llama-server/')) fail('Master Tutorial 3 missing Apprentice Tutorial 3 link');
+if (!master3.includes('/tutorials/search-a-codebase-by-meaning/')) {
+  fail('Master Tutorial 3 missing Craftsman Tutorial 1 link');
+}
+if (!master3.includes('/tutorials/download-a-model/')) {
+  fail('Master Tutorial 3 missing Apprentice Tutorial 1 link');
+}
+if (!master3.includes('/tutorials/coding-agent/')) fail('Master Tutorial 3 missing Journeyman Next link');
+if (!master3.includes('essay-callout')) fail('Master Tutorial 3 missing callout markup');
+if (!master3.includes('/images/callouts/sidenote-key-pen.jpg')) {
+  fail('Master Tutorial 3 missing sidenote key-pen woodcut');
+}
+if (!master3.includes('/images/callouts/sidenote-fountain-pen.jpg')) {
+  fail('Master Tutorial 3 missing sidenote fountain-pen woodcut');
+}
+if (!master3.includes('essay-copy.js')) fail('Master Tutorial 3 missing copy script');
+if (!master3.includes('promptfoo')) fail('Master Tutorial 3 missing promptfoo content');
+if (!master3.includes('tracebacks.yaml')) fail('Master Tutorial 3 missing tracebacks.yaml');
 
 const ids = [
   'intro',
@@ -418,6 +460,7 @@ for (const page of [
   'tutorials/search-a-codebase-by-meaning/index.html',
   'tutorials/build-a-grok-style-agent/index.html',
   'tutorials/build-an-ai-code-reviewer/index.html',
+  'tutorials/test-prompts-with-promptfoo/index.html',
   'first-principles/index.html',
   'about/index.html',
 ]) {

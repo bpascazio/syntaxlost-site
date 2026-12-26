@@ -555,6 +555,43 @@ p {
   border-top: 1px solid var(--border);
 }
 
+.principles-explain {
+  max-width: 40rem;
+  margin: 0 0 2rem;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.principles-explain::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.principles-candle {
+  float: left;
+  width: 72px;
+  height: 72px;
+  margin: 0.15rem 1rem 0.5rem 0;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, var(--border));
+  background: var(--bg-elev);
+  shape-outside: margin-box;
+}
+
+.principles-explain > p {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .principles-candle {
+    width: 56px;
+    height: 56px;
+  }
+}
+
 .principles-preview h2 {
   font-size: clamp(1.8rem, 3vw, 2.3rem);
   margin: 0 0 0.45rem;
@@ -569,6 +606,7 @@ p {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem 1.15rem;
+  clear: both;
 }
 
 .term-grid-preview {

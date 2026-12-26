@@ -150,6 +150,21 @@ if (!home.includes('Anything Goes in AI')) fail('home missing Anything Goes in A
 if (!home.includes('/blog/anything-goes-in-ai/')) fail('home missing Anything Goes in AI link');
 if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser missing');
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
+if (!principles.includes('What are first principles?')) {
+  fail('first principles missing explanation heading');
+}
+if (!principles.includes('first-principles-candle.jpg')) fail('first principles missing candle image');
+if (!principles.includes('principles-candle')) fail('first principles missing candle layout');
+if (!principles.includes('Woodcut of a lit candle')) fail('first principles missing candle alt');
+if (!principles.includes('Think of each card as a candle')) {
+  fail('first principles missing candle explanation');
+}
+if (!principles.includes('Aristotle called them the first basis')) {
+  fail('first principles missing Aristotle line');
+}
+if (!fs.existsSync(path.join(dist, 'images/first-principles-candle.jpg'))) {
+  fail('missing first-principles-candle.jpg');
+}
 if (!principles.includes('Context window')) fail('first principles missing Context window');
 if (!principles.includes('A model connected to tools')) fail('first principles missing Agent definition');
 if (!principles.includes('Read more')) fail('first principles missing Model expand cue');

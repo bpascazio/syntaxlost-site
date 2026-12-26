@@ -332,10 +332,11 @@ p {
 
 .page-head {
   max-width: 40rem;
-  margin: 0 auto 2rem;
+  margin: 0 0 2rem;
+  text-align: left;
 }
 
-/* Center reading columns on every page (same as blog posts). */
+/* Keep reading blocks inside the centered shell, left-aligned with .page-head. */
 .essay,
 .end-links,
 .post-list,
@@ -345,7 +346,7 @@ p {
 .term-grid,
 .feature,
 .more-tutorials {
-  margin-left: auto;
+  margin-left: 0;
   margin-right: auto;
 }
 

@@ -40,6 +40,24 @@ function decode(html) {
     .trim();
 }
 
+/** First matching element text for tag.optionalClass; empty string if missing. */
+function elementText(html, tag, className) {
+  const classPart = className
+    ? `[^>]*class="[^"]*\\b${className}\\b[^"]*"`
+    : '';
+  const re = new RegExp(`<${tag}\\b${classPart}[^>]*>([\\s\\S]*?)</${tag}>`, 'i');
+  const match = html.match(re);
+  return match ? decode(match[1]) : '';
+}
+
+function assertNonEmpty(label, text, min = 12) {
+  if (!text || text.length < min) fail(`${label} missing or empty`);
+}
+
+function hasClass(html, className) {
+  return new RegExp(`class="[^"]*\\b${className}\\b[^"]*"`).test(html);
+}
+
 const pages = [
   'index.html',
   'blog/index.html',
@@ -118,15 +136,18 @@ for (const [name, html] of [
   if (!html.includes('syntaxlost-theme')) fail(`${name} missing theme script`);
 }
 
-if (!home.includes('A little AI coding therapy.')) fail('home tagline missing');
+/* —— Home: structure + titles/links; not exact marketing sentences —— */
+assertNonEmpty('home tagline', elementText(home, 'p', 'tagline'));
+assertNonEmpty('home lede', elementText(home, 'p', 'lede'));
 if (!home.includes('home-printing-press-woodcut.jpg')) fail('home missing printing press woodcut');
 if (!fs.existsSync(path.join(dist, 'images/home-printing-press-woodcut.jpg'))) {
   fail('missing home-printing-press-woodcut.jpg');
 }
-if (!home.includes('Code along')) fail('home tutorial teaser missing');
+if (!hasClass(home, 'hero-woodcut')) fail('home missing hero-woodcut layout');
 if (!home.includes('Apprentice')) fail('home missing Apprentice tier');
 if (!home.includes('Journeyman')) fail('home missing Journeyman tier');
 if (!home.includes('Craftsman')) fail('home missing Craftsman tier');
+if (!home.includes('Industrial Revolution')) fail('home missing Industrial Revolution tier');
 if (!home.includes('Understand models, tokens, and inference all in Python.')) fail('home missing Apprentice Tutorial 1');
 if (!home.includes('/tutorials/download-a-model/')) fail('home missing Apprentice Tutorial 1 link');
 if (!home.includes('Put your model behind an API')) fail('home missing Apprentice Tutorial 2');
@@ -143,25 +164,25 @@ if (!home.includes('How to build an AI code reviewer')) fail('home missing Maste
 if (!home.includes('/tutorials/build-an-ai-code-reviewer/')) fail('home missing Master Tutorial 2 link');
 if (!home.includes('Test your prompts and LLM apps with promptfoo')) fail('home missing Master Tutorial 3');
 if (!home.includes('/tutorials/test-prompts-with-promptfoo/')) fail('home missing Master Tutorial 3 link');
-if (!home.includes('Five craft benches')) fail('home missing craft-benches teaser');
-if (!home.includes('Industrial Revolution')) fail('home missing Industrial Revolution tier');
-if (!home.includes('Still on the bench')) fail('home missing Industrial Revolution placeholder');
+if (!hasClass(home, 'craft-preview-empty') && !home.includes('craft-preview-empty')) {
+  fail('home missing Industrial Revolution empty-bench placeholder');
+}
 if (!home.includes('Anything Goes in AI')) fail('home missing Anything Goes in AI');
 if (!home.includes('/blog/anything-goes-in-ai/')) fail('home missing Anything Goes in AI link');
 if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser missing');
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
-if (!principles.includes('What are first principles?')) {
-  fail('first principles missing explanation heading');
+if (!/rel="preload"[^>]*as="font"/.test(home) && !/as="font"[^>]*rel="preload"/.test(home)) {
+  fail('home missing font preload links');
 }
+if (!home.includes('type="font/woff2"')) fail('home font preload missing woff2 type');
+
+/* —— First Principles: structure + candle asset; explanation text flexible —— */
+assertNonEmpty('first principles page-head', elementText(principles, 'header', 'page-head'));
+assertNonEmpty('first principles lede', elementText(principles, 'p', 'lede'));
+assertNonEmpty('first principles explanation', elementText(principles, 'div', 'principles-explain'), 40);
 if (!principles.includes('first-principles-candle.jpg')) fail('first principles missing candle image');
 if (!principles.includes('principles-candle')) fail('first principles missing candle layout');
-if (!principles.includes('Woodcut of a lit candle')) fail('first principles missing candle alt');
-if (!/Think of each card as a\s*candle/.test(principles)) {
-  fail('first principles missing candle explanation');
-}
-if (!principles.includes('Aristotle called them the first basis')) {
-  fail('first principles missing Aristotle line');
-}
+if (!principles.includes('alt="Woodcut of a lit candle"')) fail('first principles missing candle alt');
 if (!fs.existsSync(path.join(dist, 'images/first-principles-candle.jpg'))) {
   fail('missing first-principles-candle.jpg');
 }
@@ -186,48 +207,38 @@ if (!principles.includes('Simon Willison')) fail('first principles missing Agent
 if (!principles.includes('The real test is who decides the next step')) {
   fail('first principles missing Agent deep-dive bullets');
 }
+
 if (!post.includes('Paradise Lost')) fail('welcome post missing');
-if (!about.includes('I built Syntax Lost as a software developer')) fail('about missing new intro');
-if (!about.includes('The early passion for programming.')) fail('about missing passion lead-in');
-if (!about.includes('Some humanity around the machine.')) fail('about missing humanity lead-in');
-if (!about.includes('Words tied to reality.')) fail('about missing words lead-in');
-if (!about.includes('The joy of coding, again.')) fail('about missing joy lead-in');
-if (!about.includes('Two areas')) fail('about missing Two areas heading');
-if (!about.includes('About Bob')) fail('about missing About Bob heading');
+
+/* —— About: structure, assets, links; essay body text flexible —— */
+assertNonEmpty('about page-head', elementText(about, 'header', 'page-head'));
+assertNonEmpty('about essay', elementText(about, 'div', 'essay'), 80);
+if (!about.includes('id="bio"')) fail('about missing About Bob heading anchor');
 if (!about.includes('about-bob-woodcut.jpg')) fail('about missing Bob woodcut');
 if (!about.includes('about-portrait')) fail('about missing portrait layout');
-if (!about.includes('Woodcut portrait of Bob in a cap')) fail('about missing Bob woodcut alt');
-if (!about.includes("Hello, I'm Bob.")) fail('about missing Bob bio');
+if (!about.includes('alt="Woodcut portrait of Bob in a cap')) fail('about missing Bob woodcut alt');
 {
   const portraitAt = about.indexOf('about-portrait');
-  const firstPara = about.indexOf('I built Syntax Lost as a software developer');
+  const essayAt = about.indexOf('class="essay"');
   const aboutBobHeading = about.indexOf('id="bio"');
-  if (portraitAt < 0 || firstPara < 0 || portraitAt > firstPara) {
-    fail('about portrait should sit inline before the first paragraph');
+  if (portraitAt < 0 || essayAt < 0 || portraitAt < essayAt) {
+    fail('about portrait should sit inside the essay after the page head');
   }
   if (aboutBobHeading > 0 && portraitAt > aboutBobHeading) {
     fail('about portrait should not sit inside the About Bob section');
   }
 }
-if (!about.includes('Principal Engineer')) fail('about missing Principal Engineer bio');
 if (!about.includes('Colophon')) fail('about missing Colophon');
-if (!about.includes('printing press')) fail('about missing printing-press colophon');
 if (!about.includes('/blog/why-syntax-lost/')) fail('about missing welcome note link');
 if (!about.includes('/tutorials/')) fail('about missing tutorials link');
 if (!about.includes('/blog/')) fail('about missing blog link');
 if (about.includes('please personalize')) fail('about still has personalize placeholder');
 if (about.includes('Stand-in bio')) fail('about still has stand-in bio');
 if (about.includes('[WOODCUT:')) fail('about still has woodcut marker');
-if (about.includes("Here's the short list.")) fail('about still has short-list sentence');
-if (about.includes('Computer science did not clock out')) {
-  fail('about still has clock-out paragraph');
-}
-if (!about.includes('and I thought this site could connect them.')) {
-  fail('about missing connect-them sentence ending');
-}
 if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
   fail('missing about-bob-woodcut.jpg');
 }
+
 {
   const cssFiles = fs
     .readdirSync(path.join(dist, '_astro'))
@@ -262,15 +273,13 @@ if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
     fail('CSS still has separate --home-shell-max (causes header width jumps)');
   }
 }
-{
-  if (!/rel="preload"[^>]*as="font"/.test(home) && !/as="font"[^>]*rel="preload"/.test(home)) {
-    fail('home missing font preload links');
-  }
-  if (!home.includes('type="font/woff2"')) fail('home font preload missing woff2 type');
-}
+
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
 if (!feed.includes('<rss')) fail('RSS is not a feed');
+
+/* —— Blog index: posts present; lede flexible —— */
+assertNonEmpty('blog index lede', elementText(blog, 'p', 'lede'));
 if (!blog.includes('Anything Goes in AI')) fail('blog index missing Anything Goes in AI');
 if (!blog.includes('Why Did I Create Syntax Lost?')) fail('blog index missing welcome post');
 const anythingGoes = read('blog/anything-goes-in-ai/index.html');
@@ -278,12 +287,22 @@ if (!anythingGoes.includes('anything-goes-in-ai.jpg')) fail('Anything Goes post 
 if (!anythingGoes.includes('wat is a sintax eror??')) fail('Anything Goes post missing illustrative typos');
 if (!anythingGoes.includes('/tutorials/download-a-model/')) fail('Anything Goes post missing tutorial link');
 if (!fs.existsSync(path.join(dist, 'images/anything-goes-in-ai.jpg'))) fail('missing anything-goes-in-ai.jpg');
+
+/* —— Tutorials index: tiers/titles; intro lede flexible —— */
+assertNonEmpty('tutorials index lede', elementText(tutorials, 'p', 'lede'));
 if (!tutorials.includes('id="tier-apprentice"')) fail('tutorials index missing Apprentice section');
 if (!tutorials.includes('id="tier-journeyman"')) fail('tutorials index missing Journeyman section');
 if (!tutorials.includes('id="tier-craftsman"')) fail('tutorials index missing Craftsman section');
 if (!tutorials.includes('id="tier-master"')) fail('tutorials index missing Master section');
 if (!tutorials.includes('id="tier-industrial-revolution"')) {
   fail('tutorials index missing Industrial Revolution section');
+}
+{
+  const tierLedes = [...tutorials.matchAll(/class="craft-tier-lede"[^>]*>([\s\S]*?)<\/p>/gi)];
+  if (tierLedes.length < 5) fail(`tutorials index expected 5 craft-tier ledes, found ${tierLedes.length}`);
+  for (const [, inner] of tierLedes) {
+    assertNonEmpty('tutorials craft-tier lede', decode(inner));
+  }
 }
 if (!tutorials.includes('Understand models, tokens, and inference all in Python.')) fail('tutorials index missing Apprentice Tutorial 1');
 if (!tutorials.includes('Put your model behind an API')) fail('tutorials index missing Apprentice Tutorial 2');
@@ -307,9 +326,8 @@ if (!tutorials.includes('Craftsman · Tutorial 1 · Embeddings')) fail('tutorial
 if (!tutorials.includes('Master · Tutorial 1 · Agent loop')) fail('tutorials index missing Master Tutorial 1 badge');
 if (!tutorials.includes('Master · Tutorial 2 · Code review')) fail('tutorials index missing Master Tutorial 2 badge');
 if (!tutorials.includes('Master · Tutorial 3 · promptfoo')) fail('tutorials index missing Master Tutorial 3 badge');
-if (!tutorials.includes('Five benches in the shop')) fail('tutorials index missing craft lede');
 if (!tutorials.includes('Industrial Revolution')) fail('tutorials index missing Industrial Revolution label');
-if (!tutorials.includes('Factory tutorials are still on the press')) {
+if (!hasClass(tutorials, 'craft-placeholder')) {
   fail('tutorials index missing Industrial Revolution placeholder');
 }
 

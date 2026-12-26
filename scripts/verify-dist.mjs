@@ -172,9 +172,28 @@ if (!principles.includes('The real test is who decides the next step')) {
   fail('first principles missing Agent deep-dive bullets');
 }
 if (!post.includes('Paradise Lost')) fail('welcome post missing');
-if (!post.includes('For Bob') && !about.includes('please personalize')) fail('about placeholder missing');
-if (!about.includes('please personalize')) fail('about placeholder missing');
-if (!about.includes("I'm Bob Pascazio")) fail('stand-in bio missing');
+if (!about.includes('I built Syntax Lost as a software developer')) fail('about missing new intro');
+if (!about.includes('The early passion for programming.')) fail('about missing passion lead-in');
+if (!about.includes('Some humanity around the machine.')) fail('about missing humanity lead-in');
+if (!about.includes('Words tied to reality.')) fail('about missing words lead-in');
+if (!about.includes('The joy of coding, again.')) fail('about missing joy lead-in');
+if (!about.includes('Two areas')) fail('about missing Two areas heading');
+if (!about.includes('About Bob')) fail('about missing About Bob heading');
+if (!about.includes('about-bob-woodcut.jpg')) fail('about missing Bob woodcut');
+if (!about.includes('Woodcut portrait of Bob in a cap')) fail('about missing Bob woodcut alt');
+if (!about.includes("Hello, I'm Bob.")) fail('about missing Bob bio');
+if (!about.includes('Principal Engineer')) fail('about missing Principal Engineer bio');
+if (!about.includes('Colophon')) fail('about missing Colophon');
+if (!about.includes('printing press')) fail('about missing printing-press colophon');
+if (!about.includes('/blog/why-syntax-lost/')) fail('about missing welcome note link');
+if (!about.includes('/tutorials/')) fail('about missing tutorials link');
+if (!about.includes('/blog/')) fail('about missing blog link');
+if (about.includes('please personalize')) fail('about still has personalize placeholder');
+if (about.includes('Stand-in bio')) fail('about still has stand-in bio');
+if (about.includes('[WOODCUT:')) fail('about still has woodcut marker');
+if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
+  fail('missing about-bob-woodcut.jpg');
+}
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
 if (!feed.includes('<rss')) fail('RSS is not a feed');

@@ -203,8 +203,31 @@ if (!about.includes('/blog/')) fail('about missing blog link');
 if (about.includes('please personalize')) fail('about still has personalize placeholder');
 if (about.includes('Stand-in bio')) fail('about still has stand-in bio');
 if (about.includes('[WOODCUT:')) fail('about still has woodcut marker');
+if (about.includes("Here's the short list.")) fail('about still has short-list sentence');
+if (about.includes('Computer science did not clock out')) {
+  fail('about still has clock-out paragraph');
+}
+if (!about.includes('and I thought this site could connect them.')) {
+  fail('about missing connect-them sentence ending');
+}
 if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
   fail('missing about-bob-woodcut.jpg');
+}
+{
+  const cssFiles = fs
+    .readdirSync(path.join(dist, '_astro'))
+    .filter((name) => name.endsWith('.css'))
+    .map((name) => fs.readFileSync(path.join(dist, '_astro', name), 'utf8'));
+  const css = cssFiles.join('\n');
+  if (!css.includes('--hero-woodcut-max:26rem') && !css.includes('--hero-woodcut-max: 26rem')) {
+    fail('CSS missing --hero-woodcut-max: 26rem');
+  }
+  if (/grid-template-columns:minmax\(0,1fr\)\s+minmax\(0,40rem\)/.test(css)) {
+    fail('home hero still uses 40rem side-by-side grid');
+  }
+  if (/\.hero-woodcut\{[^}]*max-width:40rem/.test(css)) {
+    fail('hero-woodcut still hard-coded to max-width:40rem');
+  }
 }
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');

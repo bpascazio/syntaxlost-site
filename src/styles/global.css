@@ -19,6 +19,7 @@
   --header-h: 4.4rem;
   --shell-max: 46rem;
   --home-shell-max: 56rem;
+  --hero-woodcut-max: 26rem;
   --display: "Fraunces Variable", "Iowan Old Style", Palatino, Georgia, serif;
   --serif: "Source Serif 4 Variable", "Iowan Old Style", Palatino, Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -418,13 +419,14 @@ body:has(.page.home) .site-footer-inner {
 .machine {
   margin: 0 auto;
   width: 100%;
-  max-width: 26rem;
+  max-width: var(--hero-woodcut-max);
 }
 
-.hero-woodcut {
+.hero-woodcut,
+.home .hero-woodcut {
   margin: 0 auto;
   width: 100%;
-  max-width: 26rem;
+  max-width: var(--hero-woodcut-max);
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: var(--card);
@@ -1322,7 +1324,8 @@ html.js .essay .copy {
   }
 
   .machine,
-  .hero-woodcut {
+  .hero-woodcut,
+  .home .hero-woodcut {
     max-width: 100%;
   }
 

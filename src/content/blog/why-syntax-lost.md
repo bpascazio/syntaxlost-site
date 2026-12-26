@@ -6,7 +6,13 @@ pubDate: 2026-12-09
 
 John Milton, by then completely blind, dictated Paradise Lost line by line to whoever could write it down, and he published it in 1667. It’s an epic poem that retells Satan’s rebellion and the fall of Adam and Eve. He said the aim was to justify the ways of God to men, and the poem kept coming back to one hard question: if people are free to choose, who answers for it when they choose badly? It ties freedom and responsibility together. So losing Paradise reads less like a punishment handed down than a consequence they chose.
 
-![Black-and-white woodcut of an apple tree with a serpent, an open garden gate, and a 1980s 8-bit home computer and monitor](/images/paradise-lost-8bit-woodcut.jpg)
+<img
+  src="/images/paradise-lost-8bit-woodcut.jpg"
+  alt="Black-and-white woodcut of an apple tree with a serpent, an open garden gate, and a 1980s 8-bit home computer and monitor"
+  width="1280"
+  height="720"
+  decoding="async"
+/>
 
 I’ve been thinking about that kind of loss lately, because with reasoning AI systems we’ve crossed into a new era in technology, and maybe in life. Now we dictate, and the machine writes.
 

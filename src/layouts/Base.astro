@@ -9,6 +9,9 @@ import '@fontsource/ibm-plex-mono/latin-600.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
+import sourceSerifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
+import plexMonoLatin from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -40,6 +43,9 @@ const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 <!doctype html>
 <html lang="en" data-theme="light">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4efe6" />
     <script is:inline>
       (function () {
         try {
@@ -49,19 +55,40 @@ const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
             (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           if (theme !== 'light' && theme !== 'dark') theme = 'light';
           document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#12110e' : '#f4efe6');
         } catch (e) {}
       })();
     </script>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Bob Pascazio" />
-    <meta name="theme-color" content="#f4efe6" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href={frauncesLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={sourceSerifLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={plexMonoLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="alternate" type="application/rss+xml" title="Syntax Lost" href={new URL('/rss.xml', Astro.site)} />
     <meta property="og:site_name" content="Syntax Lost" />
     <meta property="og:title" content={fullTitle} />

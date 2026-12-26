@@ -228,6 +228,30 @@ if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
   if (/\.hero-woodcut\{[^}]*max-width:40rem/.test(css)) {
     fail('hero-woodcut still hard-coded to max-width:40rem');
   }
+  if (!css.includes('scrollbar-gutter:stable') && !css.includes('scrollbar-gutter: stable')) {
+    fail('CSS missing scrollbar-gutter: stable');
+  }
+  if (
+    !css.includes('@view-transition') ||
+    (!css.includes('navigation:auto') && !css.includes('navigation: auto'))
+  ) {
+    fail('CSS missing @view-transition navigation: auto');
+  }
+  if (!css.includes('view-transition-name:site-header') && !css.includes('view-transition-name: site-header')) {
+    fail('CSS missing site-header view-transition-name');
+  }
+  if (!css.includes('sl-page-fade-out') || !css.includes('sl-page-fade-in')) {
+    fail('CSS missing page fade keyframes');
+  }
+  if (css.includes('--home-shell-max')) {
+    fail('CSS still has separate --home-shell-max (causes header width jumps)');
+  }
+}
+{
+  if (!/rel="preload"[^>]*as="font"/.test(home) && !/as="font"[^>]*rel="preload"/.test(home)) {
+    fail('home missing font preload links');
+  }
+  if (!home.includes('type="font/woff2"')) fail('home font preload missing woff2 type');
 }
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');

@@ -17,8 +17,8 @@
   --inline-bg: #efe6d6;
   --shadow: 0 1px 2px rgba(48, 32, 12, 0.05), 0 12px 32px rgba(48, 32, 12, 0.06);
   --header-h: 4.4rem;
-  --shell-max: 46rem;
-  --home-shell-max: 56rem;
+  /* One shell for every page so header/footer/content don't jump on navigate. */
+  --shell-max: 56rem;
   --hero-woodcut-max: 26rem;
   --display: "Fraunces Variable", "Iowan Old Style", Palatino, Georgia, serif;
   --serif: "Source Serif 4 Variable", "Iowan Old Style", Palatino, Georgia, serif;
@@ -101,7 +101,44 @@ html {
   background: var(--bg);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 0.75rem);
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Cross-document view transitions (Chromium / Safari 18+). */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease;
+}
+
+::view-transition-old(root) {
+  animation-name: sl-page-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: sl-page-fade-in;
+}
+
+@keyframes sl-page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sl-page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-group(site-header) {
+  animation-duration: 0s;
+  animation-timing-function: ease;
 }
 
 body {
@@ -176,23 +213,21 @@ p {
   position: sticky;
   top: 0;
   z-index: 50;
+  min-height: var(--header-h);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+  view-transition-name: site-header;
 }
 
 .site-header-inner {
   max-width: var(--shell-max);
   margin: 0 auto;
+  min-height: var(--header-h);
   padding: 0.85rem 1.5rem;
   display: flex;
   align-items: center;
   gap: 1rem 1.25rem;
-}
-
-body:has(.page.home) .site-header-inner,
-body:has(.page.home) .site-footer-inner {
-  max-width: var(--home-shell-max);
 }
 
 .logo {
@@ -274,10 +309,6 @@ body:has(.page.home) .site-footer-inner {
   margin: 0 auto;
   padding: 2.4rem 1.5rem 4.5rem;
   outline: none;
-}
-
-.page.home {
-  max-width: var(--home-shell-max);
 }
 
 .kicker {
@@ -736,11 +767,15 @@ a.term-card:hover,
   line-height: 1.75;
 }
 
-.essay img {
+.essay > p > img,
+.essay > img {
   display: block;
+  width: 100%;
   max-width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
   margin: 1.5rem 0;
+  background: var(--bg-elev);
 }
 
 .essay h2 {
@@ -1352,6 +1387,16 @@ html.js .essay .copy {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(site-header) {
+    animation: none !important;
   }
 
   .logo-cursor,

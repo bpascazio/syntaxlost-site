@@ -180,8 +180,20 @@ if (!about.includes('The joy of coding, again.')) fail('about missing joy lead-i
 if (!about.includes('Two areas')) fail('about missing Two areas heading');
 if (!about.includes('About Bob')) fail('about missing About Bob heading');
 if (!about.includes('about-bob-woodcut.jpg')) fail('about missing Bob woodcut');
+if (!about.includes('about-portrait')) fail('about missing portrait layout');
 if (!about.includes('Woodcut portrait of Bob in a cap')) fail('about missing Bob woodcut alt');
 if (!about.includes("Hello, I'm Bob.")) fail('about missing Bob bio');
+{
+  const portraitAt = about.indexOf('about-portrait');
+  const firstPara = about.indexOf('I built Syntax Lost as a software developer');
+  const aboutBobHeading = about.indexOf('id="bio"');
+  if (portraitAt < 0 || firstPara < 0 || portraitAt > firstPara) {
+    fail('about portrait should sit under the title, before the first paragraph');
+  }
+  if (aboutBobHeading > 0 && portraitAt > aboutBobHeading) {
+    fail('about portrait should not sit inside the About Bob section');
+  }
+}
 if (!about.includes('Principal Engineer')) fail('about missing Principal Engineer bio');
 if (!about.includes('Colophon')) fail('about missing Colophon');
 if (!about.includes('printing press')) fail('about missing printing-press colophon');

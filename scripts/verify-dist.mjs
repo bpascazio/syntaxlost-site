@@ -156,7 +156,7 @@ if (!principles.includes('What are first principles?')) {
 if (!principles.includes('first-principles-candle.jpg')) fail('first principles missing candle image');
 if (!principles.includes('principles-candle')) fail('first principles missing candle layout');
 if (!principles.includes('Woodcut of a lit candle')) fail('first principles missing candle alt');
-if (!principles.includes('Think of each card as a candle')) {
+if (!/Think of each card as a\s*candle/.test(principles)) {
   fail('first principles missing candle explanation');
 }
 if (!principles.includes('Aristotle called them the first basis')) {

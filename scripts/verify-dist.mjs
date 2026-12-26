@@ -53,6 +53,8 @@ const pages = [
   'tutorials/coding-agent/index.html',
   'tutorials/openrouter/index.html',
   'tutorials/search-a-codebase-by-meaning/index.html',
+  'tutorials/build-a-grok-style-agent/index.html',
+  'tutorials/build-an-ai-code-reviewer/index.html',
   'first-principles/index.html',
   'about/index.html',
   '404.html',
@@ -134,8 +136,12 @@ if (!home.includes('Build Your Own Coding Agent in Python')) fail('home missing 
 if (!home.includes('Connect to a cloud model gateway')) fail('home missing Journeyman Tutorial 2');
 if (!home.includes('Search a codebase by meaning')) fail('home missing Craftsman Tutorial 1');
 if (!home.includes('/tutorials/search-a-codebase-by-meaning/')) fail('home missing Craftsman Tutorial 1 link');
-if (!home.includes('Three craft benches')) fail('home missing craft-benches teaser');
-if (home.includes('Still on the bench')) fail('home still shows Craftsman placeholder');
+if (!home.includes('How to build a Grok-style agent')) fail('home missing Master Tutorial 1');
+if (!home.includes('/tutorials/build-a-grok-style-agent/')) fail('home missing Master Tutorial 1 link');
+if (!home.includes('How to build an AI code reviewer')) fail('home missing Master Tutorial 2');
+if (!home.includes('/tutorials/build-an-ai-code-reviewer/')) fail('home missing Master Tutorial 2 link');
+if (!home.includes('Four craft benches')) fail('home missing craft-benches teaser');
+if (home.includes('Still on the bench')) fail('home still shows empty-bench placeholder');
 if (!home.includes('Anything Goes in AI')) fail('home missing Anything Goes in AI');
 if (!home.includes('/blog/anything-goes-in-ai/')) fail('home missing Anything Goes in AI link');
 if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser missing');
@@ -178,6 +184,7 @@ if (!fs.existsSync(path.join(dist, 'images/anything-goes-in-ai.jpg'))) fail('mis
 if (!tutorials.includes('id="tier-apprentice"')) fail('tutorials index missing Apprentice section');
 if (!tutorials.includes('id="tier-journeyman"')) fail('tutorials index missing Journeyman section');
 if (!tutorials.includes('id="tier-craftsman"')) fail('tutorials index missing Craftsman section');
+if (!tutorials.includes('id="tier-master"')) fail('tutorials index missing Master section');
 if (!tutorials.includes('Understand models, tokens, and inference all in Python.')) fail('tutorials index missing Apprentice Tutorial 1');
 if (!tutorials.includes('Put your model behind an API')) fail('tutorials index missing Apprentice Tutorial 2');
 if (!tutorials.includes('Make it fast with llama-server')) fail('tutorials index missing Apprentice Tutorial 3');
@@ -185,6 +192,8 @@ if (!tutorials.includes('Build a chatbot that remembers')) fail('tutorials index
 if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing Journeyman Tutorial 1');
 if (!tutorials.includes('Connect to a cloud model gateway')) fail('tutorials index missing Journeyman Tutorial 2');
 if (!tutorials.includes('Search a codebase by meaning')) fail('tutorials index missing Craftsman Tutorial 1');
+if (!tutorials.includes('How to build a Grok-style agent')) fail('tutorials index missing Master Tutorial 1');
+if (!tutorials.includes('How to build an AI code reviewer')) fail('tutorials index missing Master Tutorial 2');
 if (!tutorials.includes('Coming soon')) fail('tutorials index missing coming-soon labels');
 if (!tutorials.includes('coding-agent-tutorial.zip')) fail('tutorials index missing the download');
 if (!tutorials.includes('Apprentice · Tutorial 1')) fail('tutorials index missing Apprentice Tutorial 1 badge');
@@ -194,8 +203,10 @@ if (!tutorials.includes('Apprentice · Tutorial 4 · Chatbot')) fail('tutorials 
 if (!tutorials.includes('Journeyman · Tutorial 1 · 10 chapters')) fail('tutorials index missing Journeyman Tutorial 1 badge');
 if (!tutorials.includes('Journeyman · Tutorial 2 · Coming soon')) fail('tutorials index missing Journeyman Tutorial 2 badge');
 if (!tutorials.includes('Craftsman · Tutorial 1 · Embeddings')) fail('tutorials index missing Craftsman Tutorial 1 badge');
-if (!tutorials.includes('Three benches in the shop')) fail('tutorials index missing craft lede');
-if (tutorials.includes('Nothing on this bench yet')) fail('tutorials index still has Craftsman placeholder');
+if (!tutorials.includes('Master · Tutorial 1 · Agent loop')) fail('tutorials index missing Master Tutorial 1 badge');
+if (!tutorials.includes('Master · Tutorial 2 · Code review')) fail('tutorials index missing Master Tutorial 2 badge');
+if (!tutorials.includes('Four benches in the shop')) fail('tutorials index missing craft lede');
+if (tutorials.includes('Nothing on this bench yet')) fail('tutorials index still has empty-bench placeholder');
 
 const tutorial1 = read('tutorials/download-a-model/index.html');
 const tutorial2 = read('tutorials/python-api/index.html');
@@ -289,6 +300,42 @@ if (!craftsman1.includes('<table')) fail('Craftsman Tutorial 1 missing tables');
 if (!craftsman1.includes('qdrant-client')) fail('Craftsman Tutorial 1 missing qdrant-client');
 if (!craftsman1.includes('1_800_000')) fail('Craftsman Tutorial 1 missing Mac-verified 7B output');
 
+const master1 = read('tutorials/build-a-grok-style-agent/index.html');
+const master2 = read('tutorials/build-an-ai-code-reviewer/index.html');
+if (!master1.includes('Master · Tutorial 1')) fail('Master Tutorial 1 missing tier badge');
+if (!master1.includes('How to build a Grok-style agent')) fail('Master Tutorial 1 missing title');
+if (master1.includes('[[')) fail('Master Tutorial 1 still has raw wiki-links');
+if (master1.includes('Deep Dive: How to build a Grok-style agent')) {
+  fail('Master Tutorial 1 still has draft H1');
+}
+if (!master1.includes('flowchart LR')) fail('Master Tutorial 1 missing Mermaid flowchart source');
+if (!master1.includes('class="mermaid"')) fail('Master Tutorial 1 missing Mermaid diagram markup');
+if (master1.includes('data-language="mermaid"')) {
+  fail('Master Tutorial 1 left Shiki mermaid fence unconverted');
+}
+if (!master1.includes('/tutorials/llama-server/')) fail('Master Tutorial 1 missing Apprentice Tutorial 3 link');
+if (!master1.includes('/tutorials/chat-with-memory/')) fail('Master Tutorial 1 missing Apprentice Tutorial 4 link');
+if (!master1.includes('essay-copy.js')) fail('Master Tutorial 1 missing copy script');
+if (!master1.includes('essay-mermaid') && !master1.includes('mermaid')) {
+  fail('Master Tutorial 1 missing Mermaid client script');
+}
+if (!master2.includes('Master · Tutorial 2')) fail('Master Tutorial 2 missing tier badge');
+if (!master2.includes('How to build an AI code reviewer')) fail('Master Tutorial 2 missing title');
+if (master2.includes('[[')) fail('Master Tutorial 2 still has raw wiki-links');
+if (master2.includes('Deep Dive: How to build an AI code reviewer')) {
+  fail('Master Tutorial 2 still has draft H1');
+}
+if (!master2.includes('flowchart LR')) fail('Master Tutorial 2 missing Mermaid flowchart source');
+if (!master2.includes('class="mermaid"')) fail('Master Tutorial 2 missing Mermaid diagram markup');
+if (master2.includes('data-language="mermaid"')) {
+  fail('Master Tutorial 2 left Shiki mermaid fence unconverted');
+}
+if (!master2.includes('/tutorials/build-a-grok-style-agent/')) {
+  fail('Master Tutorial 2 missing Master Tutorial 1 link');
+}
+if (!master2.includes('essay-copy.js')) fail('Master Tutorial 2 missing copy script');
+if (!master2.includes('response_format')) fail('Master Tutorial 2 missing structured-output code');
+
 const ids = [
   'intro',
   'ch1',
@@ -369,6 +416,8 @@ for (const page of [
   'tutorials/coding-agent/index.html',
   'tutorials/openrouter/index.html',
   'tutorials/search-a-codebase-by-meaning/index.html',
+  'tutorials/build-a-grok-style-agent/index.html',
+  'tutorials/build-an-ai-code-reviewer/index.html',
   'first-principles/index.html',
   'about/index.html',
 ]) {

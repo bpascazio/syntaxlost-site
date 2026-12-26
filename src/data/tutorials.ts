@@ -1,6 +1,6 @@
 export type TutorialStatus = 'live' | 'coming-soon';
 
-export type TutorialTierId = 'apprentice' | 'journeyman' | 'craftsman';
+export type TutorialTierId = 'apprentice' | 'journeyman' | 'craftsman' | 'master';
 
 export type TutorialTier = {
   id: TutorialTierId;
@@ -37,6 +37,11 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'craftsman',
     label: 'Craftsman',
     description: 'Advanced craft — embeddings, search by meaning, and deeper tools on the press.',
+  },
+  {
+    id: 'master',
+    label: 'Master',
+    description: 'Big-picture systems — Grok-style agents, AI code review, and how the pieces fit.',
   },
 ];
 
@@ -131,6 +136,28 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     href: '/tutorials/search-a-codebase-by-meaning/',
     status: 'live',
     meta: ['Craftsman · Tutorial 1', 'Embeddings', 'RAG'],
+  },
+  {
+    tier: 'master',
+    order: 1,
+    slug: 'build-a-grok-style-agent',
+    title: 'How to build a Grok-style agent',
+    description:
+      'Grok is a model inside a loop — with a router, tools, memory and an interface around it. Build that loop on your laptop with llama-server and a small working agent.',
+    href: '/tutorials/build-a-grok-style-agent/',
+    status: 'live',
+    meta: ['Master · Tutorial 1', 'Agent loop', 'Tools'],
+  },
+  {
+    tier: 'master',
+    order: 2,
+    slug: 'build-an-ai-code-reviewer',
+    title: 'How to build an AI code reviewer',
+    description:
+      'Build an AI code reviewer for merge requests: trigger, context builder, structured reviewer model, validator, and publisher — tested on a real buggy change with two local models.',
+    href: '/tutorials/build-an-ai-code-reviewer/',
+    status: 'live',
+    meta: ['Master · Tutorial 2', 'Code review', 'CI'],
   },
 ];
 

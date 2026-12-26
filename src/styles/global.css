@@ -810,6 +810,28 @@ a.term-card:hover,
   font-size: 0.86rem;
 }
 
+.essay pre.mermaid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  padding: 1.15rem 1rem 1rem;
+  background: color-mix(in srgb, var(--card) 88%, var(--accent-soft));
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  color: var(--fg);
+  font-family: var(--serif);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.essay pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
 .essay table {
   border-collapse: collapse;
   width: 100%;

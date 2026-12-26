@@ -20,6 +20,7 @@
     "@fontsource-variable/fraunces": "^5.2.8",
     "@fontsource-variable/source-serif-4": "^5.2.6",
     "@fontsource/ibm-plex-mono": "^5.2.6",
-    "astro": "^5.16.0"
+    "astro": "^5.16.0",
+    "mermaid": "^11.17.2"
   }
 }

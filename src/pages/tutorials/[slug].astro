@@ -20,6 +20,7 @@ const seriesItem = getTutorialBySlug(tutorial.id);
 const badge = seriesItem
   ? tutorialBadge(seriesItem)
   : `Tutorial ${tutorial.data.order}`;
+const hasMermaid = tutorial.body.includes('```mermaid');
 ---
 
 <Base title={tutorial.data.title} description={tutorial.data.description}>
@@ -47,4 +48,9 @@ const badge = seriesItem
     </p>
   </article>
   <script is:inline src="/scripts/essay-copy.js"></script>
+  {hasMermaid && (
+    <script>
+      import '../../scripts/essay-mermaid.ts';
+    </script>
+  )}
 </Base>

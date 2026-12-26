@@ -18,7 +18,7 @@ export const firstPrinciples: Principle[] = [
     slug: 'model',
     definition: 'The trained program that takes an input and predicts an output.',
     deepDive: {
-      body: 'Physically, a model is two things: a file of Weights (often hundreds of gigabytes) and the code that runs them, usually a Transformer. For a language model, the prediction is just one thing: the most likely next Token, given all the text so far. It writes a whole answer one token at a time: it predicts the next token, adds it to the end of the text, then feeds the longer text back in to predict the one after that. Running this loop is called Inference.',
+      body: 'Physically, a model is two things: a file of Weights (often hundreds of gigabytes) and the code that runs them, usually a Transformer. For a language model, each step produces a probability for every possible next Token, given all the text so far, and a sampler picks one. Always picking the most likely token is steady and repetitive. Picking in proportion to those probabilities is why the same prompt can come back differently. It writes a whole answer one token at a time: pick a token, add it to the end of the text, then feed the longer text back in and pick the one after that. Running this loop is called Inference.',
       bullets: [
         {
           lead: 'The model has no memory',
@@ -47,6 +47,24 @@ export const firstPrinciples: Principle[] = [
       'The billions of numbers inside a model, tuned during training, that store what it has learned.',
     deepDive: {
       body: 'The billions of numbers inside a model, tuned during training, that store what it has learned. Each weight is one number, and they\'re arranged into large matrices. As text moves through the model, each layer multiplies it by these matrices and passes the result on to the next layer. Most of the work a model does is matrix multiplication.',
+    },
+  },
+  {
+    term: 'Training',
+    slug: 'training',
+    definition:
+      'Tuning the weights on examples so the model\'s next guess is less wrong.',
+    deepDive: {
+      body: 'Training is how a model gets its Weights. Show it a huge amount of text and ask it, at every step, to guess the next Token. Each wrong guess nudges the weights so that token would have been a little more likely. Repeat this across billions of examples and the weights settle into whatever made those guesses better. The model does not keep the text as a library it can look up. It keeps a compressed habit of what tends to come next. The same guess later, with the weights left alone, is Inference.',
+    },
+  },
+  {
+    term: 'Post-training',
+    slug: 'post-training',
+    definition:
+      'A second round of training that turns a text predictor into a model that follows instructions.',
+    deepDive: {
+      body: 'A model that has only finished Training will continue whatever text you give it, in the style of what it read. Post-training is a further pass that teaches it to answer a person. It practices on examples of instructions paired with helpful replies, then gets steered toward the replies people preferred. After that, the same Transformer follows directions instead of merely finishing your sentence. You will see this called instruction tuning, RLHF, or alignment. Those names are different recipes for this second pass.',
     },
   },
   {
@@ -81,6 +99,15 @@ export const firstPrinciples: Principle[] = [
     term: 'Prompt',
     slug: 'prompt',
     definition: 'The input text and instructions you give a model to steer its output.',
+  },
+  {
+    term: 'Tool use',
+    slug: 'tool-use',
+    definition:
+      'Giving a model a way to call a program, then read the result back as text.',
+    deepDive: {
+      body: 'A model can only write tokens. Tool use is how it reaches anything else. The program calling the model offers a set of tools, such as search, reading a file, or running code. The model writes a request for one of them. The program runs that tool and pastes the result back into the Context window as ordinary text, and the model continues from there. It never runs the tool itself. An Agent is this pattern repeated in a loop, with the model deciding which tool comes next.',
+    },
   },
   {
     term: 'Agent',
@@ -118,10 +145,14 @@ export const firstPrinciples: Principle[] = [
 /** Concept names to accent inside deep-dive copy (longest first so "Context window" wins over "Context"). */
 const CONCEPT_NAMES = [
   'Context window',
+  'Post-training',
   'Transformer',
+  'Tool use',
   'Attention',
   'Inference',
+  'Training',
   'Weights',
+  'Agent',
   'Token',
 ] as const;
 

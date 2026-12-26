@@ -188,7 +188,7 @@ if (!about.includes("Hello, I'm Bob.")) fail('about missing Bob bio');
   const firstPara = about.indexOf('I built Syntax Lost as a software developer');
   const aboutBobHeading = about.indexOf('id="bio"');
   if (portraitAt < 0 || firstPara < 0 || portraitAt > firstPara) {
-    fail('about portrait should sit under the title, before the first paragraph');
+    fail('about portrait should sit inline before the first paragraph');
   }
   if (aboutBobHeading > 0 && portraitAt > aboutBobHeading) {
     fail('about portrait should not sit inside the About Bob section');

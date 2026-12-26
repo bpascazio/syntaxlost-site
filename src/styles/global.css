@@ -1097,15 +1097,16 @@ html.js .essay .copy {
 }
 
 .about-portrait {
-  margin: 0 auto 1.6rem;
-  width: 220px;
-  max-width: 45%;
+  float: left;
+  margin: 0 1.25rem 0.5rem 0;
+  width: 160px;
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: var(--card);
   box-shadow: var(--shadow);
   overflow: hidden;
-  padding: 0.4rem;
+  padding: 0.35rem;
+  shape-outside: margin-box;
 }
 
 .about-portrait img {
@@ -1117,6 +1118,16 @@ html.js .essay .copy {
   background: var(--bg-elev);
   object-fit: cover;
   aspect-ratio: 4 / 3;
+}
+
+.essay > h2 {
+  clear: both;
+}
+
+@media (max-width: 480px) {
+  .about-portrait {
+    width: 120px;
+  }
 }
 
 .tutorial-series-badge a {

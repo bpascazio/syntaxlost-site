@@ -142,6 +142,16 @@ if (!principles.includes('Read more')) fail('first principles missing Model expa
 if (!principles.includes('principle-dialog-model')) fail('first principles missing Model dialog');
 if (!principles.includes('Physically, a model is two things')) fail('first principles missing Model deep dive');
 if (!principles.includes('The model has no memory')) fail('first principles missing Model deep-dive bullets');
+if (!principles.includes('principle-dialog-transformer')) {
+  fail('first principles missing Transformer dialog');
+}
+if (!principles.includes('looks at the whole input at once')) {
+  fail('first principles missing Transformer deep dive');
+}
+if (!principles.includes('principle-dialog-weights')) fail('first principles missing Weights dialog');
+if (!principles.includes('Most of the work a model does is matrix multiplication')) {
+  fail('first principles missing Weights deep dive');
+}
 if (!principles.includes('principle-dialog-agent')) fail('first principles missing Agent dialog');
 if (!principles.includes('Simon Willison')) fail('first principles missing Agent deep dive');
 if (!principles.includes('The real test is who decides the next step')) {

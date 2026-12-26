@@ -62,15 +62,17 @@ const withDeepDive = firstPrinciples.filter((item) => item.deepDive);
           <h2>{item.term}</h2>
           <div class="principle-dialog-body">
             <p set:html={highlightConcepts(item.deepDive!.body)} />
-            <ul>
-              {item.deepDive!.bullets.map((bullet) => (
-                <li>
-                  <strong set:html={highlightConcepts(bullet.lead)} />
-                  {' — '}
-                  <span set:html={highlightConcepts(bullet.text)} />
-                </li>
-              ))}
-            </ul>
+            {item.deepDive!.bullets && item.deepDive!.bullets.length > 0 && (
+              <ul>
+                {item.deepDive!.bullets.map((bullet) => (
+                  <li>
+                    <strong set:html={highlightConcepts(bullet.lead)} />
+                    {' — '}
+                    <span set:html={highlightConcepts(bullet.text)} />
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </dialog>

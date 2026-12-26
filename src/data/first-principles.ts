@@ -1,6 +1,6 @@
 export type PrincipleDeepDive = {
   body: string;
-  bullets: Array<{ lead: string; text: string }>;
+  bullets?: Array<{ lead: string; text: string }>;
 };
 
 export type Principle = {
@@ -36,12 +36,18 @@ export const firstPrinciples: Principle[] = [
     slug: 'transformer',
     definition:
       'The neural network architecture behind modern AI that looks at all parts of an input together to see how words relate.',
+    deepDive: {
+      body: 'The neural network architecture behind modern AI, introduced in the 2017 paper "Attention Is All You Need." Earlier models read text one token at a time and had to squeeze everything they\'d read into a small summary, so they lost track of details in long passages. The Transformer looks at the whole input at once and lets every token relate directly to every other token, using Attention. Because it processes everything in parallel, it runs efficiently on GPUs and can be trained on huge amounts of text, which is what made today\'s large models possible.',
+    },
   },
   {
     term: 'Weights',
     slug: 'weights',
     definition:
       'The billions of numbers inside a model, tuned during training, that store what it has learned.',
+    deepDive: {
+      body: 'The billions of numbers inside a model, tuned during training, that store what it has learned. Each weight is one number, and they\'re arranged into large matrices. As text moves through the model, each layer multiplies it by these matrices and passes the result on to the next layer. Most of the work a model does is matrix multiplication.',
+    },
   },
   {
     term: 'Tokens',
@@ -113,6 +119,7 @@ export const firstPrinciples: Principle[] = [
 const CONCEPT_NAMES = [
   'Context window',
   'Transformer',
+  'Attention',
   'Inference',
   'Weights',
   'Token',

@@ -1,0 +1,119 @@
+type HastNode = {
+  type: string;
+  tagName?: string;
+  value?: string;
+  properties?: Record<string, unknown>;
+  children?: HastNode[];
+};
+
+const SIDE_NOTE_THUMBS = [
+  {
+    src: '/images/callouts/sidenote-key-pen.jpg',
+    alt: 'Antique woodcut of a key and fountain pen',
+  },
+  {
+    src: '/images/callouts/sidenote-fountain-pen.jpg',
+    alt: 'Antique woodcut of a fountain pen, inkwell, and key',
+  },
+] as const;
+
+const FUN_FACT_THUMBS = [
+  {
+    src: '/images/callouts/funfact-mouse.jpg',
+    alt: 'Whimsical woodcut of a mouse with spectacles and a book',
+  },
+  {
+    src: '/images/callouts/funfact-rabbit.jpg',
+    alt: 'Whimsical woodcut of a rabbit in clover',
+  },
+  {
+    src: '/images/callouts/funfact-turtle.jpg',
+    alt: 'Whimsical woodcut of a turtle in ferns',
+  },
+] as const;
+
+function textOf(node: HastNode | undefined): string {
+  if (!node) return '';
+  if (node.type === 'text') return node.value ?? '';
+  return (node.children ?? []).map(textOf).join('');
+}
+
+function firstStrongLabel(node: HastNode): string {
+  if (node.tagName === 'strong' || node.tagName === 'b') return textOf(node).trim();
+  for (const child of node.children ?? []) {
+    const found = firstStrongLabel(child);
+    if (found) return found;
+  }
+  return '';
+}
+
+function calloutKind(label: string): 'sidenote' | 'funfact' | null {
+  if (/^side\s*note\b/i.test(label)) return 'sidenote';
+  if (/^fun\s*fact\b/i.test(label)) return 'funfact';
+  return null;
+}
+
+/**
+ * Turns Tutorial markdown blockquotes that begin with **Side note:** or
+ * **Fun fact:** into editorial callouts with rotating woodcut thumbnails.
+ */
+export function rehypeTutorialCallouts() {
+  let sideNoteIndex = 0;
+  let funFactIndex = 0;
+
+  return (tree: HastNode) => {
+    const visit = (node: HastNode, index: number | null, parent: HastNode | null) => {
+      if (node.children) {
+        // Copy before mutating while iterating.
+        const kids = [...node.children];
+        for (let i = 0; i < kids.length; i += 1) visit(kids[i], i, node);
+      }
+
+      if (node.tagName !== 'blockquote' || parent == null || index == null) return;
+
+      const label = firstStrongLabel(node);
+      const kind = calloutKind(label);
+      if (!kind) return;
+
+      const thumb =
+        kind === 'sidenote'
+          ? SIDE_NOTE_THUMBS[sideNoteIndex++ % SIDE_NOTE_THUMBS.length]
+          : FUN_FACT_THUMBS[funFactIndex++ % FUN_FACT_THUMBS.length];
+
+      const bodyChildren = node.children ?? [];
+      const replacement: HastNode = {
+        type: 'element',
+        tagName: 'aside',
+        properties: {
+          className: ['essay-callout', `essay-callout-${kind}`],
+        },
+        children: [
+          {
+            type: 'element',
+            tagName: 'img',
+            properties: {
+              className: ['essay-callout-thumb'],
+              src: thumb.src,
+              alt: thumb.alt,
+              width: 72,
+              height: 72,
+              loading: 'lazy',
+              decoding: 'async',
+            },
+            children: [],
+          },
+          {
+            type: 'element',
+            tagName: 'div',
+            properties: { className: ['essay-callout-body'] },
+            children: bodyChildren,
+          },
+        ],
+      };
+
+      parent.children![index] = replacement;
+    };
+
+    visit(tree, null, null);
+  };
+}

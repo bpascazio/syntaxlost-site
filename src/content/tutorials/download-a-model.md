@@ -1,5 +1,5 @@
 ---
-title: Download a model, open it up, and talk to it
+title: Understand models, tokens, and inference all in Python.
 description: Download a small Qwen model from Hugging Face, open its weights and tokenizer, and run it locally — first one token at a time, then in a simple chat.
 pubDate: 2026-12-24
 order: 1
@@ -14,7 +14,7 @@ The model is **Qwen2.5-0.5B-Instruct** from Hugging Face. It's free to use (Apac
 - **The Hub**, to download Qwen's model files with the `hf` command.
 - **`transformers`**, the library that loads those files and runs the model.
 
-> **Side note: why a million models?** The famous ones you use in apps, like Claude, ChatGPT and Gemini, aren't on Hugging Face at all, because their weights are kept private. Most of the million are open models and copies of them. A few companies release big base models, such as Meta's Llama, Alibaba's Qwen and Mistral, and then thousands of people upload their own versions: tuned for a language or a task, shrunk to run on smaller computers, or just experiments. Many aren't chatbots at all, but models for images, speech or translation.
+> **Side note: why a million models?** The famous ones you use in apps, like Claude, ChatGPT and Gemini, aren’t on Hugging Face at all, because their weights are kept private. Most of the million are open models and copies of them. A few companies release big base models, such as Meta’s Llama, Alibaba’s Qwen and Mistral, and then thousands of people upload their own versions: tuned for a language or a task, shrunk to run on smaller computers, or just experiments. Quite a few are tailored specifically for coding—trained heavily on source code to write, edit, and autocomplete programs. And many aren’t designed for chat at all, but for other jobs like generating images, transcribing speech, or translating between languages.
 
 Everything here is meant to be typed yourself. If you'd rather work through it with a coding agent, that's fine too. In a later section I will describe how to create your own custom coding agent so maybe hold out for that fun and bootstrap your experience.
 
@@ -22,7 +22,7 @@ Everything here is meant to be typed yourself. If you'd rather work through it w
 
 ## 1. Set up a folder
 
-> **You need Python 3.11 or newer**, because the current `transformers` won't install on anything older. On a Mac, don't use the `python3` that comes with macOS: it's Python 3.9, and pip gets stuck trying old library versions that don't fit together. Install a current Python with `brew install python@3.12`. Homebrew installs it as `python3.12`, so plain `python3` still means the old 3.9 until you're inside the virtual environment. On Linux, check `python3 --version`, and if it's 3.11 or newer, type `python3` wherever this says `python3.12`.
+> **You need Python 3.11 or newer**, because the current `transformers` Python library won’t install on anything older. On a Mac, don't use the `python3` that comes with macOS: it's Python 3.9, and pip gets stuck trying old library versions that don't fit together. Install a current Python with `brew install python@3.12`. Homebrew installs it as `python3.12`, so plain `python3` still means the old 3.9 until you're inside the virtual environment. On Linux, check `python3 --version`, and if it's 3.11 or newer, type `python3` wherever this says `python3.12`.
 >
 > *Last updated December 24, 2026, when the current `transformers` was 5.27.1. Version requirements change, so check [pypi.org/project/transformers](https://pypi.org/project/transformers) if this step fails.*
 

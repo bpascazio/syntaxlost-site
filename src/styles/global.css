@@ -733,6 +733,60 @@ a.term-card:hover,
   font-style: italic;
 }
 
+.essay-callout {
+  display: flex;
+  gap: 0.95rem;
+  align-items: flex-start;
+  margin: 1.5rem 0;
+  padding: 0.95rem 1rem;
+  background: color-mix(in srgb, var(--card) 88%, var(--accent-soft));
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-style: italic;
+}
+
+.essay-callout-thumb {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, var(--border));
+  background: var(--bg-elev);
+}
+
+.essay-callout-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.essay-callout-body > :first-child {
+  margin-top: 0;
+}
+
+.essay-callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+.essay-callout-body p,
+.essay-callout-body ol,
+.essay-callout-body ul {
+  margin: 0.55rem 0;
+}
+
+@media (max-width: 560px) {
+  .essay-callout {
+    flex-wrap: wrap;
+  }
+
+  .essay-callout-thumb {
+    width: 68px;
+    height: 68px;
+  }
+}
+
 .essay code,
 .chapter-note code {
   font-family: var(--mono);

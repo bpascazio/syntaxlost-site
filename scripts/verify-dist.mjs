@@ -120,7 +120,7 @@ if (!fs.existsSync(path.join(dist, 'images/home-printing-press-woodcut.jpg'))) {
   fail('missing home-printing-press-woodcut.jpg');
 }
 if (!home.includes('Code along')) fail('home tutorial teaser missing');
-if (!home.includes('Download a model, open it up, and talk to it')) fail('home missing Tutorial 1');
+if (!home.includes('Understand models, tokens, and inference all in Python.')) fail('home missing Tutorial 1');
 if (!home.includes('/tutorials/download-a-model/')) fail('home missing Tutorial 1 link');
 if (!home.includes('Put your model behind an API')) fail('home missing Tutorial 2');
 if (!home.includes('/tutorials/python-api/')) fail('home missing Tutorial 2 link');
@@ -158,7 +158,7 @@ if (!anythingGoes.includes('anything-goes-in-ai.jpg')) fail('Anything Goes post 
 if (!anythingGoes.includes('wat is a sintax eror??')) fail('Anything Goes post missing illustrative typos');
 if (!anythingGoes.includes('/tutorials/download-a-model/')) fail('Anything Goes post missing tutorial link');
 if (!fs.existsSync(path.join(dist, 'images/anything-goes-in-ai.jpg'))) fail('missing anything-goes-in-ai.jpg');
-if (!tutorials.includes('Download a model, open it up, and talk to it')) fail('tutorials index missing Tutorial 1');
+if (!tutorials.includes('Understand models, tokens, and inference all in Python.')) fail('tutorials index missing Tutorial 1');
 if (!tutorials.includes('Put your model behind an API')) fail('tutorials index missing Tutorial 2');
 if (!tutorials.includes('Make it fast with llama-server')) fail('tutorials index missing Tutorial 3');
 if (!tutorials.includes('Build a chatbot that remembers')) fail('tutorials index missing Tutorial 4');
@@ -178,6 +178,28 @@ const tutorial2 = read('tutorials/python-api/index.html');
 const tutorial3 = read('tutorials/llama-server/index.html');
 const tutorial4 = read('tutorials/chat-with-memory/index.html');
 const tutorial6 = read('tutorials/openrouter/index.html');
+if (!tutorial1.includes('Understand models, tokens, and inference all in Python.')) {
+  fail('Tutorial 1 missing updated title');
+}
+if (tutorial1.includes('Download a model, open it up, and talk to it')) {
+  fail('Tutorial 1 still has old title');
+}
+if (!tutorial1.includes('tailored specifically for coding')) {
+  fail('Tutorial 1 missing rewritten million-models side note');
+}
+if (!tutorial1.includes('transformers</code> Python library')) {
+  fail('Tutorial 1 missing transformers Python library phrasing');
+}
+if (!tutorial1.includes('essay-callout')) fail('Tutorial 1 missing callout markup');
+if (!tutorial1.includes('/images/callouts/sidenote-key-pen.jpg')) {
+  fail('Tutorial 1 missing sidenote key-pen woodcut');
+}
+if (!tutorial1.includes('/images/callouts/sidenote-fountain-pen.jpg')) {
+  fail('Tutorial 1 missing sidenote fountain-pen woodcut');
+}
+if (!tutorial1.includes('/images/callouts/funfact-mouse.jpg')) {
+  fail('Tutorial 1 missing funfact mouse woodcut');
+}
 if (!tutorial1.includes('Jensen Huang')) fail('Tutorial 1 missing Jensen Huang fix');
 if (tutorial1.includes('Jason Huang')) fail('Tutorial 1 still has Jason Huang typo');
 if (tutorial1.includes('DRAFT for Bob')) fail('Tutorial 1 still has draft comment');

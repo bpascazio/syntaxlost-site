@@ -17,7 +17,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     order: 1,
     slug: 'download-a-model',
-    title: 'Download a model, open it up, and talk to it',
+    title: 'Understand models, tokens, and inference all in Python.',
     description:
       'Download a small Qwen model from Hugging Face, open its weights and tokenizer, and run it locally — first one token at a time, then in a simple chat.',
     href: '/tutorials/download-a-model/',

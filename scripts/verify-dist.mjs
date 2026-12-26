@@ -254,8 +254,11 @@ if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
   if (/\.hero-woodcut\{[^}]*max-width:40rem/.test(css)) {
     fail('hero-woodcut still hard-coded to max-width:40rem');
   }
-  if (!css.includes('scrollbar-gutter:stable') && !css.includes('scrollbar-gutter: stable')) {
-    fail('CSS missing scrollbar-gutter: stable');
+  if (
+    !css.includes('scrollbar-gutter:stable both-edges') &&
+    !css.includes('scrollbar-gutter: stable both-edges')
+  ) {
+    fail('CSS missing scrollbar-gutter: stable both-edges');
   }
   if (
     !css.includes('@view-transition') ||

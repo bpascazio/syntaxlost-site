@@ -5,6 +5,11 @@
   line-height: 1.72;
 }
 
+/* Match the site shell so the coding-agent layout shares header/footer gutters. */
+.tutorial .layout {
+  max-width: var(--shell-max);
+}
+
 .tutorial h1,
 .tutorial h2,
 .tutorial h3 {

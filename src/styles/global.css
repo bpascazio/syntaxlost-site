@@ -348,16 +348,31 @@ body:has(.page.home) .site-footer-inner {
 
 .home .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 40rem);
-  gap: 2.5rem 3.5rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 1.8rem;
   padding: 1.2rem 0 2.8rem;
+  text-align: center;
+}
+
+.home .hero-copy {
+  width: 100%;
+  max-width: 40rem;
 }
 
 .home .hero h1 {
-  font-size: clamp(3.4rem, 7vw, 5.5rem);
-  line-height: 0.94;
+  font-size: clamp(3.2rem, 8vw, 5rem);
+  line-height: 0.96;
   font-variation-settings: 'SOFT' 30, 'WONK' 1, 'opsz' 144;
+}
+
+.home .lede {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home .actions {
+  justify-content: center;
 }
 
 .actions {
@@ -401,15 +416,15 @@ body:has(.page.home) .site-footer-inner {
 }
 
 .machine {
-  margin: 0;
+  margin: 0 auto;
   width: 100%;
-  max-width: 40rem; /* Match .essay / blog reading column */
+  max-width: 26rem;
 }
 
 .hero-woodcut {
-  margin: 0;
+  margin: 0 auto;
   width: 100%;
-  max-width: 40rem;
+  max-width: 26rem;
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: var(--card);
@@ -431,7 +446,8 @@ body:has(.page.home) .site-footer-inner {
 .rooms {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2.2rem 3rem;
+  gap: 2.2rem 2.5rem;
+  width: 100%;
   border-top: 1px solid var(--border);
   padding-top: 2rem;
 }
@@ -498,6 +514,8 @@ body:has(.page.home) .site-footer-inner {
 }
 
 .principles-preview {
+  width: 100%;
+  max-width: none;
   margin-top: 2.6rem;
   padding-top: 2rem;
   border-top: 1px solid var(--border);
@@ -1289,9 +1307,23 @@ html.js .essay .copy {
     grid-template-columns: 1fr;
   }
 
+  .home .hero {
+    text-align: left;
+    justify-items: stretch;
+  }
+
+  .home .actions {
+    justify-content: flex-start;
+  }
+
+  .home .lede {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
   .machine,
   .hero-woodcut {
-    max-width: 40rem;
+    max-width: 100%;
   }
 
   .site-header-inner {

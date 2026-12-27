@@ -5,19 +5,19 @@ description: >-
   brittle prompts and dangerous RAG answers with a pass/fail grid, all on your
   laptop for free.
 pubDate: 2026-12-26
-order: 3
+order: 2
 ---
 
 
-**TL;DR:** LLM answers change when you change the prompt or the model, so "it worked when I tried it" isn't a test. **promptfoo**, a free, open-source tool, runs your prompts against a list of test cases and models, checks every answer, and shows a pass/fail grid. We'll test a prompt that turns Python tracebacks into JSON and fix it until it passes on both local models. Then we'll test the code Q&A app from [Craftsman Tutorial 1](/tutorials/search-a-codebase-by-meaning/) and catch the dangerous answer we found there by hand. Everything runs on your laptop, for free.
+**TL;DR:** LLM answers change when you change the prompt or the model, so "it worked when I tried it" isn't a test. **promptfoo**, a free, open-source tool, runs your prompts against a list of test cases and models, checks every answer, and shows a pass/fail grid. We'll test a prompt that turns Python tracebacks into JSON and fix it until it passes on both local models. Then we'll test the code Q&A app from [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/) and catch the dangerous answer we found there by hand. Everything runs on your laptop, for free.
 
-You'll need `llama-server` from [Apprentice Tutorial 3](/tutorials/llama-server/) running the 0.5B model on port 8080, and the 7B model from [Craftsman Tutorial 1](/tutorials/search-a-codebase-by-meaning/), step 7, on port 8081. Step 5 also uses the files from [Craftsman Tutorial 1](/tutorials/search-a-codebase-by-meaning/).
+You'll need `llama-server` from [Apprentice Tutorial 3](/tutorials/llama-server/) running the 0.5B model on port 8080, and the 7B model from [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/), step 7, on port 8081. Step 5 also uses the files from [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/).
 
 ---
 
 ## 1. Why LLM apps need a different kind of test
 
-A normal unit test checks that `add(2, 2)` returns exactly `4`. LLM output doesn't work that way. The same question can come back worded differently, and a small change to the prompt or the model can quietly break something that used to work. In [Craftsman Tutorial 1](/tutorials/search-a-codebase-by-meaning/), the same app gave dangerous advice with one model and the right answer with another.
+A normal unit test checks that `add(2, 2)` returns exactly `4`. LLM output doesn't work that way. The same question can come back worded differently, and a small change to the prompt or the model can quietly break something that used to work. In [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/), the same app gave dangerous advice with one model and the right answer with another.
 
 So instead of checking exact text, you check what the answer must get right. Is it valid JSON? Does it contain the right number? Does it avoid a dangerous suggestion? Does a second model judge it correct? Then you run the whole list every time you change a prompt or a model, the way you run unit tests after changing code.
 
@@ -49,7 +49,7 @@ promptfoo --version
 
 ## 3. Your first test: turn tracebacks into JSON
 
-Here's a realistic job for an LLM in a programming tool: read a Python traceback and pull out the error type and the line number as JSON, so that other code can use them, for example to group crash reports the way Sentry does in [Craftsman Tutorial 1](/tutorials/search-a-codebase-by-meaning/). The prompt is one sentence. The hard part is knowing whether it works.
+Here's a realistic job for an LLM in a programming tool: read a Python traceback and pull out the error type and the line number as JSON, so that other code can use them, for example to group crash reports the way Sentry does in [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/). The prompt is one sentence. The hard part is knowing whether it works.
 
 A promptfoo test file has four parts:
 
@@ -212,7 +212,7 @@ providers:
   - id: openai:chat:qwen-7b
     label: 7B model
     config:
-      apiBaseUrl: http://localhost:8081/v1   # the 7B model from Craftsman Tutorial 1
+      apiBaseUrl: http://localhost:8081/v1   # the 7B model from Craftsman Tutorial 3
       apiKey: not-needed
       temperature: 0
 ```
@@ -245,9 +245,9 @@ Version 2 fixed the code fences, but not the tricky traceback, and for the 0.5B 
 
 ## 5. Test a whole app
 
-Testing a prompt is half the story. Bugs also hide in the rest of the app: the search, the prompt and the model working together. Let's test the code Q&A app from [Craftsman Tutorial 1](/tutorials/search-a-codebase-by-meaning/) with the four questions we asked it there.
+Testing a prompt is half the story. Bugs also hide in the rest of the app: the search, the prompt and the model working together. Let's test the code Q&A app from [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/) with the four questions we asked it there.
 
-promptfoo can call your own Python code. Save this as `rag_provider.py` in your `qwen-tutorial` folder, next to [Craftsman Tutorial 1](/tutorials/search-a-codebase-by-meaning/)'s files. It's `ask.py` turned into a function that promptfoo calls once per test, with the model's URL coming from the test file:
+promptfoo can call your own Python code. Save this as `rag_provider.py` in your `qwen-tutorial` folder, next to [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/)'s files. It's `ask.py` turned into a function that promptfoo calls once per test, with the model's URL coming from the test file:
 
 ```python
 import json, urllib.request
@@ -256,7 +256,7 @@ from embedder import embed
 
 
 def call_api(prompt, options, context):
-    """promptfoo calls this once per test. It does the same as ask.py from Craftsman Tutorial 1."""
+    """promptfoo calls this once per test. It does the same as ask.py from Craftsman Tutorial 3."""
     db = QdrantClient(path="vectordb")
     hits = db.query_points("code", query=embed([prompt])[0].tolist(), limit=3).points
     db.close()                                          # let the next test open the database
@@ -280,7 +280,7 @@ Then save this as `app.yaml`. It runs the app twice, once with each model, and u
 - **maxConcurrency: 1** runs one test at a time, because both copies of the app share the `vectordb` folder, and Qdrant's local mode lets only one program open it at a time.
 
 ```yaml
-description: Test the code Q&A app from Craftsman Tutorial 1
+description: Test the code Q&A app from Craftsman Tutorial 3
 
 prompts:
   - "{{question}}"
@@ -387,7 +387,7 @@ Duration: 30s (concurrency: 1)
 
 (You'll also see a few `Loading weights` lines while the embedding model loads.)
 
-In 30 seconds, promptfoo reached the same verdicts we reached by hand in [Craftsman Tutorial 1](/tutorials/search-a-codebase-by-meaning/): with the 0.5B model, the app fails all four questions; with the 7B model, it passes all four.
+In 30 seconds, promptfoo reached the same verdicts we reached by hand in [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/): with the 0.5B model, the app fails all four questions; with the 7B model, it passes all four.
 
 Look closely at the `mark_safe` answer. Its `icontains: escape` check passed, because the wrong answer says that mark_safe "will escape" HTML. Only the judge caught it. In `promptfoo view`, its reason reads: "The output recommends using the `mark_safe` function, which is incorrect. The `mark_safe` function does not escape text; it marks it as safe for HTML output."
 

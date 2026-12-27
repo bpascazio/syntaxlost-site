@@ -153,35 +153,35 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'craftsman',
     order: 1,
-    slug: 'search-a-codebase-by-meaning',
-    title: 'Search a codebase by meaning',
-    description:
-      'Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.',
-    href: '/tutorials/search-a-codebase-by-meaning/',
-    status: 'live',
-    meta: ['Craftsman · Tutorial 1', 'Embeddings', 'RAG'],
-  },
-  {
-    tier: 'craftsman',
-    order: 2,
     slug: 'openrouter',
     title: 'Connect to a cloud model gateway (OpenRouter)',
     description:
       'Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your coding agent.',
     href: '/tutorials/openrouter/',
     status: 'coming-soon',
-    meta: ['Craftsman · Tutorial 2', 'Coming soon'],
+    meta: ['Craftsman · Tutorial 1', 'Coming soon'],
   },
   {
     tier: 'craftsman',
-    order: 3,
+    order: 2,
     slug: 'test-prompts-with-promptfoo',
     title: 'Test your prompts and LLM apps with promptfoo',
     description:
       'Use promptfoo to test prompts and LLM apps against local models — catch brittle prompts and dangerous RAG answers with a pass/fail grid, all on your laptop for free.',
     href: '/tutorials/test-prompts-with-promptfoo/',
     status: 'live',
-    meta: ['Craftsman · Tutorial 3', 'promptfoo', 'Eval'],
+    meta: ['Craftsman · Tutorial 2', 'promptfoo', 'Eval'],
+  },
+  {
+    tier: 'craftsman',
+    order: 3,
+    slug: 'search-a-codebase-by-meaning',
+    title: 'Search a codebase by meaning',
+    description:
+      'Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.',
+    href: '/tutorials/search-a-codebase-by-meaning/',
+    status: 'live',
+    meta: ['Craftsman · Tutorial 3', 'Embeddings', 'RAG'],
   },
   {
     tier: 'master',

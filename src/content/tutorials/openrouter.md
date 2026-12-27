@@ -2,7 +2,7 @@
 title: Connect to a cloud model gateway (OpenRouter)
 description: Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your coding agent.
 pubDate: 2026-12-24
-order: 2
+order: 1
 comingSoon: true
 ---
 

@@ -226,6 +226,6 @@ A server is a program with the permissions you give it. Before it goes in `SERVE
 
 ## 9. What just happened
 
-Tutorial 3's client stayed put. You changed the subprocess, merged more than one `tools/list`, and routed `tools/call` by name. Ready-made servers, vendor servers, and the custom FastMCP server all fit that shape. The Journeyman assistant can now borrow tools. Next craft is search: finding the right passages in a large codebase by meaning.
+Tutorial 3's client stayed put. You changed the subprocess, merged more than one `tools/list`, and routed `tools/call` by name. Ready-made servers, vendor servers, and the custom FastMCP server all fit that shape. The Journeyman assistant can now borrow tools. Next craft is the Craftsman bench: a cloud gateway, prompt evals, then search by meaning.
 
-Next: [Craftsman · Tutorial 1](/tutorials/search-a-codebase-by-meaning/)
+Next: [Craftsman · Tutorial 1](/tutorials/openrouter/) (coming soon), then [Craftsman · Tutorial 2](/tutorials/test-prompts-with-promptfoo/) and [Craftsman · Tutorial 3](/tutorials/search-a-codebase-by-meaning/).

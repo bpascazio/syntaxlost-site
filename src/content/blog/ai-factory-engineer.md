@@ -50,8 +50,12 @@ So here's where I've landed. I think 2027 needs two things.
 
 The first is the AI factory engineer. This is the person who builds the production line: the pipeline, the gates, and the agents that take a spec and get it safely to production, aimed at problems where speed really pays off. They build the replicator. If someone is specifically connecting the dots from the idea, "hot chocolate", to production, people actually drinking it, they're probably an AI factory engineer.
 
+AI factory engineers probably won't start from nothing. They'll build on a foundation, either an outside platform like the OpenAI API or a company's own internal infrastructure. The internal route may well be the safer one, because the code, the data and the agents' actions all stay inside the company's walls.
+
 The second is supercharged product engineering. These are the creators, the people with the taste, experience and judgment to decide what is worth building. AI should make them dramatically more capable, not replace them.
 
 Underneath both, AI engineers keep building the harness, the tools and the systems that make these two pieces work. The creativity and the production line. One without the other is either a great idea that never ships or a factory full of things nobody wants.
+
+For all of this, dogfooding matters. Engineers are the first customers of these factories. If we can find real product fit with our own engineering teams first, we can take what we learn and apply it to the supercharged product engineers, the factory's real customers.
 
 Along the way I'd keep asking where we spend our tokens and our time, and whether it creates business value. The old factories that changed the world didn't win because they were clever machines. They won because someone designed something people wanted, and the factory made enough of it for everyone. It made it fast, it made it efficiently, and the scale drove the cost down until almost anyone could afford one.

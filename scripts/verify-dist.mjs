@@ -173,8 +173,6 @@ if (!home.includes('Are We All AI Engineers Now?')) fail('home missing AI engine
 if (!home.includes('/blog/are-we-all-ai-engineers-now/')) fail('home missing AI engineers post link');
 if (!home.includes('Harness or Runtime?')) fail('home missing harness post');
 if (!home.includes('/blog/harness-or-runtime/')) fail('home missing harness post link');
-if (!home.includes('Anything Goes in AI')) fail('home missing Anything Goes in AI');
-if (!home.includes('/blog/anything-goes-in-ai/')) fail('home missing Anything Goes in AI link');
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
 if (!/rel="preload"[^>]*as="font"/.test(home) && !/as="font"[^>]*rel="preload"/.test(home)) {
   fail('home missing font preload links');

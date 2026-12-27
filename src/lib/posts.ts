@@ -5,9 +5,14 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type Post = CollectionEntry<'blog'>;
 export type TutorialDoc = CollectionEntry<'tutorials'>;
 
-function visible<T extends { data: { draft?: boolean; pubDate: Date } }>(entries: T[]): T[] {
+function visible<T extends { id: string; data: { draft?: boolean; pubDate: Date } }>(entries: T[]): T[] {
   const published = import.meta.env.PROD ? entries.filter((entry) => entry.data.draft !== true) : entries;
-  return published.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return published.sort((a, b) => {
+    const byDate = b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+    if (byDate !== 0) return byDate;
+    // Same calendar day: stable alphabetical id so newer same-day posts can list first by slug.
+    return a.id.localeCompare(b.id);
+  });
 }
 
 export async function getPosts(): Promise<Post[]> {

@@ -167,9 +167,12 @@ if (!home.includes('/tutorials/test-prompts-with-promptfoo/')) fail('home missin
 if (!hasClass(home, 'craft-preview-empty') && !home.includes('craft-preview-empty')) {
   fail('home missing Industrial Revolution empty-bench placeholder');
 }
+if (!home.includes('Are We All AI Engineers Now?')) fail('home missing AI engineers post');
+if (!home.includes('/blog/are-we-all-ai-engineers-now/')) fail('home missing AI engineers post link');
+if (!home.includes('Harness or Runtime?')) fail('home missing harness post');
+if (!home.includes('/blog/harness-or-runtime/')) fail('home missing harness post link');
 if (!home.includes('Anything Goes in AI')) fail('home missing Anything Goes in AI');
 if (!home.includes('/blog/anything-goes-in-ai/')) fail('home missing Anything Goes in AI link');
-if (!home.includes('Why Did I Create Syntax Lost?')) fail('home post teaser missing');
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
 if (!/rel="preload"[^>]*as="font"/.test(home) && !/as="font"[^>]*rel="preload"/.test(home)) {
   fail('home missing font preload links');
@@ -279,17 +282,37 @@ if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
 
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
+if (!feed.includes('Are We All AI Engineers Now?')) fail('RSS missing AI engineers post');
+if (!feed.includes('Harness or Runtime?')) fail('RSS missing harness post');
 if (!feed.includes('<rss')) fail('RSS is not a feed');
 
 /* —— Blog index: posts present; lede flexible —— */
 assertNonEmpty('blog index lede', elementText(blog, 'p', 'lede'));
+if (!blog.includes('Are We All AI Engineers Now?')) fail('blog index missing AI engineers post');
+if (!blog.includes('Harness or Runtime?')) fail('blog index missing harness post');
 if (!blog.includes('Anything Goes in AI')) fail('blog index missing Anything Goes in AI');
 if (!blog.includes('Why Did I Create Syntax Lost?')) fail('blog index missing welcome post');
+{
+  const engineersAt = blog.indexOf('Are We All AI Engineers Now?');
+  const harnessAt = blog.indexOf('Harness or Runtime?');
+  if (engineersAt < 0 || harnessAt < 0 || engineersAt > harnessAt) {
+    fail('blog index should list AI engineers post before harness post on the same day');
+  }
+}
 const anythingGoes = read('blog/anything-goes-in-ai/index.html');
 if (!anythingGoes.includes('anything-goes-in-ai.jpg')) fail('Anything Goes post missing woodcut');
 if (!anythingGoes.includes('wat is a sintax eror??')) fail('Anything Goes post missing illustrative typos');
 if (!anythingGoes.includes('/tutorials/download-a-model/')) fail('Anything Goes post missing tutorial link');
 if (!fs.existsSync(path.join(dist, 'images/anything-goes-in-ai.jpg'))) fail('missing anything-goes-in-ai.jpg');
+const aiEngineers = read('blog/are-we-all-ai-engineers-now/index.html');
+if (!aiEngineers.includes('toolsmith-woodcut.jpg')) fail('AI engineers post missing toolsmith woodcut');
+if (!aiEngineers.includes('Woodcut of a toolsmith at a workbench')) fail('AI engineers post missing woodcut alt');
+if (!aiEngineers.includes('WOODCUT_HERE')) {
+  /* placeholder must be gone */
+} else {
+  fail('AI engineers post still has WOODCUT_HERE placeholder');
+}
+if (!fs.existsSync(path.join(dist, 'images/toolsmith-woodcut.jpg'))) fail('missing toolsmith-woodcut.jpg');
 
 /* —— Tutorials index: tiers/titles; intro lede flexible —— */
 assertNonEmpty('tutorials index lede', elementText(tutorials, 'p', 'lede'));

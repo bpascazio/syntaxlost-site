@@ -110,6 +110,15 @@ export const firstPrinciples: Principle[] = [
     },
   },
   {
+    term: 'Agent harness',
+    slug: 'agent-harness',
+    definition:
+      'The software around a model: the prompt, the tools, and the loop that calls inference again.',
+    deepDive: {
+      body: 'On Syntax Lost, an Agent harness is the software wrapped around a model. It holds the prompt, the tools, and the loop: call Inference, run what the model asked for, call Inference again. Before AI, a harness meant a test harness, the rig that drives software through fixed checks. Agent builders now use the same word for this kit. Anthropic calls the Claude Agent SDK a harness. LangChain uses harness that way too, and runtime for the engine underneath, such as LangGraph. The longer explanation is <a href="/blog/harness-or-runtime/">Harness or Runtime?</a>',
+    },
+  },
+  {
     term: 'Agent',
     slug: 'agent',
     definition:
@@ -148,6 +157,7 @@ const CONCEPT_NAMES = [
   'Post-training',
   'Transformer',
   'Tool use',
+  'Agent harness',
   'Attention',
   'Inference',
   'Training',
@@ -160,7 +170,13 @@ export function highlightConcepts(text: string): string {
   let out = text;
   for (const name of CONCEPT_NAMES) {
     const re = new RegExp(`\\b(${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'g');
-    out = out.replace(re, '<span class="concept">$1</span>');
+    out = out.replace(re, (match, found: string, offset: number, source: string) => {
+      const before = source.slice(0, offset);
+      const open = (before.match(/<span\b/g) || []).length;
+      const close = (before.match(/<\/span>/g) || []).length;
+      if (open > close) return match;
+      return `<span class="concept">${found}</span>`;
+    });
   }
   return out;
 }

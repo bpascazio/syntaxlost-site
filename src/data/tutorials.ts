@@ -158,7 +158,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     slug: 'build-a-grok-style-agent',
     title: 'How to build a Grok-style agent',
     description:
-      'Grok is a model inside a loop — with a router, tools, memory and an interface around it. Build that loop on your laptop with llama-server and a small working agent.',
+      'Each answer is ordinary inference. Grok is the agent harness around those calls — a router, tools, memory and an interface. Build that agent harness on your laptop with llama-server and a small working agent.',
     href: '/tutorials/build-a-grok-style-agent/',
     status: 'live',
     meta: ['Master · Tutorial 1', 'Agent loop', 'Tools'],

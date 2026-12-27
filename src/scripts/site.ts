@@ -17,15 +17,20 @@ function syncTheme(theme: 'light' | 'dark') {
   if (color) color.setAttribute('content', theme === 'dark' ? '#12110e' : '#f4efe6');
 }
 
+/** Publish the sticky header's content height for scroll-padding / sticky offsets.
+ *  Safe because the header no longer uses --header-h as its own min-height. */
 function setHeaderHeight() {
   const header = document.querySelector('.site-header');
   if (!header) return;
-  root.style.setProperty('--header-h', `${header.getBoundingClientRect().height}px`);
+  const next = `${Math.ceil(header.getBoundingClientRect().height)}px`;
+  if (root.style.getPropertyValue('--header-h') === next) return;
+  root.style.setProperty('--header-h', next);
 }
 
 syncTheme(currentTheme());
 setHeaderHeight();
 window.addEventListener('resize', setHeaderHeight);
+window.visualViewport?.addEventListener('resize', setHeaderHeight);
 
 document.querySelector('.theme-toggle')?.addEventListener('click', () => {
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
@@ -35,5 +40,5 @@ document.querySelector('.theme-toggle')?.addEventListener('click', () => {
     /* Storage can be blocked. The choice still applies for this page view. */
   }
   syncTheme(next);
-  setHeaderHeight();
+  requestAnimationFrame(setHeaderHeight);
 });

@@ -106,7 +106,7 @@ llama-server -hf bartowski/Qwen3.8-27B-GGUF:Q4_K_M --port 8080
 llama-server -hf unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:Q4_K_M --port 8080
 ```
 
-Because the HTTP API on `http://localhost:8080` stays identical, every script in [Tutorials 4](/tutorials/chat-with-memory/) and [5](/tutorials/coding-agent/) works unchanged with any of these models. You swap the server command, not the Python.
+Because the HTTP API on `http://localhost:8080` stays identical, every script in [Apprentice Tutorial 4](/tutorials/chat-with-memory/) and the Journeyman assistant series works unchanged with any of these models. You swap the server command, not the Python.
 
 > **Leaderboards move.** These picks are dated December 2026. Check Hugging Face's GGUF search and a current local-LLM leaderboard before you download a multi-gigabyte file, in case a newer release has taken the crown for your memory band.
 

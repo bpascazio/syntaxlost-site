@@ -373,4 +373,4 @@ All right this time, from exactly the same search results. The search finds the 
 - **RAG** is search plus a chat model: find the right code, then let the model answer from it. When it fails, check whether the search found the right code before blaming the model.
 - It all ran on your laptop, with models from Hugging Face, no cloud and no bill.
 
-Next: the other way to find code. [Journeyman · Tutorial 1](/tutorials/coding-agent/) turns the chatbot from [Apprentice Tutorial 4](/tutorials/chat-with-memory/) into a coding agent that searches with grep and reads files itself, the way Claude Code and Cursor do today.
+Next: [Craftsman · Tutorial 2](/tutorials/openrouter/) (coming soon) swaps your local model for a cloud gateway. Or jump ahead to [Master · Tutorial 1](/tutorials/coding-agent/) — a coding agent that searches with grep and reads files itself, the way Claude Code and Cursor do today.

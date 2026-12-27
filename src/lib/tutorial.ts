@@ -110,7 +110,7 @@ export function tutorialFragment(): string {
   html = mustReplace(
     html,
     '<p class="brand">Build Your Own Coding Agent<small>in Python</small></p>',
-    '<p class="brand">Build Your Own Coding Agent<small>Journeyman · Tutorial 1 · in Python</small></p>',
+    '<p class="brand">Build Your Own Coding Agent<small>Master · Tutorial 1 · in Python</small></p>',
   );
   html = mustReplace(html, '</header>', `${downloads()}\n</header>`);
   html = linkAppendix(html);

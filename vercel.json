@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/tutorials/build-a-grok-style-agent",
+      "destination": "/tutorials/build-a-chatgpt-style-assistant/",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials/build-a-grok-style-agent/",
+      "destination": "/tutorials/build-a-chatgpt-style-assistant/",
+      "permanent": true
+    }
+  ]
+}

@@ -28,7 +28,7 @@ flowchart LR
     GN --> PB
 ```
 
-It's the agent from [Master Tutorial 1](/tutorials/build-a-grok-style-agent/) pointed at a single job. The model is the reviewer, and everything around it is ordinary code that you control.
+It's the tool loop from [Journeyman · Tutorial 2](/tutorials/give-it-tools/) pointed at a single job. The model is the reviewer, and everything around it is ordinary code that you control.
 
 ## Part 1: the trigger
 
@@ -258,6 +258,6 @@ def post_note(text):
 
 ## What's next
 
-`review.py` only reads. Give it read-only tools from [Master Tutorial 1](/tutorials/build-a-grok-style-agent/), like searching for where a changed function is called or reading its tests, and it can follow the change through the codebase instead of guessing from the diff alone. That's the same loop, now pointed at your pull requests.
+`review.py` only reads. Give it read-only tools from [Journeyman · Tutorial 2](/tutorials/give-it-tools/), like searching for where a changed function is called or reading its tests, and it can follow the change through the codebase instead of guessing from the diff alone. That's the same loop, now pointed at your pull requests.
 
-Next: [Master · Tutorial 3](/tutorials/test-prompts-with-promptfoo/) shows how to test prompts and whole LLM apps with promptfoo, so changes to a prompt or a model don't quietly break what used to work.
+Next: [Craftsman · Tutorial 3](/tutorials/test-prompts-with-promptfoo/) shows how to test prompts and whole LLM apps with promptfoo, so changes to a prompt or a model don't quietly break what used to work.

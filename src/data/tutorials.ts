@@ -38,18 +38,18 @@ export const tutorialTiers: TutorialTier[] = [
   {
     id: 'journeyman',
     label: 'Journeyman',
-    description: 'Agents and cloud gateways — tools, loops, and swapping models.',
+    description:
+      'One continuous project — a ChatGPT-style assistant that gains tools, then speaks MCP.',
   },
   {
     id: 'craftsman',
     label: 'Craftsman',
-    description: 'Advanced craft — embeddings, search by meaning, and deeper tools on the press.',
+    description: 'Advanced craft — embeddings, cloud gateways, and prompt evals.',
   },
   {
     id: 'master',
     label: 'Master',
-    description:
-      'Big-picture systems — Grok-style agents, AI code review, prompt evals, and how the pieces fit.',
+    description: 'Deep systems — a full coding agent and an AI code reviewer you control.',
   },
   {
     id: 'industrial-revolution',
@@ -109,13 +109,90 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'journeyman',
     order: 1,
+    slug: 'build-a-chatgpt-style-assistant',
+    title: 'Build a ChatGPT-style assistant',
+    description:
+      'Turn the Apprentice chatbot into a ChatGPT-style assistant: a clear system prompt, conversation history, and streaming replies on local llama-server.',
+    href: '/tutorials/build-a-chatgpt-style-assistant/',
+    status: 'live',
+    meta: ['Journeyman · Tutorial 1', 'Streaming', 'Chat'],
+  },
+  {
+    tier: 'journeyman',
+    order: 2,
+    slug: 'give-it-tools',
+    title: 'Give it tools',
+    description:
+      'Add function calling to the same assistant: the model requests a tool, your code runs it, and the result goes back into the conversation — calculator, time, web fetch, and a tool loop.',
+    href: '/tutorials/give-it-tools/',
+    status: 'live',
+    meta: ['Journeyman · Tutorial 2', 'Tools', 'Agent loop'],
+  },
+  {
+    tier: 'journeyman',
+    order: 3,
+    slug: 'build-an-mcp-server',
+    title: 'Build your own MCP server',
+    description:
+      'Learn the Model Context Protocol under the covers — JSON-RPC, transports, initialize, tools/resources/prompts — then build a FastMCP server and hook it into the assistant.',
+    href: '/tutorials/build-an-mcp-server/',
+    status: 'live',
+    meta: ['Journeyman · Tutorial 3', 'MCP', 'FastMCP'],
+  },
+  {
+    tier: 'journeyman',
+    order: 4,
+    slug: 'plug-into-external-mcp-servers',
+    title: 'Plug into external MCP servers',
+    description:
+      'Connect the assistant to ready-made MCP servers (filesystem, fetch, and more), manage several at once, and learn how to judge which servers to trust.',
+    href: '/tutorials/plug-into-external-mcp-servers/',
+    status: 'live',
+    meta: ['Journeyman · Tutorial 4', 'MCP clients', 'Trust'],
+  },
+  {
+    tier: 'craftsman',
+    order: 1,
+    slug: 'search-a-codebase-by-meaning',
+    title: 'Search a codebase by meaning',
+    description:
+      'Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.',
+    href: '/tutorials/search-a-codebase-by-meaning/',
+    status: 'live',
+    meta: ['Craftsman · Tutorial 1', 'Embeddings', 'RAG'],
+  },
+  {
+    tier: 'craftsman',
+    order: 2,
+    slug: 'openrouter',
+    title: 'Connect to a cloud model gateway (OpenRouter)',
+    description:
+      'Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your coding agent.',
+    href: '/tutorials/openrouter/',
+    status: 'coming-soon',
+    meta: ['Craftsman · Tutorial 2', 'Coming soon'],
+  },
+  {
+    tier: 'craftsman',
+    order: 3,
+    slug: 'test-prompts-with-promptfoo',
+    title: 'Test your prompts and LLM apps with promptfoo',
+    description:
+      'Use promptfoo to test prompts and LLM apps against local models — catch brittle prompts and dangerous RAG answers with a pass/fail grid, all on your laptop for free.',
+    href: '/tutorials/test-prompts-with-promptfoo/',
+    status: 'live',
+    meta: ['Craftsman · Tutorial 3', 'promptfoo', 'Eval'],
+  },
+  {
+    tier: 'master',
+    order: 1,
     slug: 'coding-agent',
     title: 'Build Your Own Coding Agent in Python',
     description:
       'Ten short chapters. You write a Python agent that creates files, runs them, reads the errors, and tries again. Every line is yours to type.',
     href: '/tutorials/coding-agent/',
     status: 'live',
-    meta: ['Journeyman · Tutorial 1', '10 chapters', 'Python'],
+    meta: ['Master · Tutorial 1', '10 chapters', 'Python'],
     download: '/downloads/coding-agent/coding-agent-tutorial.zip',
     chapters: [
       { id: 'ch1', title: 'Setup and the first call' },
@@ -131,39 +208,6 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     ],
   },
   {
-    tier: 'journeyman',
-    order: 2,
-    slug: 'openrouter',
-    title: 'Connect to a cloud model gateway (OpenRouter)',
-    description:
-      'Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your Journeyman coding agent.',
-    href: '/tutorials/openrouter/',
-    status: 'coming-soon',
-    meta: ['Journeyman · Tutorial 2', 'Coming soon'],
-  },
-  {
-    tier: 'craftsman',
-    order: 1,
-    slug: 'search-a-codebase-by-meaning',
-    title: 'Search a codebase by meaning',
-    description:
-      'Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.',
-    href: '/tutorials/search-a-codebase-by-meaning/',
-    status: 'live',
-    meta: ['Craftsman · Tutorial 1', 'Embeddings', 'RAG'],
-  },
-  {
-    tier: 'master',
-    order: 1,
-    slug: 'build-a-grok-style-agent',
-    title: 'How to build a Grok-style agent',
-    description:
-      'Each answer is ordinary inference. Grok is the agent harness around those calls — a router, tools, memory and an interface. Build that agent harness on your laptop with llama-server and a small working agent.',
-    href: '/tutorials/build-a-grok-style-agent/',
-    status: 'live',
-    meta: ['Master · Tutorial 1', 'Agent loop', 'Tools'],
-  },
-  {
     tier: 'master',
     order: 2,
     slug: 'build-an-ai-code-reviewer',
@@ -173,17 +217,6 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     href: '/tutorials/build-an-ai-code-reviewer/',
     status: 'live',
     meta: ['Master · Tutorial 2', 'Code review', 'CI'],
-  },
-  {
-    tier: 'master',
-    order: 3,
-    slug: 'test-prompts-with-promptfoo',
-    title: 'Test your prompts and LLM apps with promptfoo',
-    description:
-      'Use promptfoo to test prompts and LLM apps against local models — catch brittle prompts and dangerous RAG answers with a pass/fail grid, all on your laptop for free.',
-    href: '/tutorials/test-prompts-with-promptfoo/',
-    status: 'live',
-    meta: ['Master · Tutorial 3', 'promptfoo', 'Eval'],
   },
 ];
 
@@ -206,5 +239,5 @@ export function tutorialsInTier(tierId: TutorialTierId): TutorialSeriesItem[] {
 /** First live tutorial — homepage starting point. */
 export const featuredTutorial = tutorialSeries[0];
 
-/** Long coding-agent tutorial (Journeyman · Tutorial 1). */
+/** Long coding-agent tutorial (Master · Tutorial 1). */
 export const codingAgentTutorial = tutorialSeries.find((t) => t.slug === 'coding-agent')!;

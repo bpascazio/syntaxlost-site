@@ -8,6 +8,7 @@ pubDate: 2026-12-26
 order: 3
 ---
 
+
 **TL;DR:** LLM answers change when you change the prompt or the model, so "it worked when I tried it" isn't a test. **promptfoo**, a free, open-source tool, runs your prompts against a list of test cases and models, checks every answer, and shows a pass/fail grid. We'll test a prompt that turns Python tracebacks into JSON and fix it until it passes on both local models. Then we'll test the code Q&A app from [Craftsman Tutorial 1](/tutorials/search-a-codebase-by-meaning/) and catch the dangerous answer we found there by hand. Everything runs on your laptop, for free.
 
 You'll need `llama-server` from [Apprentice Tutorial 3](/tutorials/llama-server/) running the 0.5B model on port 8080, and the 7B model from [Craftsman Tutorial 1](/tutorials/search-a-codebase-by-meaning/), step 7, on port 8081. Step 5 also uses the files from [Craftsman Tutorial 1](/tutorials/search-a-codebase-by-meaning/).
@@ -417,4 +418,4 @@ With only version 3 of the prompt, every test passes and the exit code is 0. Tha
 - You can test a whole app, not just a prompt, by letting promptfoo call your own code.
 - It all ran on your laptop, with no cloud and no bill.
 
-Next: [Journeyman · Tutorial 1](/tutorials/coding-agent/) — the coding agent, built on the same local server. Now we have a way to test it.
+Next: [Master · Tutorial 1](/tutorials/coding-agent/) — the coding agent, built on the same local server. Now we have a way to test it.

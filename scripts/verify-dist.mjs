@@ -167,6 +167,8 @@ if (!home.includes('/tutorials/test-prompts-with-promptfoo/')) fail('home missin
 if (!hasClass(home, 'craft-preview-empty') && !home.includes('craft-preview-empty')) {
   fail('home missing Industrial Revolution empty-bench placeholder');
 }
+if (!home.includes('The AI Factory Engineer')) fail('home missing AI factory engineer post');
+if (!home.includes('/blog/ai-factory-engineer/')) fail('home missing AI factory engineer post link');
 if (!home.includes('Are We All AI Engineers Now?')) fail('home missing AI engineers post');
 if (!home.includes('/blog/are-we-all-ai-engineers-now/')) fail('home missing AI engineers post link');
 if (!home.includes('Harness or Runtime?')) fail('home missing harness post');
@@ -282,21 +284,27 @@ if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
 
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
+if (!feed.includes('The AI Factory Engineer')) fail('RSS missing AI factory engineer post');
 if (!feed.includes('Are We All AI Engineers Now?')) fail('RSS missing AI engineers post');
 if (!feed.includes('Harness or Runtime?')) fail('RSS missing harness post');
 if (!feed.includes('<rss')) fail('RSS is not a feed');
 
 /* —— Blog index: posts present; lede flexible —— */
 assertNonEmpty('blog index lede', elementText(blog, 'p', 'lede'));
+if (!blog.includes('The AI Factory Engineer')) fail('blog index missing AI factory engineer post');
 if (!blog.includes('Are We All AI Engineers Now?')) fail('blog index missing AI engineers post');
 if (!blog.includes('Harness or Runtime?')) fail('blog index missing harness post');
 if (!blog.includes('Anything Goes in AI')) fail('blog index missing Anything Goes in AI');
 if (!blog.includes('Why Did I Create Syntax Lost?')) fail('blog index missing welcome post');
 {
+  const factoryAt = blog.indexOf('The AI Factory Engineer');
   const engineersAt = blog.indexOf('Are We All AI Engineers Now?');
   const harnessAt = blog.indexOf('Harness or Runtime?');
-  if (engineersAt < 0 || harnessAt < 0 || engineersAt > harnessAt) {
-    fail('blog index should list AI engineers post before harness post on the same day');
+  if (factoryAt < 0 || engineersAt < 0 || harnessAt < 0) {
+    fail('blog index missing same-day Dec 27 posts');
+  }
+  if (!(factoryAt < engineersAt && engineersAt < harnessAt)) {
+    fail('blog index should list factory, then AI engineers, then harness on the same day');
   }
 }
 const anythingGoes = read('blog/anything-goes-in-ai/index.html');
@@ -320,6 +328,15 @@ if (!harnessPost.includes('Woodcut of a draft horse in a leather harness')) {
 }
 if (!fs.existsSync(path.join(dist, 'images/harness-draft-horse-woodcut.jpg'))) {
   fail('missing harness-draft-horse-woodcut.jpg');
+}
+const factoryPost = read('blog/ai-factory-engineer/index.html');
+if (!factoryPost.includes('spinning-tops-woodcut.jpg')) fail('factory post missing spinning-tops woodcut');
+if (!factoryPost.includes('Woodcut of an old woodshop where craftsmen at treadle lathes')) {
+  fail('factory post missing spinning-tops woodcut alt');
+}
+if (factoryPost.includes('WOODCUT_HERE')) fail('factory post still has WOODCUT_HERE placeholder');
+if (!fs.existsSync(path.join(dist, 'images/spinning-tops-woodcut.jpg'))) {
+  fail('missing spinning-tops-woodcut.jpg');
 }
 
 /* —— Tutorials index: tiers/titles; intro lede flexible —— */

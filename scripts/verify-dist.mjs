@@ -313,6 +313,14 @@ if (!aiEngineers.includes('WOODCUT_HERE')) {
   fail('AI engineers post still has WOODCUT_HERE placeholder');
 }
 if (!fs.existsSync(path.join(dist, 'images/toolsmith-woodcut.jpg'))) fail('missing toolsmith-woodcut.jpg');
+const harnessPost = read('blog/harness-or-runtime/index.html');
+if (!harnessPost.includes('harness-draft-horse-woodcut.jpg')) fail('harness post missing draft-horse woodcut');
+if (!harnessPost.includes('Woodcut of a draft horse in a leather harness')) {
+  fail('harness post missing draft-horse woodcut alt');
+}
+if (!fs.existsSync(path.join(dist, 'images/harness-draft-horse-woodcut.jpg'))) {
+  fail('missing harness-draft-horse-woodcut.jpg');
+}
 
 /* —— Tutorials index: tiers/titles; intro lede flexible —— */
 assertNonEmpty('tutorials index lede', elementText(tutorials, 'p', 'lede'));

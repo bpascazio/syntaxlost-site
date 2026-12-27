@@ -6,6 +6,14 @@ pubDate: 2026-12-27
 
 If you wrote software before this wave of AI and said the word harness you likely meant test harness. It was the software around your software under test that fed it fixed inputs and checked the outputs. You did not ship the harness. You used it to find out whether the program worked. Machine learning kept that meaning. An eval harness runs a model through a fixed set of questions and scores the answers. The [promptfoo tutorial](/tutorials/test-prompts-with-promptfoo/) on this site is still an old school harness.
 
+<img
+  src="/images/harness-draft-horse-woodcut.jpg"
+  alt="Woodcut of a draft horse in a leather harness pulling a plow, with a farmer holding the reins"
+  width="1280"
+  height="720"
+  decoding="async"
+/>
+
 After the dawn of AI the meaning of harness  moved, and it did not ask permission.
 
 In 2025 and 2026, agent builders started calling the software around a model a harness. So yeah not realted to tests. Anthropic describes the Claude Agent SDK as the agent harness behind Claude Code: the prompt, the tools, the loop, and the guardrails, packaged so you can reuse them. LangChain uses harness the same way for Deep Agents, the opinionated kit on top, with a prompt, tools, a filesystem, and a way to split work. One of their lines is the cleanest definition I have found: if you are not the model, you are the harness.

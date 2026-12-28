@@ -1,6 +1,6 @@
 ---
-title: AI Beyond the Headlines
-description: Why "AI" in the headlines is an umbrella word for several different technologies, what each one actually does, and why they are all converging now.
+title: AI Is About Convergence
+description: Why "AI" is an umbrella word for several different technologies, what each one actually does, and why they are all converging now.
 pubDate: 2026-12-28
 ---
 

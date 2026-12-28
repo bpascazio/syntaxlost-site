@@ -181,8 +181,8 @@ if (!home.includes('/tutorials/teach-a-model-a-book/')) fail('home missing Maste
 if (!hasClass(home, 'craft-preview-empty') && !home.includes('craft-preview-empty')) {
   fail('home missing Industrial Revolution empty-bench placeholder');
 }
-if (!home.includes('AI Beyond the Headlines')) fail('home missing AI beyond the headlines post');
-if (!home.includes('/blog/ai-beyond-the-headlines/')) fail('home missing AI beyond the headlines post link');
+if (!home.includes('AI Is About Convergence')) fail('home missing AI is about convergence post');
+if (!home.includes('/blog/ai-is-about-convergence/')) fail('home missing AI is about convergence post link');
 if (!home.includes('The AI Factory Engineer')) fail('home missing AI factory engineer post');
 if (!home.includes('/blog/ai-factory-engineer/')) fail('home missing AI factory engineer post link');
 if (!home.includes('Are We All AI Engineers Now?')) fail('home missing AI engineers post');
@@ -296,7 +296,7 @@ if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
 
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
-if (!feed.includes('AI Beyond the Headlines')) fail('RSS missing AI beyond the headlines post');
+if (!feed.includes('AI Is About Convergence')) fail('RSS missing AI is about convergence post');
 if (!feed.includes('The AI Factory Engineer')) fail('RSS missing AI factory engineer post');
 if (!feed.includes('Are We All AI Engineers Now?')) fail('RSS missing AI engineers post');
 if (!feed.includes('Harness or Runtime?')) fail('RSS missing harness post');
@@ -304,25 +304,25 @@ if (!feed.includes('<rss')) fail('RSS is not a feed');
 
 /* —— Blog index: posts present; lede flexible —— */
 assertNonEmpty('blog index lede', elementText(blog, 'p', 'lede'));
-if (!blog.includes('AI Beyond the Headlines')) fail('blog index missing AI beyond the headlines post');
+if (!blog.includes('AI Is About Convergence')) fail('blog index missing AI is about convergence post');
 if (!blog.includes('The AI Factory Engineer')) fail('blog index missing AI factory engineer post');
 if (!blog.includes('Are We All AI Engineers Now?')) fail('blog index missing AI engineers post');
 if (!blog.includes('Harness or Runtime?')) fail('blog index missing harness post');
 if (!blog.includes('Anything Goes in AI')) fail('blog index missing Anything Goes in AI');
 if (!blog.includes('Why Did I Create Syntax Lost?')) fail('blog index missing welcome post');
 {
-  const headlinesAt = blog.indexOf('AI Beyond the Headlines');
+  const convergenceAt = blog.indexOf('AI Is About Convergence');
   const factoryAt = blog.indexOf('The AI Factory Engineer');
   const engineersAt = blog.indexOf('Are We All AI Engineers Now?');
   const harnessAt = blog.indexOf('Harness or Runtime?');
-  if (headlinesAt < 0) {
-    fail('blog index missing AI beyond the headlines post for ordering check');
+  if (convergenceAt < 0) {
+    fail('blog index missing AI is about convergence post for ordering check');
   }
   if (factoryAt < 0 || engineersAt < 0 || harnessAt < 0) {
     fail('blog index missing same-day Dec 27 posts');
   }
-  if (!(headlinesAt < factoryAt)) {
-    fail('blog index should list AI beyond the headlines before Dec 27 posts');
+  if (!(convergenceAt < factoryAt)) {
+    fail('blog index should list AI is about convergence before Dec 27 posts');
   }
   if (!(factoryAt < engineersAt && engineersAt < harnessAt)) {
     fail('blog index should list factory, then AI engineers, then harness on the same day');
@@ -359,10 +359,10 @@ if (factoryPost.includes('WOODCUT_HERE')) fail('factory post still has WOODCUT_H
 if (!fs.existsSync(path.join(dist, 'images/spinning-tops-woodcut.jpg'))) {
   fail('missing spinning-tops-woodcut.jpg');
 }
-const headlinesPost = read('blog/ai-beyond-the-headlines/index.html');
-if (!headlinesPost.includes('ai-convergence-woodcut.jpg')) fail('headlines post missing convergence woodcut');
-if (!headlinesPost.includes('Woodcut of several streams flowing through a valley')) {
-  fail('headlines post missing convergence woodcut alt');
+const convergencePost = read('blog/ai-is-about-convergence/index.html');
+if (!convergencePost.includes('ai-convergence-woodcut.jpg')) fail('convergence post missing convergence woodcut');
+if (!convergencePost.includes('Woodcut of several streams flowing through a valley')) {
+  fail('convergence post missing convergence woodcut alt');
 }
 if (!fs.existsSync(path.join(dist, 'images/ai-convergence-woodcut.jpg'))) {
   fail('missing ai-convergence-woodcut.jpg');

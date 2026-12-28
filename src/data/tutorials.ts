@@ -56,8 +56,6 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'industrial-revolution',
     label: 'Industrial Revolution',
     description: 'Software factories — teams of agents building, testing, and shipping at scale.',
-    placeholder:
-      'Factory tutorials are still on the press. Check back when the assembly line is ready.',
   },
 ];
 
@@ -218,6 +216,39 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     meta: ['Craftsman', 'Embeddings', 'RAG'],
   },
   {
+    tier: 'craftsman',
+    order: 4,
+    slug: 'structured-outputs-and-guaranteed-json',
+    title: 'Structured outputs and guaranteed JSON',
+    description:
+      'Make a model reply in valid JSON every single time, instead of hoping it follows your formatting instructions.',
+    href: '/tutorials/structured-outputs-and-guaranteed-json/',
+    status: 'coming-soon',
+    meta: ['Craftsman', 'JSON', 'Grammar'],
+  },
+  {
+    tier: 'craftsman',
+    order: 5,
+    slug: 'reasoning-models-and-thinking-time',
+    title: 'Reasoning models and thinking time',
+    description:
+      'See how models “think” step by step before answering, and when giving a model extra thinking time actually helps with tricky bugs.',
+    href: '/tutorials/reasoning-models-and-thinking-time/',
+    status: 'coming-soon',
+    meta: ['Craftsman', 'Reasoning'],
+  },
+  {
+    tier: 'craftsman',
+    order: 6,
+    slug: 'managing-context-and-prompt-caching',
+    title: 'Managing context and prompt caching',
+    description:
+      'Keep long coding sessions fast, cheap, and focused by reusing prompt prefixes, trimming noisy tool output, and loading project rules only when needed.',
+    href: '/tutorials/managing-context-and-prompt-caching/',
+    status: 'coming-soon',
+    meta: ['Craftsman', 'Context', 'Caching'],
+  },
+  {
     tier: 'master',
     order: 1,
     slug: 'coding-agent',
@@ -262,6 +293,50 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     href: '/tutorials/teach-a-model-a-book/',
     status: 'live',
     meta: ['Master', 'Fine-tuning', 'LoRA'],
+  },
+  {
+    tier: 'master',
+    order: 4,
+    slug: 'smarter-code-editing-and-navigation',
+    title: 'Smarter code editing and navigation',
+    description:
+      'Teach your coding agent to make small, exact edits instead of rewriting whole files, and to jump around a codebase the way an IDE does.',
+    href: '/tutorials/smarter-code-editing-and-navigation/',
+    status: 'coming-soon',
+    meta: ['Master', 'Diffs', 'LSP'],
+  },
+  {
+    tier: 'master',
+    order: 5,
+    slug: 'tracing-agents-and-real-world-coding-tests',
+    title: 'Tracing agents and real-world coding tests',
+    description:
+      'Log every step, tool call, and cost your agent takes, then grade it on real repositories with real failing tests.',
+    href: '/tutorials/tracing-agents-and-real-world-coding-tests/',
+    status: 'coming-soon',
+    meta: ['Master', 'Tracing', 'Benchmarks'],
+  },
+  {
+    tier: 'industrial-revolution',
+    order: 1,
+    slug: 'sandboxing-agents-safely',
+    title: 'Sandboxing agents safely',
+    description:
+      'Give an agent its own locked-down container and separate git branch so it can install packages and run commands without touching your real machine.',
+    href: '/tutorials/sandboxing-agents-safely/',
+    status: 'coming-soon',
+    meta: ['Industrial Revolution', 'Sandboxes'],
+  },
+  {
+    tier: 'industrial-revolution',
+    order: 2,
+    slug: 'running-teams-of-coding-agents',
+    title: 'Running teams of coding agents',
+    description:
+      'Coordinate several agents working in parallel—planning, writing, reviewing, and opening pull requests while you’re away.',
+    href: '/tutorials/running-teams-of-coding-agents/',
+    status: 'coming-soon',
+    meta: ['Industrial Revolution', 'Multi-agent'],
   },
 ];
 

@@ -178,8 +178,21 @@ if (!home.includes('How to build an AI code reviewer')) fail('home missing Maste
 if (!home.includes('/tutorials/build-an-ai-code-reviewer/')) fail('home missing Master Tutorial 2 link');
 if (!home.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')) fail('home missing Master Tutorial 3');
 if (!home.includes('/tutorials/teach-a-model-a-book/')) fail('home missing Master Tutorial 3 link');
-if (!hasClass(home, 'craft-preview-empty') && !home.includes('craft-preview-empty')) {
-  fail('home missing Industrial Revolution empty-bench placeholder');
+if (!home.includes('Structured outputs and guaranteed JSON')) fail('home missing Craftsman Tutorial 4');
+if (!home.includes('Reasoning models and thinking time')) fail('home missing Craftsman Tutorial 5');
+if (!home.includes('Managing context and prompt caching')) fail('home missing Craftsman Tutorial 6');
+if (!home.includes('Smarter code editing and navigation')) fail('home missing Master Tutorial 4');
+if (!home.includes('Tracing agents and real-world coding tests')) fail('home missing Master Tutorial 5');
+if (!home.includes('Sandboxing agents safely')) fail('home missing Industrial Revolution Tutorial 1');
+if (!home.includes('Running teams of coding agents')) fail('home missing Industrial Revolution Tutorial 2');
+if (home.includes('craft-preview-empty')) {
+  fail('home still has Industrial Revolution empty-bench placeholder');
+}
+if (home.includes('/tutorials/structured-outputs-and-guaranteed-json/')) {
+  fail('home should not link coming-soon Craftsman Tutorial 4');
+}
+if (home.includes('/tutorials/sandboxing-agents-safely/')) {
+  fail('home should not link coming-soon Industrial Revolution Tutorial 1');
 }
 if (!home.includes('AI Is Convergence')) fail('home missing AI is convergence post');
 if (!home.includes('/articles/ai-is-convergence/')) fail('home missing AI is convergence post link');
@@ -439,6 +452,27 @@ if (!tutorials.includes('How to build an AI code reviewer')) fail('tutorials ind
 if (!tutorials.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')) {
   fail('tutorials index missing Master Tutorial 3');
 }
+if (!tutorials.includes('Structured outputs and guaranteed JSON')) {
+  fail('tutorials index missing Craftsman Tutorial 4');
+}
+if (!tutorials.includes('Reasoning models and thinking time')) {
+  fail('tutorials index missing Craftsman Tutorial 5');
+}
+if (!tutorials.includes('Managing context and prompt caching')) {
+  fail('tutorials index missing Craftsman Tutorial 6');
+}
+if (!tutorials.includes('Smarter code editing and navigation')) {
+  fail('tutorials index missing Master Tutorial 4');
+}
+if (!tutorials.includes('Tracing agents and real-world coding tests')) {
+  fail('tutorials index missing Master Tutorial 5');
+}
+if (!tutorials.includes('Sandboxing agents safely')) {
+  fail('tutorials index missing Industrial Revolution Tutorial 1');
+}
+if (!tutorials.includes('Running teams of coding agents')) {
+  fail('tutorials index missing Industrial Revolution Tutorial 2');
+}
 if (!tutorials.includes('Coming soon')) fail('tutorials index missing coming-soon labels');
 if (!tutorials.includes('coding-agent-tutorial.zip')) fail('tutorials index missing the download');
 if (!tutorials.includes('Apprentice · Setup')) fail('tutorials index missing Apprentice Tutorial 1 badge');
@@ -452,20 +486,58 @@ if (!tutorials.includes('Journeyman · MCP clients')) fail('tutorials index miss
 if (!tutorials.includes('Craftsman · Cloud gateway')) fail('tutorials index missing Craftsman Tutorial 1 badge');
 if (!tutorials.includes('Craftsman · promptfoo')) fail('tutorials index missing Craftsman Tutorial 2 badge');
 if (!tutorials.includes('Craftsman · Embeddings')) fail('tutorials index missing Craftsman Tutorial 3 badge');
+if (!tutorials.includes('Craftsman · JSON · Grammar')) fail('tutorials index missing Craftsman Tutorial 4 badge');
+if (!tutorials.includes('Craftsman · Reasoning')) fail('tutorials index missing Craftsman Tutorial 5 badge');
+if (!tutorials.includes('Craftsman · Context · Caching')) {
+  fail('tutorials index missing Craftsman Tutorial 6 badge');
+}
 if (tutorials.includes('Craftsman · Coming soon')) fail('tutorials index still marks Craftsman Tutorial 1 coming soon');
 if (!tutorials.includes('Master · 10 chapters')) fail('tutorials index missing Master Tutorial 1 badge');
 if (!tutorials.includes('Master · Code review')) fail('tutorials index missing Master Tutorial 2 badge');
 if (!tutorials.includes('Master · Fine-tuning')) fail('tutorials index missing Master Tutorial 3 badge');
+if (!tutorials.includes('Master · Diffs · LSP')) fail('tutorials index missing Master Tutorial 4 badge');
+if (!tutorials.includes('Master · Tracing · Benchmarks')) {
+  fail('tutorials index missing Master Tutorial 5 badge');
+}
 if (!tutorials.includes('Industrial Revolution')) fail('tutorials index missing Industrial Revolution label');
-if (!hasClass(tutorials, 'craft-placeholder')) {
-  fail('tutorials index missing Industrial Revolution placeholder');
+if (!tutorials.includes('Industrial Revolution · Sandboxes')) {
+  fail('tutorials index missing Industrial Revolution Tutorial 1 badge');
+}
+if (!tutorials.includes('Industrial Revolution · Multi-agent')) {
+  fail('tutorials index missing Industrial Revolution Tutorial 2 badge');
+}
+if (hasClass(tutorials, 'craft-placeholder')) {
+  fail('tutorials index still has Industrial Revolution empty placeholder');
+}
+if (tutorials.includes('/tutorials/structured-outputs-and-guaranteed-json/')) {
+  fail('tutorials index should not link coming-soon Craftsman Tutorial 4');
+}
+if (tutorials.includes('/tutorials/sandboxing-agents-safely/')) {
+  fail('tutorials index should not link coming-soon Industrial Revolution Tutorial 1');
+}
+if (tutorials.includes('>Preview<') || tutorials.includes('>Preview</a>')) {
+  fail('tutorials index should not show Preview on coming-soon cards');
 }
 {
   const openAt = tutorials.indexOf('Connect to a cloud model gateway');
   const promptAt = tutorials.indexOf('Test your prompts and LLM apps with promptfoo');
   const searchAt = tutorials.indexOf('Search a codebase by meaning');
-  if (!(openAt >= 0 && promptAt > openAt && searchAt > promptAt)) {
-    fail('tutorials index Craftsman order should be openrouter, promptfoo, then search');
+  const jsonAt = tutorials.indexOf('Structured outputs and guaranteed JSON');
+  const reasonAt = tutorials.indexOf('Reasoning models and thinking time');
+  const cacheAt = tutorials.indexOf('Managing context and prompt caching');
+  if (!(openAt >= 0 && promptAt > openAt && searchAt > promptAt && jsonAt > searchAt && reasonAt > jsonAt && cacheAt > reasonAt)) {
+    fail('tutorials index Craftsman order should be openrouter, promptfoo, search, then coming-soon 4–6');
+  }
+  const bookAt = tutorials.indexOf('Teach a model a book: fine-tune Qwen on Paradise Lost');
+  const editAt = tutorials.indexOf('Smarter code editing and navigation');
+  const traceAt = tutorials.indexOf('Tracing agents and real-world coding tests');
+  if (!(bookAt >= 0 && editAt > bookAt && traceAt > editAt)) {
+    fail('tutorials index Master order should end with coming-soon 4–5 after teach-a-model-a-book');
+  }
+  const sandAt = tutorials.indexOf('Sandboxing agents safely');
+  const teamAt = tutorials.indexOf('Running teams of coding agents');
+  if (!(sandAt >= 0 && teamAt > sandAt)) {
+    fail('tutorials index Industrial Revolution order should be sandboxing then multi-agent');
   }
 }
 

@@ -1395,7 +1395,8 @@ html.js .essay .copy {
   gap: 0.35rem;
 }
 
-.series-preview a {
+.series-preview a,
+.series-preview .series-row {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1406,7 +1407,8 @@ html.js .essay .copy {
   border-bottom: 1px solid var(--border);
 }
 
-.series-preview li:last-child a {
+.series-preview li:last-child a,
+.series-preview li:last-child .series-row {
   border-bottom: 0;
 }
 

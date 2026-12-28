@@ -76,11 +76,18 @@ const description =
                 <ol class="series-preview">
                   {items.map((tutorial) => (
                     <li class:list={{ soon: tutorial.status === 'coming-soon' }}>
-                      <a href={tutorial.href}>
-                        <span class="series-num">{tutorial.order}</span>
-                        <span class="series-title">{tutorial.title}</span>
-                        {tutorial.status === 'coming-soon' && <span class="soon-badge">Soon</span>}
-                      </a>
+                      {tutorial.status === 'live' ? (
+                        <a href={tutorial.href}>
+                          <span class="series-num">{tutorial.order}</span>
+                          <span class="series-title">{tutorial.title}</span>
+                        </a>
+                      ) : (
+                        <span class="series-row">
+                          <span class="series-num">{tutorial.order}</span>
+                          <span class="series-title">{tutorial.title}</span>
+                          <span class="soon-badge">Soon</span>
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ol>

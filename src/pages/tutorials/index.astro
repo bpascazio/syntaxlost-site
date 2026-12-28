@@ -63,26 +63,26 @@ const description =
                     </p>
                     <h3>
                       <span class="series-num">{tutorial.order}</span>
-                      <a href={tutorial.href}>{tutorial.title}</a>
+                      {tutorial.status === 'live' ? (
+                        <a href={tutorial.href}>{tutorial.title}</a>
+                      ) : (
+                        <span>{tutorial.title}</span>
+                      )}
                       {tutorial.status === 'coming-soon' && <span class="soon-badge">Coming soon</span>}
                     </h3>
                     <p>{tutorial.description}</p>
-                    <div class="actions">
-                      {tutorial.status === 'live' ? (
+                    {tutorial.status === 'live' && (
+                      <div class="actions">
                         <a class="button" href={tutorial.href}>
                           {tutorial.slug === featuredTutorial.slug ? 'Start here' : 'Open tutorial'}
                         </a>
-                      ) : (
-                        <a class="button secondary" href={tutorial.href}>
-                          Preview
-                        </a>
-                      )}
-                      {tutorial.download && (
-                        <a class="button secondary" href={tutorial.download} download>
-                          Download the code
-                        </a>
-                      )}
-                    </div>
+                        {tutorial.download && (
+                          <a class="button secondary" href={tutorial.download} download>
+                            Download the code
+                          </a>
+                        )}
+                      </div>
+                    )}
                     {tutorial.slug === codingAgentTutorial.slug && tutorial.chapters && (
                       <>
                         <ol class="chapter-index">

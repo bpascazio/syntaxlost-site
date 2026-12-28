@@ -961,6 +961,19 @@ a.term-card:hover,
   height: auto;
 }
 
+.essay .table-scroll {
+  margin: 1.3rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.essay .table-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .essay table {
   border-collapse: collapse;
   width: 100%;
@@ -969,12 +982,23 @@ a.term-card:hover,
   line-height: 1.45;
 }
 
+.essay .table-scroll > table {
+  margin: 0;
+  width: max-content;
+  min-width: 100%;
+}
+
 .essay th,
 .essay td {
   border: 1px solid var(--border);
   padding: 0.55rem 0.7rem;
   text-align: left;
   vertical-align: top;
+}
+
+.essay .table-scroll th:first-child,
+.essay .table-scroll td:first-child {
+  white-space: nowrap;
 }
 
 .essay th {

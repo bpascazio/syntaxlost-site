@@ -385,6 +385,18 @@ if (!nativeAppsPost.includes('Carved wooden smartphones with padlocked screens o
 if (!nativeAppsPost.includes('https://www.theverge.com/tech/1025694/apple-siri-ai-third-party-apps')) {
   fail('native apps post missing Verge link');
 }
+if (!nativeAppsPost.includes('What the numbers actually show')) {
+  fail('native apps post missing usage-data section');
+}
+if (!nativeAppsPost.includes('table-scroll')) fail('native apps post missing scrollable data table');
+if (!nativeAppsPost.includes('48B hrs')) fail('native apps post missing GenAI hours figure');
+if (!nativeAppsPost.includes('https://sensortower.com/blog/state-of-mobile-2026')) {
+  fail('native apps post missing Sensor Tower link');
+}
+if (!nativeAppsPost.includes('34 different apps a month')) {
+  fail('native apps post missing apps-per-month takeaway');
+}
+if (!nativeAppsPost.includes('3x more likely')) fail('native apps post missing Gartner takeaway');
 if (!fs.existsSync(path.join(dist, 'images/ai-native-apps-woodcut.jpg'))) {
   fail('missing ai-native-apps-woodcut.jpg');
 }

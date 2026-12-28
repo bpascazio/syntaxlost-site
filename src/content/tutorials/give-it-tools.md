@@ -23,7 +23,7 @@ Keep `assistant.py` from Tutorial 1 in your `qwen-tutorial` folder. For this les
 
 ## 1. The model still only writes text
 
-A language model cannot look at the clock, evaluate `19 * 24`, or download a web page. It can only write the next tokens. **Function calling** is a convention that lets it *ask* for those jobs. You send the conversation plus a list of tool descriptions. The model may answer in ordinary text, or it may reply with a tool name and arguments. Your program runs the real function, puts the result in the conversation, and asks the model again. That loop is the **agent harness** Tutorial 1 named: the software around inference. See [Harness or Runtime?](/dispatches/harness-or-runtime/) if you want the vocabulary.
+A language model cannot look at the clock, evaluate `19 * 24`, or download a web page. It can only write the next tokens. **Function calling** is a convention that lets it *ask* for those jobs. You send the conversation plus a list of tool descriptions. The model may answer in ordinary text, or it may reply with a tool name and arguments. Your program runs the real function, puts the result in the conversation, and asks the model again. That loop is the **agent harness** Tutorial 1 named: the software around inference. See [Harness or Runtime?](/articles/harness-or-runtime/) if you want the vocabulary.
 
 The history lesson from [Apprentice Tutorial 4](/tutorials/chat-with-memory/) still holds. The model starts cold on every request. Memory is the `messages` list you keep sending.
 

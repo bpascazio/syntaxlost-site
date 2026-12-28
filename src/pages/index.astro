@@ -28,7 +28,7 @@ const description =
       </p>
       <div class="actions">
         <a class="button" href={featuredTutorial.href}>Code along</a>
-        <a class="button secondary" href="/dispatches/why-syntax-lost/">Read the welcome</a>
+        <a class="button secondary" href="/articles/why-syntax-lost/">Read the welcome</a>
       </div>
     </div>
     <Machine />
@@ -92,11 +92,11 @@ const description =
     </div>
     <div class="room">
       <p class="kicker">Thoughts</p>
-      <h2>Dispatches</h2>
+      <h2>Articles</h2>
       <p>My personal thoughts on the AI revolution.</p>
       {
         posts.map((post) => (
-          <a class="card" href={`/dispatches/${post.id}/`}>
+          <a class="card" href={`/articles/${post.id}/`}>
             <p class="card-meta">
               <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
               {post.data.draft ? ' · draft' : ''}
@@ -107,7 +107,7 @@ const description =
           </a>
         ))
       }
-      <p class="room-more"><a href="/dispatches/">All dispatches</a></p>
+      <p class="room-more"><a href="/articles/">All articles</a></p>
     </div>
   </section>
 

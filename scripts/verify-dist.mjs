@@ -60,9 +60,9 @@ function hasClass(html, className) {
 
 const pages = [
   'index.html',
-  'dispatches/index.html',
-  'dispatches/why-syntax-lost/index.html',
-  'dispatches/anything-goes-in-ai/index.html',
+  'articles/index.html',
+  'articles/why-syntax-lost/index.html',
+  'articles/anything-goes-in-ai/index.html',
   'tutorials/index.html',
   'tutorials/download-a-model/index.html',
   'tutorials/python-api/index.html',
@@ -110,8 +110,8 @@ for (let n = 1; n <= 8; n += 1) {
 }
 
 const home = read('index.html');
-const dispatches = read('dispatches/index.html');
-const post = read('dispatches/why-syntax-lost/index.html');
+const articles = read('articles/index.html');
+const post = read('articles/why-syntax-lost/index.html');
 const tutorials = read('tutorials/index.html');
 const principles = read('first-principles/index.html');
 const about = read('about/index.html');
@@ -120,7 +120,7 @@ const feed = read('rss.xml');
 
 for (const [name, html] of [
   ['home', home],
-  ['dispatches', dispatches],
+  ['articles', articles],
   ['post', post],
   ['tutorials', tutorials],
   ['first-principles', principles],
@@ -129,7 +129,7 @@ for (const [name, html] of [
 ]) {
   for (const href of [
     'href="/"',
-    'href="/dispatches/"',
+    'href="/articles/"',
     'href="/tutorials/"',
     'href="/first-principles/"',
     'href="/about/"',
@@ -182,11 +182,11 @@ if (!hasClass(home, 'craft-preview-empty') && !home.includes('craft-preview-empt
   fail('home missing Industrial Revolution empty-bench placeholder');
 }
 if (!home.includes('AI Is Convergence')) fail('home missing AI is convergence post');
-if (!home.includes('/dispatches/ai-is-convergence/')) fail('home missing AI is convergence post link');
+if (!home.includes('/articles/ai-is-convergence/')) fail('home missing AI is convergence post link');
 if (!home.includes('The AI Factory Engineer')) fail('home missing AI factory engineer post');
-if (!home.includes('/dispatches/ai-factory-engineer/')) fail('home missing AI factory engineer post link');
+if (!home.includes('/articles/ai-factory-engineer/')) fail('home missing AI factory engineer post link');
 if (!home.includes('Are We All AI Engineers Now?')) fail('home missing AI engineers post');
-if (!home.includes('/dispatches/are-we-all-ai-engineers-now/')) fail('home missing AI engineers post link');
+if (!home.includes('/articles/are-we-all-ai-engineers-now/')) fail('home missing AI engineers post link');
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
 if (!/rel="preload"[^>]*as="font"/.test(home) && !/as="font"[^>]*rel="preload"/.test(home)) {
   fail('home missing font preload links');
@@ -246,9 +246,9 @@ if (!about.includes('alt="Woodcut portrait of Bob in a cap')) fail('about missin
   }
 }
 if (!about.includes('Colophon')) fail('about missing Colophon');
-if (!about.includes('/dispatches/why-syntax-lost/')) fail('about missing welcome note link');
+if (!about.includes('/articles/why-syntax-lost/')) fail('about missing welcome note link');
 if (!about.includes('/tutorials/')) fail('about missing tutorials link');
-if (!about.includes('/dispatches/')) fail('about missing dispatches link');
+if (!about.includes('/articles/')) fail('about missing articles link');
 if (about.includes('please personalize')) fail('about still has personalize placeholder');
 if (about.includes('Stand-in bio')) fail('about still has stand-in bio');
 if (about.includes('[WOODCUT:')) fail('about still has woodcut marker');
@@ -302,38 +302,38 @@ if (!feed.includes('Are We All AI Engineers Now?')) fail('RSS missing AI enginee
 if (!feed.includes('Harness or Runtime?')) fail('RSS missing harness post');
 if (!feed.includes('<rss')) fail('RSS is not a feed');
 
-/* —— Dispatches index: posts present; lede flexible —— */
-assertNonEmpty('dispatches index lede', elementText(dispatches, 'p', 'lede'));
-if (!dispatches.includes('AI Is Convergence')) fail('dispatches index missing AI is convergence post');
-if (!dispatches.includes('The AI Factory Engineer')) fail('dispatches index missing AI factory engineer post');
-if (!dispatches.includes('Are We All AI Engineers Now?')) fail('dispatches index missing AI engineers post');
-if (!dispatches.includes('Harness or Runtime?')) fail('dispatches index missing harness post');
-if (!dispatches.includes('Anything Goes in AI')) fail('dispatches index missing Anything Goes in AI');
-if (!dispatches.includes('Why Did I Create Syntax Lost?')) fail('dispatches index missing welcome post');
+/* —— Articles index: posts present; lede flexible —— */
+assertNonEmpty('articles index lede', elementText(articles, 'p', 'lede'));
+if (!articles.includes('AI Is Convergence')) fail('articles index missing AI is convergence post');
+if (!articles.includes('The AI Factory Engineer')) fail('articles index missing AI factory engineer post');
+if (!articles.includes('Are We All AI Engineers Now?')) fail('articles index missing AI engineers post');
+if (!articles.includes('Harness or Runtime?')) fail('articles index missing harness post');
+if (!articles.includes('Anything Goes in AI')) fail('articles index missing Anything Goes in AI');
+if (!articles.includes('Why Did I Create Syntax Lost?')) fail('articles index missing welcome post');
 {
-  const convergenceAt = dispatches.indexOf('AI Is Convergence');
-  const factoryAt = dispatches.indexOf('The AI Factory Engineer');
-  const engineersAt = dispatches.indexOf('Are We All AI Engineers Now?');
-  const harnessAt = dispatches.indexOf('Harness or Runtime?');
+  const convergenceAt = articles.indexOf('AI Is Convergence');
+  const factoryAt = articles.indexOf('The AI Factory Engineer');
+  const engineersAt = articles.indexOf('Are We All AI Engineers Now?');
+  const harnessAt = articles.indexOf('Harness or Runtime?');
   if (convergenceAt < 0) {
-    fail('dispatches index missing AI is convergence post for ordering check');
+    fail('articles index missing AI is convergence post for ordering check');
   }
   if (factoryAt < 0 || engineersAt < 0 || harnessAt < 0) {
-    fail('dispatches index missing same-day Dec 27 posts');
+    fail('articles index missing same-day Dec 27 posts');
   }
   if (!(convergenceAt < factoryAt)) {
-    fail('dispatches index should list AI is convergence before Dec 27 posts');
+    fail('articles index should list AI is convergence before Dec 27 posts');
   }
   if (!(factoryAt < engineersAt && engineersAt < harnessAt)) {
-    fail('dispatches index should list factory, then AI engineers, then harness on the same day');
+    fail('articles index should list factory, then AI engineers, then harness on the same day');
   }
 }
-const anythingGoes = read('dispatches/anything-goes-in-ai/index.html');
+const anythingGoes = read('articles/anything-goes-in-ai/index.html');
 if (!anythingGoes.includes('anything-goes-in-ai.jpg')) fail('Anything Goes post missing woodcut');
 if (!anythingGoes.includes('wat is a sintax eror??')) fail('Anything Goes post missing illustrative typos');
 if (!anythingGoes.includes('/tutorials/download-a-model/')) fail('Anything Goes post missing tutorial link');
 if (!fs.existsSync(path.join(dist, 'images/anything-goes-in-ai.jpg'))) fail('missing anything-goes-in-ai.jpg');
-const aiEngineers = read('dispatches/are-we-all-ai-engineers-now/index.html');
+const aiEngineers = read('articles/are-we-all-ai-engineers-now/index.html');
 if (!aiEngineers.includes('toolsmith-woodcut.jpg')) fail('AI engineers post missing toolsmith woodcut');
 if (!aiEngineers.includes('Woodcut of a toolsmith at a workbench')) fail('AI engineers post missing woodcut alt');
 if (!aiEngineers.includes('WOODCUT_HERE')) {
@@ -342,7 +342,7 @@ if (!aiEngineers.includes('WOODCUT_HERE')) {
   fail('AI engineers post still has WOODCUT_HERE placeholder');
 }
 if (!fs.existsSync(path.join(dist, 'images/toolsmith-woodcut.jpg'))) fail('missing toolsmith-woodcut.jpg');
-const harnessPost = read('dispatches/harness-or-runtime/index.html');
+const harnessPost = read('articles/harness-or-runtime/index.html');
 if (!harnessPost.includes('harness-draft-horse-woodcut.jpg')) fail('harness post missing draft-horse woodcut');
 if (!harnessPost.includes('Woodcut of a draft horse in a leather harness')) {
   fail('harness post missing draft-horse woodcut alt');
@@ -350,7 +350,7 @@ if (!harnessPost.includes('Woodcut of a draft horse in a leather harness')) {
 if (!fs.existsSync(path.join(dist, 'images/harness-draft-horse-woodcut.jpg'))) {
   fail('missing harness-draft-horse-woodcut.jpg');
 }
-const factoryPost = read('dispatches/ai-factory-engineer/index.html');
+const factoryPost = read('articles/ai-factory-engineer/index.html');
 if (!factoryPost.includes('spinning-tops-woodcut.jpg')) fail('factory post missing spinning-tops woodcut');
 if (!factoryPost.includes('Woodcut of an old woodshop where craftsmen at treadle lathes')) {
   fail('factory post missing spinning-tops woodcut alt');
@@ -359,7 +359,7 @@ if (factoryPost.includes('WOODCUT_HERE')) fail('factory post still has WOODCUT_H
 if (!fs.existsSync(path.join(dist, 'images/spinning-tops-woodcut.jpg'))) {
   fail('missing spinning-tops-woodcut.jpg');
 }
-const convergencePost = read('dispatches/ai-is-convergence/index.html');
+const convergencePost = read('articles/ai-is-convergence/index.html');
 if (!convergencePost.includes('ai-convergence-woodcut.jpg')) fail('convergence post missing convergence woodcut');
 if (!convergencePost.includes('Woodcut of several streams flowing through a valley')) {
   fail('convergence post missing convergence woodcut alt');
@@ -717,9 +717,9 @@ function distFile(urlPath) {
 
 for (const page of [
   'index.html',
-  'dispatches/index.html',
-  'dispatches/why-syntax-lost/index.html',
-  'dispatches/anything-goes-in-ai/index.html',
+  'articles/index.html',
+  'articles/why-syntax-lost/index.html',
+  'articles/anything-goes-in-ai/index.html',
   'tutorials/index.html',
   'tutorials/download-a-model/index.html',
   'tutorials/python-api/index.html',

@@ -26,7 +26,7 @@ const minutes = readingMinutes(post.body ?? '');
 >
   <article class="post">
     <header class="page-head">
-      <p class="kicker"><a href="/dispatches/">Dispatches</a></p>
+      <p class="kicker"><a href="/articles/">Articles</a></p>
       <h1>{post.data.title}</h1>
       <p class="dateline">
         <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
@@ -41,7 +41,7 @@ const minutes = readingMinutes(post.body ?? '');
       <Content />
     </div>
     <p class="end-links">
-      <a href="/dispatches/">All dispatches</a>
+      <a href="/articles/">All articles</a>
       <a href="/tutorials/download-a-model/">Or go code along</a>
     </p>
   </article>

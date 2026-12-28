@@ -12,57 +12,102 @@
     },
     {
       "source": "/blog/ai-beyond-the-headlines",
-      "destination": "/dispatches/ai-is-convergence/",
+      "destination": "/articles/ai-is-convergence/",
       "permanent": true
     },
     {
       "source": "/blog/ai-beyond-the-headlines/",
-      "destination": "/dispatches/ai-is-convergence/",
+      "destination": "/articles/ai-is-convergence/",
       "permanent": true
     },
     {
       "source": "/blog/ai-is-about-convergence",
-      "destination": "/dispatches/ai-is-convergence/",
+      "destination": "/articles/ai-is-convergence/",
       "permanent": true
     },
     {
       "source": "/blog/ai-is-about-convergence/",
-      "destination": "/dispatches/ai-is-convergence/",
-      "permanent": true
-    },
-    {
-      "source": "/blog",
-      "destination": "/dispatches/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/",
-      "destination": "/dispatches/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/:path*",
-      "destination": "/dispatches/:path*",
+      "destination": "/articles/ai-is-convergence/",
       "permanent": true
     },
     {
       "source": "/dispatches/ai-beyond-the-headlines",
-      "destination": "/dispatches/ai-is-convergence/",
+      "destination": "/articles/ai-is-convergence/",
       "permanent": true
     },
     {
       "source": "/dispatches/ai-beyond-the-headlines/",
-      "destination": "/dispatches/ai-is-convergence/",
+      "destination": "/articles/ai-is-convergence/",
       "permanent": true
     },
     {
       "source": "/dispatches/ai-is-about-convergence",
-      "destination": "/dispatches/ai-is-convergence/",
+      "destination": "/articles/ai-is-convergence/",
       "permanent": true
     },
     {
       "source": "/dispatches/ai-is-about-convergence/",
-      "destination": "/dispatches/ai-is-convergence/",
+      "destination": "/articles/ai-is-convergence/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/ai-beyond-the-headlines",
+      "destination": "/articles/ai-is-convergence/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/ai-beyond-the-headlines/",
+      "destination": "/articles/ai-is-convergence/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/ai-is-about-convergence",
+      "destination": "/articles/ai-is-convergence/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/ai-is-about-convergence/",
+      "destination": "/articles/ai-is-convergence/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/articles/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/articles/",
+      "permanent": true
+    },
+    {
+      "source": "/dispatches",
+      "destination": "/articles/",
+      "permanent": true
+    },
+    {
+      "source": "/dispatches/",
+      "destination": "/articles/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path+/",
+      "destination": "/articles/:path+/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path+",
+      "destination": "/articles/:path+/",
+      "permanent": true
+    },
+    {
+      "source": "/dispatches/:path+/",
+      "destination": "/articles/:path+/",
+      "permanent": true
+    },
+    {
+      "source": "/dispatches/:path+",
+      "destination": "/articles/:path+/",
       "permanent": true
     }
   ]

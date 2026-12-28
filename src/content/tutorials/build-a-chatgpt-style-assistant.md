@@ -17,7 +17,7 @@ llama-server -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080
 
 ## 1. What "ChatGPT-style" means here
 
-ChatGPT is a product. Under the hood, every reply is still ordinary inference: tokens in, tokens out. What feels like the product is the **agent harness** around that call — the software that holds the system prompt, keeps the conversation, streams the answer, and (later) runs tools. Syntax Lost uses that name on purpose; see [Harness or Runtime?](/dispatches/harness-or-runtime/) if you want the vocabulary.
+ChatGPT is a product. Under the hood, every reply is still ordinary inference: tokens in, tokens out. What feels like the product is the **agent harness** around that call — the software that holds the system prompt, keeps the conversation, streams the answer, and (later) runs tools. Syntax Lost uses that name on purpose; see [Harness or Runtime?](/articles/harness-or-runtime/) if you want the vocabulary.
 
 In this tutorial the harness is still one Python file. We are not building a website. We are building the same *shape* as ChatGPT's chat surface:
 

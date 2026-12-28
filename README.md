@@ -30,7 +30,7 @@ The first visit follows the operating system. The Dark / Light control in the he
 
 ## Add a dispatch
 
-Create a Markdown file in `src/content/blog/`. The filename is the URL slug. `src/content/blog/steering-wheel.md` becomes `/dispatches/steering-wheel/`.
+Create a Markdown file in `src/content/blog/`. The filename is the URL slug. `src/content/blog/steering-wheel.md` becomes `/articles/steering-wheel/`.
 
 ```markdown
 ---
@@ -100,8 +100,8 @@ The page template is `src/pages/tutorials/coding-agent.astro`. Download links ar
 
 | Path | What it is |
 | --- | --- |
-| `src/pages/` | Routes: home, dispatches, tutorials, about, RSS, 404 |
-| `src/content/blog/` | Dispatches (essays) |
+| `src/pages/` | Routes: home, articles, tutorials, about, RSS, 404 |
+| `src/content/blog/` | Articles (essays) |
 | `src/content/tutorials/` | Future Markdown tutorials |
 | `src/layouts/Base.astro` | Head, theme boot, header, footer |
 | `src/styles/global.css` | Site theme, light and dark |

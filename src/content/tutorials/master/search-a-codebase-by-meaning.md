@@ -2,7 +2,7 @@
 title: Search a codebase by meaning
 description: Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.
 pubDate: 2026-12-26
-order: 3
+order: 2
 ---
 
 **TL;DR:** We'll ask questions in plain English about a big codebase: Django, 166,718 lines of Python. The LLM from [Apprentice Tutorial 1](/tutorials/download-a-model/) has never seen this code, and pasting the code into the prompt is slow at best and impossible at worst. So we'll add a second, much smaller model from Hugging Face, an embedding model, which lets you search code by meaning instead of exact words. A vector database stores the results, and the same LLM, running in `llama-server` from [Apprentice Tutorial 6](/tutorials/llama-server/), reads just the best matches and writes the answer. Everything runs on your laptop, for free.
@@ -373,4 +373,4 @@ All right this time, from exactly the same search results. The search finds the 
 - **RAG** is search plus a chat model: find the right code, then let the model answer from it. When it fails, check whether the search found the right code before blaming the model.
 - It all ran on your laptop, with models from Hugging Face, no cloud and no bill.
 
-Next: [Master · Tutorial 1](/tutorials/build-an-ai-code-reviewer/) — point the same tool-loop idea at merge requests and build an AI code reviewer you control.
+Next: [Master · Tutorial 4](/tutorials/build-an-ai-code-reviewer/) — point the same tool-loop idea at merge requests and build an AI code reviewer you control.

@@ -44,13 +44,13 @@ export const tutorialTiers: TutorialTier[] = [
   {
     id: 'craftsman',
     label: 'Craftsman',
-    description: 'Advanced craft — a coding agent, prompt evals, embeddings, and deeper model control.',
+    description: 'Advanced craft — a coding agent, then reasoning, context, and sharper code edits.',
   },
   {
     id: 'master',
     label: 'Master',
     description:
-      'Deep systems — an AI code reviewer, teaching a model a book, then sharper edits and evals.',
+      'Deep systems — prompt evals, search by meaning, structured output, an AI code reviewer, and teaching a model a book.',
   },
   {
     id: 'industrial-revolution',
@@ -220,39 +220,6 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'craftsman',
     order: 2,
-    slug: 'test-prompts-with-promptfoo',
-    title: 'Test your prompts and LLM apps with promptfoo',
-    description:
-      'Use promptfoo to test prompts and LLM apps against local models — catch brittle prompts and dangerous RAG answers with a pass/fail grid, all on your laptop for free.',
-    href: '/tutorials/test-prompts-with-promptfoo/',
-    status: 'live',
-    meta: ['Craftsman', 'promptfoo', 'Eval'],
-  },
-  {
-    tier: 'craftsman',
-    order: 3,
-    slug: 'search-a-codebase-by-meaning',
-    title: 'Search a codebase by meaning',
-    description:
-      'Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.',
-    href: '/tutorials/search-a-codebase-by-meaning/',
-    status: 'live',
-    meta: ['Craftsman', 'Embeddings', 'RAG'],
-  },
-  {
-    tier: 'craftsman',
-    order: 4,
-    slug: 'structured-outputs-and-guaranteed-json',
-    title: 'Structured outputs and guaranteed JSON',
-    description:
-      'Make a model reply in valid JSON every single time, instead of hoping it follows your formatting instructions.',
-    href: '/tutorials/structured-outputs-and-guaranteed-json/',
-    status: 'coming-soon',
-    meta: ['Craftsman', 'JSON', 'Grammar'],
-  },
-  {
-    tier: 'craftsman',
-    order: 5,
     slug: 'reasoning-models-and-thinking-time',
     title: 'Reasoning models and thinking time',
     description:
@@ -263,7 +230,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'craftsman',
-    order: 6,
+    order: 3,
     slug: 'managing-context-and-prompt-caching',
     title: 'Managing context and prompt caching',
     description:
@@ -273,8 +240,52 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     meta: ['Craftsman', 'Context', 'Caching'],
   },
   {
+    tier: 'craftsman',
+    order: 4,
+    slug: 'smarter-code-editing-and-navigation',
+    title: 'Smarter code editing and navigation',
+    description:
+      'Teach your coding agent to make small, exact edits instead of rewriting whole files, and to jump around a codebase the way an IDE does.',
+    href: '/tutorials/smarter-code-editing-and-navigation/',
+    status: 'coming-soon',
+    meta: ['Craftsman', 'Diffs', 'LSP'],
+  },
+  {
     tier: 'master',
     order: 1,
+    slug: 'test-prompts-with-promptfoo',
+    title: 'Test your prompts and LLM apps with promptfoo',
+    description:
+      'Use promptfoo to test prompts and LLM apps against local models — catch brittle prompts and dangerous RAG answers with a pass/fail grid, all on your laptop for free.',
+    href: '/tutorials/test-prompts-with-promptfoo/',
+    status: 'live',
+    meta: ['Master', 'promptfoo', 'Eval'],
+  },
+  {
+    tier: 'master',
+    order: 2,
+    slug: 'search-a-codebase-by-meaning',
+    title: 'Search a codebase by meaning',
+    description:
+      'Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.',
+    href: '/tutorials/search-a-codebase-by-meaning/',
+    status: 'live',
+    meta: ['Master', 'Embeddings', 'RAG'],
+  },
+  {
+    tier: 'master',
+    order: 3,
+    slug: 'structured-outputs-and-guaranteed-json',
+    title: 'Structured outputs and guaranteed JSON',
+    description:
+      'Make a model reply in valid JSON every single time, instead of hoping it follows your formatting instructions.',
+    href: '/tutorials/structured-outputs-and-guaranteed-json/',
+    status: 'coming-soon',
+    meta: ['Master', 'JSON', 'Grammar'],
+  },
+  {
+    tier: 'master',
+    order: 4,
     slug: 'build-an-ai-code-reviewer',
     title: 'How to build an AI code reviewer',
     description:
@@ -285,7 +296,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 2,
+    order: 5,
     slug: 'teach-a-model-a-book',
     title: 'Teach a model a book: fine-tune Qwen on Paradise Lost',
     description:
@@ -296,18 +307,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 3,
-    slug: 'smarter-code-editing-and-navigation',
-    title: 'Smarter code editing and navigation',
-    description:
-      'Teach your coding agent to make small, exact edits instead of rewriting whole files, and to jump around a codebase the way an IDE does.',
-    href: '/tutorials/smarter-code-editing-and-navigation/',
-    status: 'coming-soon',
-    meta: ['Master', 'Diffs', 'LSP'],
-  },
-  {
-    tier: 'master',
-    order: 4,
+    order: 6,
     slug: 'tracing-agents-and-real-world-coding-tests',
     title: 'Tracing agents and real-world coding tests',
     description:

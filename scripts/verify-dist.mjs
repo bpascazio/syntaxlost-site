@@ -485,10 +485,10 @@ if (!tutorials.includes('Journeyman · MCP')) fail('tutorials index missing Jour
 if (!tutorials.includes('Journeyman · MCP clients')) fail('tutorials index missing Journeyman Tutorial 4 badge');
 if (!tutorials.includes('Journeyman · Cloud gateway')) fail('tutorials index missing Journeyman Tutorial 5 badge');
 if (!tutorials.includes('Craftsman · 10 chapters')) fail('tutorials index missing Craftsman Tutorial 1 badge');
-if (!tutorials.includes('Craftsman · promptfoo')) fail('tutorials index missing Craftsman Tutorial 2 badge');
-if (!tutorials.includes('Craftsman · Embeddings')) fail('tutorials index missing Craftsman Tutorial 3 badge');
-if (!tutorials.includes('Craftsman · JSON · Grammar')) fail('tutorials index missing Craftsman Tutorial 4 badge');
-if (!tutorials.includes('Craftsman · Reasoning')) fail('tutorials index missing Craftsman Tutorial 5 badge');
+if (!tutorials.includes('Master · promptfoo')) fail('tutorials index missing Master Tutorial 1 promptfoo badge');
+if (!tutorials.includes('Master · Embeddings')) fail('tutorials index missing Master Tutorial 2 search badge');
+if (!tutorials.includes('Master · JSON · Grammar')) fail('tutorials index missing Master Tutorial 3 JSON badge');
+if (!tutorials.includes('Craftsman · Reasoning')) fail('tutorials index missing Craftsman Tutorial 2 badge');
 if (!tutorials.includes('Craftsman · Context · Caching')) {
   fail('tutorials index missing Craftsman Tutorial 6 badge');
 }
@@ -499,7 +499,7 @@ if (tutorials.includes('Craftsman · Cloud gateway')) {
 }
 if (!tutorials.includes('Master · Code review')) fail('tutorials index missing Master Tutorial 1 badge');
 if (!tutorials.includes('Master · Fine-tuning')) fail('tutorials index missing Master Tutorial 2 badge');
-if (!tutorials.includes('Master · Diffs · LSP')) fail('tutorials index missing Master Tutorial 3 badge');
+if (!tutorials.includes('Craftsman · Diffs · LSP')) fail('tutorials index missing Craftsman Tutorial 4 badge');
 if (!tutorials.includes('Master · Tracing · Benchmarks')) {
   fail('tutorials index missing Master Tutorial 4 badge');
 }
@@ -531,18 +531,18 @@ if (tutorials.includes('>Preview<') || tutorials.includes('>Preview</a>')) {
   const jsonAt = tutorials.indexOf('Structured outputs and guaranteed JSON');
   const reasonAt = tutorials.indexOf('Reasoning models and thinking time');
   const cacheAt = tutorials.indexOf('Managing context and prompt caching');
+  const editAt = tutorials.indexOf('Smarter code editing and navigation');
   if (!(plugAt >= 0 && openAt > plugAt)) {
     fail('tutorials index Journeyman order should put OpenRouter after plug-into-external-mcp-servers');
   }
-  if (!(agentAt >= 0 && promptAt > agentAt && searchAt > promptAt && jsonAt > searchAt && reasonAt > jsonAt && cacheAt > reasonAt)) {
-    fail('tutorials index Craftsman order should be coding-agent, promptfoo, search, then coming-soon 4–6');
+  if (!(agentAt >= 0 && reasonAt > agentAt && cacheAt > reasonAt && editAt > cacheAt)) {
+    fail('tutorials index Craftsman order should be coding-agent, reasoning, context, then smarter editing');
   }
   const reviewAt = tutorials.indexOf('How to build an AI code reviewer');
   const bookAt = tutorials.indexOf('Teach a model a book: fine-tune Qwen on Paradise Lost');
-  const editAt = tutorials.indexOf('Smarter code editing and navigation');
   const traceAt = tutorials.indexOf('Tracing agents and real-world coding tests');
-  if (!(reviewAt >= 0 && bookAt > reviewAt && editAt > bookAt && traceAt > editAt)) {
-    fail('tutorials index Master order should be reviewer, teach-a-book, then coming-soon 3–4');
+  if (!(promptAt > editAt && searchAt > promptAt && jsonAt > searchAt && reviewAt > jsonAt && bookAt > reviewAt && traceAt > bookAt)) {
+    fail('tutorials index Master order should be promptfoo, search, structured JSON, reviewer, teach-a-book, then tracing');
   }
   if (!(agentAt < reviewAt)) {
     fail('tutorials index should list coding-agent in Craftsman before Master reviewer');
@@ -632,14 +632,14 @@ if (!tutorial6.includes('/tutorials/coding-agent/')) {
 if (!tutorial6.includes('Craftsman · Tutorial 1')) {
   fail('Journeyman Tutorial 5 should reference the coding agent as Craftsman Tutorial 1');
 }
-if (tutorial6.includes('Master · Tutorial 1')) {
-  fail('Journeyman Tutorial 5 still calls coding-agent Master Tutorial 1');
+if (!tutorial6.includes('Master · Tutorial 1')) {
+  fail('Journeyman Tutorial 5 should call promptfoo Master Tutorial 1');
 }
 if (!tutorial6.includes('essay-copy.js')) fail('Journeyman Tutorial 5 missing copy script');
 if (!tutorial.includes('Craftsman · 1')) fail('coding-agent page missing Craftsman Tutorial 1 label');
 if (!tutorial.includes('Craftsman · Tutorial 1')) fail('coding-agent brand missing Craftsman Tutorial 1');
 if (tutorial.includes('Master · 1')) fail('coding-agent page still labeled Master · 1');
-if (tutorial.includes('Master · Tutorial 1')) fail('coding-agent page still labeled Master Tutorial 1');
+if (!tutorial.includes('Master · Tutorial 1')) fail('coding-agent page missing Master Tutorial 1 Next link');
 if (tutorial.includes('Journeyman · Tutorial 1')) fail('coding-agent page still labeled Journeyman Tutorial 1');
 if (tutorial.includes('Tutorial 5')) fail('coding-agent page still labeled Tutorial 5');
 if (tutorial.includes('Tutorial 4 · in Python')) fail('coding-agent page still labeled Tutorial 4');
@@ -743,7 +743,7 @@ if (!journeyman4.includes('essay-copy.js')) fail('Journeyman Tutorial 4 missing 
 if (!journeyman4.includes('essay-callout')) fail('Journeyman Tutorial 4 missing callout markup');
 
 const craftsman2 = read('tutorials/test-prompts-with-promptfoo/index.html');
-if (!craftsman2.includes('Craftsman · 2')) fail('Craftsman Tutorial 2 missing tier badge');
+if (!craftsman2.includes('Master · 1')) fail('Master Tutorial 1 missing tier badge');
 if (!craftsman2.includes('Test your prompts and LLM apps with promptfoo')) {
   fail('Craftsman Tutorial 2 missing title');
 }
@@ -754,8 +754,8 @@ if (!craftsman2.includes('/tutorials/llama-server/')) fail('Craftsman Tutorial 2
 if (!craftsman2.includes('/tutorials/search-a-codebase-by-meaning/')) {
   fail('Craftsman Tutorial 2 missing Craftsman Tutorial 3 link');
 }
-if (!craftsman2.includes('Craftsman Tutorial 3')) {
-  fail('Craftsman Tutorial 2 should call search Craftsman Tutorial 3');
+if (!craftsman2.includes('Master Tutorial 2')) {
+  fail('Master Tutorial 1 should call search Master Tutorial 2');
 }
 if (!craftsman2.includes('/tutorials/download-a-model/')) {
   fail('Craftsman Tutorial 2 missing Apprentice Tutorial 1 link');
@@ -778,7 +778,7 @@ if (!craftsman2.includes('promptfoo')) fail('Craftsman Tutorial 2 missing prompt
 if (!craftsman2.includes('tracebacks.yaml')) fail('Craftsman Tutorial 2 missing tracebacks.yaml');
 
 const craftsman3 = read('tutorials/search-a-codebase-by-meaning/index.html');
-if (!craftsman3.includes('Craftsman · 3')) fail('Craftsman Tutorial 3 missing tier badge');
+if (!craftsman3.includes('Master · 2')) fail('Master Tutorial 2 missing tier badge');
 if (!craftsman3.includes('Search a codebase by meaning')) fail('Craftsman Tutorial 3 missing title');
 if (craftsman3.includes('DRAFT for Bob')) fail('Craftsman Tutorial 3 still has draft comment');
 if (craftsman3.includes('[[')) fail('Craftsman Tutorial 3 still has raw wiki-links');
@@ -810,7 +810,7 @@ if (!craftsman3.includes('qdrant-client')) fail('Craftsman Tutorial 3 missing qd
 if (!craftsman3.includes('1_800_000')) fail('Craftsman Tutorial 3 missing Mac-verified 7B output');
 
 const master1 = read('tutorials/build-an-ai-code-reviewer/index.html');
-if (!master1.includes('Master · 1')) fail('Master Tutorial 1 missing tier badge');
+if (!master1.includes('Master · 4')) fail('Master Tutorial 4 missing tier badge');
 if (!master1.includes('How to build an AI code reviewer')) fail('Master Tutorial 1 missing title');
 if (master1.includes('[[')) fail('Master Tutorial 1 still has raw wiki-links');
 if (master1.includes('Deep Dive: How to build an AI code reviewer')) {
@@ -829,15 +829,15 @@ if (!master1.includes('response_format')) fail('Master Tutorial 1 missing struct
 if (!master1.includes('/tutorials/teach-a-model-a-book/')) {
   fail('Master Tutorial 1 missing Master Tutorial 2 Next link');
 }
-if (!master1.includes('Master · Tutorial 2')) {
-  fail('Master Tutorial 1 should point Next at Master Tutorial 2');
+if (!master1.includes('Master · Tutorial 5')) {
+  fail('Master Tutorial 4 should point Next at Master Tutorial 5');
 }
 if (!master1.includes('/tutorials/test-prompts-with-promptfoo/')) {
   fail('Master Tutorial 1 missing Craftsman promptfoo cross-link');
 }
 
 const master2 = read('tutorials/teach-a-model-a-book/index.html');
-if (!master2.includes('Master · 2')) fail('Master Tutorial 2 missing tier badge');
+if (!master2.includes('Master · 5')) fail('Master Tutorial 5 missing tier badge');
 if (!master2.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')) {
   fail('Master Tutorial 2 missing title');
 }

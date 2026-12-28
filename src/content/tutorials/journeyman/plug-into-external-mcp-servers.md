@@ -182,7 +182,8 @@ SYSTEM = (
     "You are a helpful ChatGPT-style assistant with MCP tools. "
     "For library or framework API questions, call resolve-library-id first, "
     "then query-docs with the returned libraryId. "
-    "Use calculate, get_current_time, or fetch_url when those tools are present. "
+    "Always call calculate for any arithmetic, including 1+1. Do not answer math from memory. "
+    "Always call get_current_time for the current time and fetch_url for a web page. "
     "If a tool returns an error, say what went wrong."
 )
 

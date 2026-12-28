@@ -45,7 +45,7 @@ Hit the same path shape you already know: `/api/v1/chat/completions`. OpenRouter
 Save this as `openrouter_ping.py` in your `qwen-tutorial` folder:
 
 ```python
-import json, os, urllib.request
+import json, os, urllib.error, urllib.request
 
 API_KEY = os.environ["OPENROUTER_API_KEY"]
 URL = "https://openrouter.ai/api/v1/chat/completions"
@@ -74,10 +74,14 @@ for model in (
     "google/gemma-4-31b-it:free",   # free tier — verified Dec 2026
     "qwen/qwen3.5-9b",             # cheap open Qwen — ~$0.09 / $0.13 per M tokens
 ):
-    data = chat(model, prompt)
+    print(f"\n=== {model} ===")
+    try:
+        data = chat(model, prompt)
+    except urllib.error.HTTPError as error:
+        print(f"HTTP {error.code}. A 429 means this model is rate-limited. The next model still runs.")
+        continue
     text = data["choices"][0]["message"]["content"]
     usage = data.get("usage") or {}
-    print(f"\n=== {model} ===")
     print(text.strip())
     print("usage:", json.dumps(usage, indent=2))
 ```
@@ -89,6 +93,8 @@ python openrouter_ping.py
 ```
 
 You should see two answers and a `usage` object with prompt/completion token counts. OpenRouter often also returns a cost field on `usage` (or you can look the generation up later). The important part: **only the `model` string changed**. Same URL, same key, same prompt.
+
+`google/gemma-4-31b-it:free` shares a free pool. When that pool is busy, OpenRouter answers `HTTP Error 429: Too Many Requests` and the script prints that line, then still calls `qwen/qwen3.5-9b`. Wait a minute and run it again if you want the free model. If the Qwen line is also 429, the limit is on the key, not that one model.
 
 Same call with `curl`, if you prefer:
 
@@ -120,7 +126,7 @@ Browse the live catalog any time: [openrouter.ai/models](https://openrouter.ai/m
 
 ## 4. Make `assistant.py` switchable between local and cloud
 
-Open the Journeyman `assistant.py` that already has tools ([Tutorial 2](/tutorials/give-it-tools/) is enough; MCP versions work the same way). Today it hard-codes:
+Open the Journeyman `assistant.py` from [Tutorial 4](/tutorials/plug-into-external-mcp-servers/). Today it hard-codes:
 
 ```python
 URL = "http://localhost:8080/v1/chat/completions"
@@ -143,13 +149,13 @@ else:
     MODEL = None
 ```
 
-Then change only `ask` so it sends `model` and the Bearer header when you are on the cloud:
+Then change `ask`. Tutorials 3 and 4 pass the tool list in, so the signature stays `ask(messages, tools)` and the body sends that list. If you are still on Tutorial 2, keep `ask(messages)` and `TOOL_SPECS` together. Mixing them is what raises `TypeError` on the first question and drops the MCP session.
 
 ```python
-def ask(messages):
+def ask(messages, tools):
     body = {
         "messages": messages,
-        "tools": TOOL_SPECS,
+        "tools": tools,
         "temperature": 0,
     }
     if MODEL:
@@ -246,4 +252,4 @@ You already owned an OpenAI-compatible client. A gateway turns that into a menu 
 
 The same switch works on the [Craftsman · Tutorial 1](/tutorials/coding-agent/) coding agent next: change `base_url`, key, and model, keep the agent loop.
 
-Next: [Craftsman · Tutorial 1](/tutorials/coding-agent/) — build a Python coding agent on the same OpenAI-compatible client, then [Craftsman · Tutorial 2](/tutorials/test-prompts-with-promptfoo/) to put local and cloud models in the same pass/fail grid.
+Next: [Craftsman · Tutorial 1](/tutorials/coding-agent/) — build a Python coding agent on the same OpenAI-compatible client, then [Master · Tutorial 1](/tutorials/test-prompts-with-promptfoo/) to put local and cloud models in the same pass/fail grid.

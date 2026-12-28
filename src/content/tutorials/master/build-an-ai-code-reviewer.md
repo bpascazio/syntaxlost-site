@@ -5,7 +5,7 @@ description: >-
   structured reviewer model, validator, and publisher — tested on a real buggy
   change with two local models.
 pubDate: 2026-12-26
-order: 1
+order: 4
 ---
 
 *Deep dives are the big-picture companions to the tutorials: how real AI systems are put together, with just enough working code to make it concrete.*
@@ -263,4 +263,4 @@ def post_note(text):
 
 `review.py` only reads. Give it read-only tools from [Journeyman · Tutorial 2](/tutorials/give-it-tools/), like searching for where a changed function is called or reading its tests, and it can follow the change through the codebase instead of guessing from the diff alone. That's the same loop, now pointed at your pull requests.
 
-Next: [Master · Tutorial 2](/tutorials/teach-a-model-a-book/) — fine-tune the same small Qwen on *Paradise Lost*, measure what it knew before, and see what LoRA actually changes. When you want a pass/fail grid for prompts like the six questions in that lesson, [Craftsman · Tutorial 2](/tutorials/test-prompts-with-promptfoo/) is the eval bench.
+Next: [Master · Tutorial 5](/tutorials/teach-a-model-a-book/) — fine-tune the same small Qwen on *Paradise Lost*, measure what it knew before, and see what LoRA actually changes. When you want a pass/fail grid for prompts like the six questions in that lesson, [Master · Tutorial 1](/tutorials/test-prompts-with-promptfoo/) is the eval bench.

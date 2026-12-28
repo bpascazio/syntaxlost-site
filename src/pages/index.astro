@@ -42,7 +42,20 @@ const description =
         Five pathways — Apprentice, Journeyman, Craftsman, Master, and Industrial Revolution.
       </p>
       <a class="card" href={featuredTutorial.href}>
-        <p class="card-meta">{featuredTutorial.meta.join(' · ')}</p>
+        <p class="card-meta">
+          {
+            featuredTutorial.meta.map((part, index) => (
+              <>
+                {index > 0 && ' · '}
+                {/(?:^~)|(?:\bmin\b)/i.test(part) ? (
+                  <span class="meta-keep">{part}</span>
+                ) : (
+                  part
+                )}
+              </>
+            ))
+          }
+        </p>
         <h3>{featuredTutorial.title}</h3>
         <p>{featuredTutorial.description}</p>
         <span class="card-go">Start here</span>

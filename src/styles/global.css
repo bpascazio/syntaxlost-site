@@ -539,6 +539,10 @@ p {
   color: var(--muted);
 }
 
+.card-meta .meta-keep {
+  white-space: nowrap;
+}
+
 .card-go {
   display: inline-block;
   margin-top: 0.85rem;

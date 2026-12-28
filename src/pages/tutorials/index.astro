@@ -47,7 +47,20 @@ const description =
               {items.map((tutorial) => (
                 <li class:list={['series-item', { soon: tutorial.status === 'coming-soon' }]}>
                   <article>
-                    <p class="card-meta">{tutorial.meta.join(' · ')}</p>
+                    <p class="card-meta">
+                      {
+                        tutorial.meta.map((part, index) => (
+                          <>
+                            {index > 0 && ' · '}
+                            {/(?:^~)|(?:\bmin\b)/i.test(part) ? (
+                              <span class="meta-keep">{part}</span>
+                            ) : (
+                              part
+                            )}
+                          </>
+                        ))
+                      }
+                    </p>
                     <h3>
                       <span class="series-num">{tutorial.order}</span>
                       <a href={tutorial.href}>{tutorial.title}</a>

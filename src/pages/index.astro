@@ -28,7 +28,7 @@ const description =
       </p>
       <div class="actions">
         <a class="button" href={featuredTutorial.href}>Code along</a>
-        <a class="button secondary" href="/blog/why-syntax-lost/">Read the welcome</a>
+        <a class="button secondary" href="/dispatches/why-syntax-lost/">Read the welcome</a>
       </div>
     </div>
     <Machine />
@@ -39,7 +39,7 @@ const description =
       <p class="kicker">Code along</p>
       <h2>Tutorials</h2>
       <p>
-        Five craft benches — Apprentice, Journeyman, Craftsman, Master, and Industrial Revolution.
+        Five pathways — Apprentice, Journeyman, Craftsman, Master, and Industrial Revolution.
       </p>
       <a class="card" href={featuredTutorial.href}>
         <p class="card-meta">{featuredTutorial.meta.join(' · ')}</p>
@@ -79,11 +79,11 @@ const description =
     </div>
     <div class="room">
       <p class="kicker">Thoughts</p>
-      <h2>Blog</h2>
+      <h2>Dispatches</h2>
       <p>My personal thoughts on the AI revolution.</p>
       {
         posts.map((post) => (
-          <a class="card" href={`/blog/${post.id}/`}>
+          <a class="card" href={`/dispatches/${post.id}/`}>
             <p class="card-meta">
               <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
               {post.data.draft ? ' · draft' : ''}
@@ -94,7 +94,7 @@ const description =
           </a>
         ))
       }
-      <p class="room-more"><a href="/blog/">All posts</a></p>
+      <p class="room-more"><a href="/dispatches/">All dispatches</a></p>
     </div>
   </section>
 

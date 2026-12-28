@@ -28,9 +28,9 @@ The build writes the site to `dist/` and checks that every page, the tutorial ch
 
 The first visit follows the operating system. The Dark / Light control in the header saves a choice in `localStorage` under `syntaxlost-theme`.
 
-## Add a blog post
+## Add a dispatch
 
-Create a Markdown file in `src/content/blog/`. The filename is the URL slug. `src/content/blog/steering-wheel.md` becomes `/blog/steering-wheel/`.
+Create a Markdown file in `src/content/blog/`. The filename is the URL slug. `src/content/blog/steering-wheel.md` becomes `/dispatches/steering-wheel/`.
 
 ```markdown
 ---
@@ -100,8 +100,8 @@ The page template is `src/pages/tutorials/coding-agent.astro`. Download links ar
 
 | Path | What it is |
 | --- | --- |
-| `src/pages/` | Routes: home, blog, tutorials, about, RSS, 404 |
-| `src/content/blog/` | Essays |
+| `src/pages/` | Routes: home, dispatches, tutorials, about, RSS, 404 |
+| `src/content/blog/` | Dispatches (essays) |
 | `src/content/tutorials/` | Future Markdown tutorials |
 | `src/layouts/Base.astro` | Head, theme boot, header, footer |
 | `src/styles/global.css` | Site theme, light and dark |

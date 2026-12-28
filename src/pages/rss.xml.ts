@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Syntax Lost',
     description:
-      'The blog at Syntax Lost. Reflective notes from Bob Pascazio on AI, coding, and where the work is going.',
+      'Dispatches from Syntax Lost. Reflective notes from Bob Pascazio on AI, coding, and where the work is going.',
     site: context.site ?? 'https://syntaxlost.com',
     trailingSlash: true,
     customData: '<language>en-us</language>',
@@ -15,7 +15,7 @@ export async function GET(context: APIContext) {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.pubDate,
-      link: `/blog/${post.id}/`,
+      link: `/dispatches/${post.id}/`,
     })),
   });
 }

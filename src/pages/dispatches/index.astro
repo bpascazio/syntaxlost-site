@@ -5,13 +5,13 @@ import { formatDate, isoDate } from '../../lib/dates';
 
 const posts = await getPosts();
 const description =
-  'Essays from Syntax Lost. Reflective notes on AI, coding, and where the work of programming is going.';
+  'Dispatches from Syntax Lost. Reflective notes on AI, coding, and where the work of programming is going.';
 ---
 
-<Base title="Blog" description={description}>
+<Base title="Dispatches" description={description}>
   <header class="page-head">
     <p class="kicker">Always learning</p>
-    <h1>Blog</h1>
+    <h1>Dispatches</h1>
     <p class="lede">Things that I discover along the way.</p>
   </header>
   {
@@ -26,7 +26,7 @@ const description =
                 <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
                 {post.data.draft ? ' · draft' : ''}
               </p>
-              <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+              <h2><a href={`/dispatches/${post.id}/`}>{post.data.title}</a></h2>
               <p>{post.data.description}</p>
             </article>
           </li>

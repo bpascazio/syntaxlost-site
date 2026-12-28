@@ -37,7 +37,7 @@ The JSON-RPC stays the same; the **transport** is how the bytes move. The 2025-0
 - **stdio.** The client launches the server as a subprocess, writes requests to its stdin, and reads responses from its stdout, one JSON object per line. Logging goes to stderr. `mcp.run()` with no transport uses this.
 - **Streamable HTTP.** The server listens on a URL such as `http://127.0.0.1:8000/mcp`. Each JSON-RPC message is an HTTP POST. The reply is `application/json` or a short Server-Sent Events stream.
 
-This tutorial uses Streamable HTTP. You start `mcp_server.py` in one terminal and leave it listening at `http://127.0.0.1:8000/mcp`. The assistant, in a second terminal, connects to that address. stdio is how many published servers still start: the client launches them. [Tutorial 4](/tutorials/plug-into-external-mcp-servers/) does that.
+This tutorial uses Streamable HTTP. You start `mcp_server.py` in one terminal and leave it listening at `http://127.0.0.1:8000/mcp`. The assistant, in a second terminal, connects to that address. stdio is how many published servers still start: the client launches them. [Tutorial 4](/tutorials/plug-into-external-mcp-servers/) plugs the same client into a hosted Streamable HTTP server (and can keep this local URL beside it).
 
 ## 4. The initialize handshake
 

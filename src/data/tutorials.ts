@@ -179,7 +179,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     slug: 'plug-into-external-mcp-servers',
     title: 'Plug into external MCP servers',
     description:
-      'Connect the assistant to ready-made MCP servers (filesystem, fetch, and more), manage several at once, and learn how to judge which servers to trust.',
+      'A field guide to the MCP ecosystem — local stdio vs hosted Streamable HTTP, auth tiers, and where to find servers — then connect the assistant to Context7 over HTTPS and judge what to trust.',
     href: '/tutorials/plug-into-external-mcp-servers/',
     status: 'live',
     meta: ['Journeyman', 'MCP clients', 'Trust'],

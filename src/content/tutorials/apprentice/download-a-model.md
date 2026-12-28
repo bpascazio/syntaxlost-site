@@ -24,7 +24,7 @@ Everything here is meant to be typed yourself. If you'd rather work through it w
 
 On a Mac, open [Terminal]{tool:terminal} to type the commands below.
 
-> **You need Python 3.11 or newer.** A Mac already has Python, but it is version 3.9, and that is too old. The commands below will not work with it.
+> **You need Python 3.11 or newer.** A Mac already has Python, but it is version 3.9, and that is too old — the current `transformers` Python library won’t install on it. The commands below will not work with it.
 >
 > On a Mac, install a newer Python in Terminal:
 >

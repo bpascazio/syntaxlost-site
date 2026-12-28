@@ -566,14 +566,28 @@ if (!journeyman3.includes('essay-copy.js')) fail('Journeyman Tutorial 3 missing 
 const journeyman4 = read('tutorials/plug-into-external-mcp-servers/index.html');
 if (!journeyman4.includes('Journeyman · 4')) fail('Journeyman Tutorial 4 missing tier badge');
 if (!journeyman4.includes('Plug into external MCP servers')) fail('Journeyman Tutorial 4 missing title');
-if (!journeyman4.includes('@modelcontextprotocol/server-filesystem')) {
-  fail('Journeyman Tutorial 4 missing filesystem package');
+if (!journeyman4.includes('https://mcp.context7.com/mcp')) {
+  fail('Journeyman Tutorial 4 missing Context7 MCP URL');
 }
+if (!journeyman4.includes('resolve-library-id')) fail('Journeyman Tutorial 4 missing resolve-library-id');
+if (!journeyman4.includes('query-docs')) fail('Journeyman Tutorial 4 missing query-docs');
+if (!journeyman4.includes('streamable_http_client')) {
+  fail('Journeyman Tutorial 4 missing streamable_http_client');
+}
+if (!journeyman4.includes('check_context7.py')) fail('Journeyman Tutorial 4 missing check_context7.py');
+if (!journeyman4.includes('Authorization')) fail('Journeyman Tutorial 4 missing Bearer auth pattern');
+if (!journeyman4.includes('AsyncExitStack')) fail('Journeyman Tutorial 4 missing AsyncExitStack merge');
 if (!journeyman4.includes('registry.modelcontextprotocol.io')) fail('Journeyman Tutorial 4 missing MCP Registry');
+if (!journeyman4.includes('glama.ai/mcp/servers')) fail('Journeyman Tutorial 4 missing Glama directory');
+if (!journeyman4.includes('pulsemcp.com')) fail('Journeyman Tutorial 4 missing PulseMCP');
+if (!journeyman4.includes('smithery.ai')) fail('Journeyman Tutorial 4 missing Smithery');
+if (!journeyman4.includes('Streamable HTTP')) fail('Journeyman Tutorial 4 missing Streamable HTTP');
+if (!journeyman4.includes('OAuth')) fail('Journeyman Tutorial 4 missing OAuth auth tier');
 if (!journeyman4.includes('/tutorials/openrouter/')) {
   fail('Journeyman Tutorial 4 missing Craftsman Next link');
 }
 if (!journeyman4.includes('essay-copy.js')) fail('Journeyman Tutorial 4 missing copy script');
+if (!journeyman4.includes('essay-callout')) fail('Journeyman Tutorial 4 missing callout markup');
 
 const craftsman2 = read('tutorials/test-prompts-with-promptfoo/index.html');
 if (!craftsman2.includes('Craftsman · 2')) fail('Craftsman Tutorial 2 missing tier badge');

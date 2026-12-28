@@ -543,6 +543,13 @@ p {
   white-space: nowrap;
 }
 
+@media (max-width: 720px) {
+  .series-item .card-meta,
+  .home .card .card-meta {
+    letter-spacing: 0.01em;
+  }
+}
+
 .card-go {
   display: inline-block;
   margin-top: 0.85rem;

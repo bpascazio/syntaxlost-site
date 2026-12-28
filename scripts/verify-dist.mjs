@@ -134,7 +134,7 @@ for (const [name, html] of [
     'href="/first-principles/"',
     'href="/about/"',
   ]) {
-    if (!html.includes(href)) fail(`${name} missing nav ${href}`);
+    if (!html.includes(href)) fail(`${name} missing link ${href}`);
   }
   if (!html.includes('property="og:title"') || !html.includes('og.png')) fail(`${name} missing Open Graph tags`);
   if (!html.includes('syntaxlost-theme')) fail(`${name} missing theme script`);
@@ -183,10 +183,12 @@ if (!hasClass(home, 'craft-preview-empty') && !home.includes('craft-preview-empt
 }
 if (!home.includes('AI Is Convergence')) fail('home missing AI is convergence post');
 if (!home.includes('/articles/ai-is-convergence/')) fail('home missing AI is convergence post link');
+if (!home.includes("When AI Can&#39;t Open the App")) fail('home missing native apps post');
+if (!home.includes('/articles/when-ai-cant-open-the-app/')) fail('home missing native apps post link');
 if (!home.includes('The AI Factory Engineer')) fail('home missing AI factory engineer post');
 if (!home.includes('/articles/ai-factory-engineer/')) fail('home missing AI factory engineer post link');
-if (!home.includes('Are We All AI Engineers Now?')) fail('home missing AI engineers post');
-if (!home.includes('/articles/are-we-all-ai-engineers-now/')) fail('home missing AI engineers post link');
+if (!home.includes('>Thesis</a>')) fail('home missing Thesis hero button');
+if (!home.includes('href="/about/"')) fail('home missing About hero/footer link');
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
 if (!/rel="preload"[^>]*as="font"/.test(home) && !/as="font"[^>]*rel="preload"/.test(home)) {
   fail('home missing font preload links');
@@ -297,6 +299,9 @@ if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
 if (!feed.includes('AI Is Convergence')) fail('RSS missing AI is convergence post');
+if (!feed.includes("When AI Can&apos;t Open the App") && !feed.includes("When AI Can't Open the App")) {
+  fail('RSS missing native apps post');
+}
 if (!feed.includes('The AI Factory Engineer')) fail('RSS missing AI factory engineer post');
 if (!feed.includes('Are We All AI Engineers Now?')) fail('RSS missing AI engineers post');
 if (!feed.includes('Harness or Runtime?')) fail('RSS missing harness post');
@@ -305,6 +310,7 @@ if (!feed.includes('<rss')) fail('RSS is not a feed');
 /* —— Articles index: posts present; lede flexible —— */
 assertNonEmpty('articles index lede', elementText(articles, 'p', 'lede'));
 if (!articles.includes('AI Is Convergence')) fail('articles index missing AI is convergence post');
+if (!articles.includes("When AI Can&#39;t Open the App")) fail('articles index missing native apps post');
 if (!articles.includes('The AI Factory Engineer')) fail('articles index missing AI factory engineer post');
 if (!articles.includes('Are We All AI Engineers Now?')) fail('articles index missing AI engineers post');
 if (!articles.includes('Harness or Runtime?')) fail('articles index missing harness post');
@@ -312,17 +318,18 @@ if (!articles.includes('Anything Goes in AI')) fail('articles index missing Anyt
 if (!articles.includes('Why Did I Create Syntax Lost?')) fail('articles index missing welcome post');
 {
   const convergenceAt = articles.indexOf('AI Is Convergence');
+  const nativeAppsAt = articles.indexOf("When AI Can&#39;t Open the App");
   const factoryAt = articles.indexOf('The AI Factory Engineer');
   const engineersAt = articles.indexOf('Are We All AI Engineers Now?');
   const harnessAt = articles.indexOf('Harness or Runtime?');
-  if (convergenceAt < 0) {
-    fail('articles index missing AI is convergence post for ordering check');
+  if (convergenceAt < 0 || nativeAppsAt < 0) {
+    fail('articles index missing Dec 28 posts for ordering check');
   }
   if (factoryAt < 0 || engineersAt < 0 || harnessAt < 0) {
     fail('articles index missing same-day Dec 27 posts');
   }
-  if (!(convergenceAt < factoryAt)) {
-    fail('articles index should list AI is convergence before Dec 27 posts');
+  if (!(convergenceAt < nativeAppsAt && nativeAppsAt < factoryAt)) {
+    fail('articles index should list convergence, then native apps, then Dec 27 posts');
   }
   if (!(factoryAt < engineersAt && engineersAt < harnessAt)) {
     fail('articles index should list factory, then AI engineers, then harness on the same day');
@@ -367,6 +374,23 @@ if (!convergencePost.includes('Woodcut of several streams flowing through a vall
 if (!fs.existsSync(path.join(dist, 'images/ai-convergence-woodcut.jpg'))) {
   fail('missing ai-convergence-woodcut.jpg');
 }
+const nativeAppsPost = read('articles/when-ai-cant-open-the-app/index.html');
+if (!nativeAppsPost.includes('ai-native-apps-woodcut.jpg')) fail('native apps post missing woodcut');
+if (!nativeAppsPost.includes('Carved wooden smartphones with padlocked screens on a workbench')) {
+  fail('native apps post missing woodcut alt');
+}
+if (!nativeAppsPost.includes('https://www.theverge.com/tech/1025694/apple-siri-ai-third-party-apps')) {
+  fail('native apps post missing Verge link');
+}
+if (!fs.existsSync(path.join(dist, 'images/ai-native-apps-woodcut.jpg'))) {
+  fail('missing ai-native-apps-woodcut.jpg');
+}
+{
+  const sitemap = read('sitemap-0.xml');
+  if (!sitemap.includes('https://syntaxlost.com/articles/when-ai-cant-open-the-app/')) {
+    fail('sitemap missing native apps post');
+  }
+}
 
 /* —— Tutorials index: tiers/titles; intro lede flexible —— */
 assertNonEmpty('tutorials index lede', elementText(tutorials, 'p', 'lede'));
@@ -402,20 +426,20 @@ if (!tutorials.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')
 }
 if (!tutorials.includes('Coming soon')) fail('tutorials index missing coming-soon labels');
 if (!tutorials.includes('coding-agent-tutorial.zip')) fail('tutorials index missing the download');
-if (!tutorials.includes('Apprentice · 1')) fail('tutorials index missing Apprentice Tutorial 1 badge');
-if (!tutorials.includes('Apprentice · 2 · HTTP API')) fail('tutorials index missing Apprentice Tutorial 2 badge');
-if (!tutorials.includes('Apprentice · 3 · llama-server')) fail('tutorials index missing Apprentice Tutorial 3 badge');
-if (!tutorials.includes('Apprentice · 4 · Chatbot')) fail('tutorials index missing Apprentice Tutorial 4 badge');
-if (!tutorials.includes('Journeyman · 1 · Streaming')) fail('tutorials index missing Journeyman Tutorial 1 badge');
-if (!tutorials.includes('Journeyman · 2 · Tools')) fail('tutorials index missing Journeyman Tutorial 2 badge');
-if (!tutorials.includes('Journeyman · 3 · MCP')) fail('tutorials index missing Journeyman Tutorial 3 badge');
-if (!tutorials.includes('Journeyman · 4 · MCP clients')) fail('tutorials index missing Journeyman Tutorial 4 badge');
-if (!tutorials.includes('Craftsman · 1 · Coming soon')) fail('tutorials index missing Craftsman Tutorial 1 badge');
-if (!tutorials.includes('Craftsman · 2 · promptfoo')) fail('tutorials index missing Craftsman Tutorial 2 badge');
-if (!tutorials.includes('Craftsman · 3 · Embeddings')) fail('tutorials index missing Craftsman Tutorial 3 badge');
-if (!tutorials.includes('Master · 1 · 10 chapters')) fail('tutorials index missing Master Tutorial 1 badge');
-if (!tutorials.includes('Master · 2 · Code review')) fail('tutorials index missing Master Tutorial 2 badge');
-if (!tutorials.includes('Master · 3 · Fine-tuning')) fail('tutorials index missing Master Tutorial 3 badge');
+if (!tutorials.includes('Apprentice · Local model')) fail('tutorials index missing Apprentice Tutorial 1 badge');
+if (!tutorials.includes('Apprentice · HTTP API')) fail('tutorials index missing Apprentice Tutorial 2 badge');
+if (!tutorials.includes('Apprentice · llama-server')) fail('tutorials index missing Apprentice Tutorial 3 badge');
+if (!tutorials.includes('Apprentice · Chatbot')) fail('tutorials index missing Apprentice Tutorial 4 badge');
+if (!tutorials.includes('Journeyman · Streaming')) fail('tutorials index missing Journeyman Tutorial 1 badge');
+if (!tutorials.includes('Journeyman · Tools')) fail('tutorials index missing Journeyman Tutorial 2 badge');
+if (!tutorials.includes('Journeyman · MCP')) fail('tutorials index missing Journeyman Tutorial 3 badge');
+if (!tutorials.includes('Journeyman · MCP clients')) fail('tutorials index missing Journeyman Tutorial 4 badge');
+if (!tutorials.includes('Craftsman · Coming soon')) fail('tutorials index missing Craftsman Tutorial 1 badge');
+if (!tutorials.includes('Craftsman · promptfoo')) fail('tutorials index missing Craftsman Tutorial 2 badge');
+if (!tutorials.includes('Craftsman · Embeddings')) fail('tutorials index missing Craftsman Tutorial 3 badge');
+if (!tutorials.includes('Master · 10 chapters')) fail('tutorials index missing Master Tutorial 1 badge');
+if (!tutorials.includes('Master · Code review')) fail('tutorials index missing Master Tutorial 2 badge');
+if (!tutorials.includes('Master · Fine-tuning')) fail('tutorials index missing Master Tutorial 3 badge');
 if (!tutorials.includes('Industrial Revolution')) fail('tutorials index missing Industrial Revolution label');
 if (!hasClass(tutorials, 'craft-placeholder')) {
   fail('tutorials index missing Industrial Revolution placeholder');

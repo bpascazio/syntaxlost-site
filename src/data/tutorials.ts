@@ -72,7 +72,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Download a small Qwen model from Hugging Face, open its weights and tokenizer, and run it locally — first one token at a time, then in a simple chat.',
     href: '/tutorials/download-a-model/',
     status: 'live',
-    meta: ['Apprentice · 1', 'Local model', '~\u00A030\u00A0min'],
+    meta: ['Apprentice', 'Local model', '~30\u00A0min'],
   },
   {
     tier: 'apprentice',
@@ -83,7 +83,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Put the model behind a tiny HTTP API in Python — the same idea as OpenAI’s — so a coding agent or an app can call it with curl. Same model, same laptop, still free.',
     href: '/tutorials/python-api/',
     status: 'live',
-    meta: ['Apprentice · 2', 'HTTP API', 'Python'],
+    meta: ['Apprentice', 'HTTP API', 'Python'],
   },
   {
     tier: 'apprentice',
@@ -94,7 +94,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Swap the tiny Python server for llama-server — a fast OpenAI-compatible local API — and pick the best free open-weight models for your machine’s memory.',
     href: '/tutorials/llama-server/',
     status: 'live',
-    meta: ['Apprentice · 3', 'llama-server', 'Local models'],
+    meta: ['Apprentice', 'llama-server', 'Local models'],
   },
   {
     tier: 'apprentice',
@@ -105,7 +105,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Build a command-line chatbot that talks to local llama-server and remembers the conversation — and see where that memory really lives.',
     href: '/tutorials/chat-with-memory/',
     status: 'live',
-    meta: ['Apprentice · 4', 'Chatbot', 'Memory'],
+    meta: ['Apprentice', 'Chatbot', 'Memory'],
   },
   {
     tier: 'journeyman',
@@ -116,7 +116,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Turn the Apprentice chatbot into a ChatGPT-style assistant: a clear system prompt, conversation history, and streaming replies on local llama-server.',
     href: '/tutorials/build-a-chatgpt-style-assistant/',
     status: 'live',
-    meta: ['Journeyman · 1', 'Streaming', 'Chat'],
+    meta: ['Journeyman', 'Streaming', 'Chat'],
   },
   {
     tier: 'journeyman',
@@ -127,7 +127,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Add function calling to the same assistant: the model requests a tool, your code runs it, and the result goes back into the conversation — calculator, time, web fetch, and a tool loop.',
     href: '/tutorials/give-it-tools/',
     status: 'live',
-    meta: ['Journeyman · 2', 'Tools', 'Agent loop'],
+    meta: ['Journeyman', 'Tools', 'Agent loop'],
   },
   {
     tier: 'journeyman',
@@ -138,7 +138,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Learn the Model Context Protocol under the covers — JSON-RPC, transports, initialize, tools/resources/prompts — then build a FastMCP server and hook it into the assistant.',
     href: '/tutorials/build-an-mcp-server/',
     status: 'live',
-    meta: ['Journeyman · 3', 'MCP', 'FastMCP'],
+    meta: ['Journeyman', 'MCP', 'FastMCP'],
   },
   {
     tier: 'journeyman',
@@ -149,7 +149,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Connect the assistant to ready-made MCP servers (filesystem, fetch, and more), manage several at once, and learn how to judge which servers to trust.',
     href: '/tutorials/plug-into-external-mcp-servers/',
     status: 'live',
-    meta: ['Journeyman · 4', 'MCP clients', 'Trust'],
+    meta: ['Journeyman', 'MCP clients', 'Trust'],
   },
   {
     tier: 'craftsman',
@@ -160,7 +160,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your coding agent.',
     href: '/tutorials/openrouter/',
     status: 'coming-soon',
-    meta: ['Craftsman · 1', 'Coming soon'],
+    meta: ['Craftsman', 'Coming soon'],
   },
   {
     tier: 'craftsman',
@@ -171,7 +171,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Use promptfoo to test prompts and LLM apps against local models — catch brittle prompts and dangerous RAG answers with a pass/fail grid, all on your laptop for free.',
     href: '/tutorials/test-prompts-with-promptfoo/',
     status: 'live',
-    meta: ['Craftsman · 2', 'promptfoo', 'Eval'],
+    meta: ['Craftsman', 'promptfoo', 'Eval'],
   },
   {
     tier: 'craftsman',
@@ -182,7 +182,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.',
     href: '/tutorials/search-a-codebase-by-meaning/',
     status: 'live',
-    meta: ['Craftsman · 3', 'Embeddings', 'RAG'],
+    meta: ['Craftsman', 'Embeddings', 'RAG'],
   },
   {
     tier: 'master',
@@ -193,7 +193,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Ten short chapters. You write a Python agent that creates files, runs them, reads the errors, and tries again. Every line is yours to type.',
     href: '/tutorials/coding-agent/',
     status: 'live',
-    meta: ['Master · 1', '10 chapters', 'Python'],
+    meta: ['Master', '10 chapters', 'Python'],
     download: '/downloads/coding-agent/coding-agent-tutorial.zip',
     chapters: [
       { id: 'ch1', title: 'Setup and the first call' },
@@ -217,7 +217,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Build an AI code reviewer for merge requests: trigger, context builder, structured reviewer model, validator, and publisher — tested on a real buggy change with two local models.',
     href: '/tutorials/build-an-ai-code-reviewer/',
     status: 'live',
-    meta: ['Master · 2', 'Code review', 'CI'],
+    meta: ['Master', 'Code review', 'CI'],
   },
   {
     tier: 'master',
@@ -228,7 +228,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Download Paradise Lost, measure what Qwen2.5-0.5B already “knows,” then teach it with LoRA — first continued pretraining on the poem, then a small Q&A fine-tune — and compare before and after.',
     href: '/tutorials/teach-a-model-a-book/',
     status: 'live',
-    meta: ['Master · 3', 'Fine-tuning', 'LoRA'],
+    meta: ['Master', 'Fine-tuning', 'LoRA'],
   },
 ];
 

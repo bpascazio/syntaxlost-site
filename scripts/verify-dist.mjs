@@ -595,6 +595,15 @@ if (!journeyman4.includes('streamable_http_client')) {
 }
 if (!journeyman4.includes('check_context7.py')) fail('Journeyman Tutorial 4 missing check_context7.py');
 if (!journeyman4.includes('Authorization')) fail('Journeyman Tutorial 4 missing Bearer auth pattern');
+if (!journeyman4.includes('httpx.AsyncClient')) {
+  fail('Journeyman Tutorial 4 missing httpx.AsyncClient header path');
+}
+if (!journeyman4.includes('http_client=')) {
+  fail('Journeyman Tutorial 4 missing http_client= for mcp 1.x headers');
+}
+if (journeyman4.includes('streamable_http_client(MCP_URL, headers=')) {
+  fail('Journeyman Tutorial 4 still passes headers= to streamable_http_client');
+}
 if (!journeyman4.includes('AsyncExitStack')) fail('Journeyman Tutorial 4 missing AsyncExitStack merge');
 if (!journeyman4.includes('registry.modelcontextprotocol.io')) fail('Journeyman Tutorial 4 missing MCP Registry');
 if (!journeyman4.includes('glama.ai/mcp/servers')) fail('Journeyman Tutorial 4 missing Glama directory');

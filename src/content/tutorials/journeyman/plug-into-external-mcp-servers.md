@@ -140,17 +140,23 @@ Both tools are required-argument picky. `resolve-library-id` needs **`query` and
 
 ### Step 2 — Optional Bearer token
 
-Context7 works with no key. Higher rate limits (and the same pattern at other vendors) use a Bearer header. The SDK accepts `headers=` on `streamable_http_client`:
+Context7 works with no key. Higher rate limits (and the same pattern at other vendors) use a Bearer header. In `mcp` 1.x, `streamable_http_client` does not take `headers=` — pass an `httpx.AsyncClient` instead (`httpx` is already installed with `mcp`):
 
 ```python
 import os
+import httpx
 from mcp.client.streamable_http import streamable_http_client
 
 token = os.environ.get("CONTEXT7_API_KEY")
 headers = {"Authorization": f"Bearer {token}"} if token else None
 
-async with streamable_http_client(MCP_URL, headers=headers) as (read, write, _):
-    ...
+if headers:
+    async with httpx.AsyncClient(headers=headers) as http_client:
+        async with streamable_http_client(MCP_URL, http_client=http_client) as (read, write, _):
+            ...
+else:
+    async with streamable_http_client(MCP_URL) as (read, write, _):
+        ...
 ```
 
 The same header shape works for other hosted servers when you have a key: Hugging Face at `https://huggingface.co/mcp` with `HF_TOKEN`, or GitHub's remote MCP at `https://api.githubcopilot.com/mcp/` with a personal access token. Keep secrets in the environment. Never paste them into the system prompt.
@@ -166,6 +172,7 @@ Replace `assistant.py` with:
 ```python
 import asyncio, json, os, urllib.request
 from contextlib import AsyncExitStack
+import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
@@ -209,15 +216,22 @@ def headers_for(spec):
     token = os.environ.get("CONTEXT7_API_KEY")
     return {"Authorization": f"Bearer {token}"} if token else None
 
+async def open_session(stack, url, headers=None):
+    # mcp 1.x: pass headers via httpx.AsyncClient, not headers= on streamable_http_client.
+    http_client = None
+    if headers:
+        http_client = await stack.enter_async_context(httpx.AsyncClient(headers=headers))
+    read, write, _ = await stack.enter_async_context(
+        streamable_http_client(url, http_client=http_client)
+    )
+    return await stack.enter_async_context(ClientSession(read, write))
+
 async def chat():
     owners = {}    # public tool name -> (session, real name)
     catalog = []
     async with AsyncExitStack() as stack:
         for spec in SERVERS:
-            read, write, _ = await stack.enter_async_context(
-                streamable_http_client(spec["url"], headers=headers_for(spec))
-            )
-            session = await stack.enter_async_context(ClientSession(read, write))
+            session = await open_session(stack, spec["url"], headers_for(spec))
             init = await session.initialize()
             listed = await session.list_tools()
             print(f"connected {spec['name']}: {init.serverInfo.name}")

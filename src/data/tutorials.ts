@@ -192,8 +192,8 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     description:
       'Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your coding agent.',
     href: '/tutorials/openrouter/',
-    status: 'coming-soon',
-    meta: ['Craftsman', 'Coming soon'],
+    status: 'live',
+    meta: ['Craftsman', 'Cloud gateway', '~25\u00A0min'],
   },
   {
     tier: 'craftsman',

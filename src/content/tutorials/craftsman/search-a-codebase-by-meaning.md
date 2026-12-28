@@ -373,4 +373,4 @@ All right this time, from exactly the same search results. The search finds the 
 - **RAG** is search plus a chat model: find the right code, then let the model answer from it. When it fails, check whether the search found the right code before blaming the model.
 - It all ran on your laptop, with models from Hugging Face, no cloud and no bill.
 
-Next: [Master · Tutorial 1](/tutorials/coding-agent/) — a coding agent that searches with grep and reads files itself, the way Claude Code and Cursor do today.
+Next: [Master · Tutorial 1](/tutorials/build-an-ai-code-reviewer/) — point the same tool-loop idea at merge requests and build an AI code reviewer you control.

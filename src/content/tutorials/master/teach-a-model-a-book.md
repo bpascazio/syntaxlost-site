@@ -5,7 +5,7 @@ description: >-
   it with LoRA — first continued pretraining on the poem, then a small Q&A
   fine-tune — and compare before and after.
 pubDate: 2026-12-28
-order: 3
+order: 2
 ---
 
 **TL;DR:** Take the same tiny Instruct model from [Apprentice Tutorial 1](/tutorials/download-a-model/), feed it Milton’s *Paradise Lost* (Project Gutenberg ebook #26, public domain), and watch what fine-tuning actually changes. First we ask six fixed questions cold. Then we run a short **LoRA** continued-pretraining pass on the raw poem. Then we fine-tune again on a small hand-checked Q&A set. The honest result: the poem pass mostly teaches *style*; the Q&A pass is what moves the answers. Everything here ran on a CPU laptop-class machine with short steps so you can finish the same day.
@@ -444,7 +444,7 @@ Five of six moved toward the book. The Raphael question did not stick on this sh
 
 ## 6. When to fine-tune vs RAG
 
-If the facts live in a book you can search, [Craftsman · Tutorial 3](/tutorials/search-a-codebase-by-meaning/) — search by meaning — is often the better first tool: embed passages, retrieve the right lines, then let the base model answer with evidence. Fine-tuning shines when you want a smaller model to *internalize* a style, a format, or a closed set of behaviors without retrieving every time. Many production systems do both: RAG for evidence, light fine-tuning for tone and tool habits.
+If the facts live in a book you can search, [Craftsman · Tutorial 3](/tutorials/search-a-codebase-by-meaning/) — search by meaning — is often the better first tool: embed passages, retrieve the right lines, then let the base model answer with evidence. Fine-tuning shines when you want a smaller model to *internalize* a style, a format, or a closed set of behaviors without retrieving every time. Many production systems do both: RAG for evidence, light fine-tuning for tone and tool habits. The [Craftsman · Tutorial 1](/tutorials/coding-agent/) coding agent is the place those habits show up in a tool loop.
 
 ### Hardware and time
 

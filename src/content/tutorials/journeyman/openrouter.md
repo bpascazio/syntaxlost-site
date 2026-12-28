@@ -2,7 +2,7 @@
 title: Connect to a cloud model gateway (OpenRouter)
 description: Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your coding agent.
 pubDate: 2026-12-28
-order: 1
+order: 5
 ---
 
 **TL;DR:** Everything in Apprentice and Journeyman ran against `http://localhost:8080/v1/chat/completions` ([`llama-server`](/tutorials/llama-server/)). That OpenAI-compatible contract is the point of this lesson. Swap the base URL, add a Bearer API key, pick a model slug — and the same [Python]{tool:python} assistant (including tool calls and MCP) can talk to dozens of cloud models through [OpenRouter](https://openrouter.ai/). Same loop. Different brain.
@@ -244,6 +244,6 @@ You already owned an OpenAI-compatible client. A gateway turns that into a menu 
 4. Tools and MCP stay in *your* process; only the chat completion moves.
 5. Fallbacks, `:floor` / `:nitro`, spend caps, and ZDR are how you keep cloud use predictable.
 
-The same switch works on the [Master · Tutorial 1](/tutorials/coding-agent/) coding agent later: change `base_url`, key, and model, keep the agent loop.
+The same switch works on the [Craftsman · Tutorial 1](/tutorials/coding-agent/) coding agent next: change `base_url`, key, and model, keep the agent loop.
 
-Next: [Craftsman · Tutorial 2](/tutorials/test-prompts-with-promptfoo/) — put local and cloud models in the same pass/fail grid and measure the difference instead of eyeballing it.
+Next: [Craftsman · Tutorial 1](/tutorials/coding-agent/) — build a Python coding agent on the same OpenAI-compatible client, then [Craftsman · Tutorial 2](/tutorials/test-prompts-with-promptfoo/) to put local and cloud models in the same pass/fail grid.

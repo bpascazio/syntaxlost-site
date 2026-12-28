@@ -309,4 +309,4 @@ You surveyed the real MCP field: which servers people use, stdio versus Streamab
 
 Next craft is the Craftsman bench: a cloud gateway, prompt evals, then search by meaning.
 
-Next: [Craftsman · Tutorial 1](/tutorials/openrouter/) (coming soon), then [Craftsman · Tutorial 2](/tutorials/test-prompts-with-promptfoo/) and [Craftsman · Tutorial 3](/tutorials/search-a-codebase-by-meaning/).
+Next: [Journeyman · Tutorial 5](/tutorials/openrouter/) — keep the same OpenAI-compatible client, swap in OpenRouter, and try frontier models without rewriting the assistant.

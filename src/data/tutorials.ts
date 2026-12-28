@@ -39,18 +39,18 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'journeyman',
     label: 'Journeyman',
     description:
-      'One continuous project — a ChatGPT-style assistant that gains tools, then speaks MCP.',
+      'One continuous project — a ChatGPT-style assistant that gains tools, speaks MCP, then reaches the cloud via OpenRouter.',
   },
   {
     id: 'craftsman',
     label: 'Craftsman',
-    description: 'Advanced craft — embeddings, cloud gateways, and prompt evals.',
+    description: 'Advanced craft — a coding agent, prompt evals, embeddings, and deeper model control.',
   },
   {
     id: 'master',
     label: 'Master',
     description:
-      'Deep systems — a coding agent, an AI code reviewer, and teaching a model a book.',
+      'Deep systems — an AI code reviewer, teaching a model a book, then sharper edits and evals.',
   },
   {
     id: 'industrial-revolution',
@@ -183,15 +183,39 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     meta: ['Journeyman', 'MCP clients', 'Trust'],
   },
   {
-    tier: 'craftsman',
-    order: 1,
+    tier: 'journeyman',
+    order: 5,
     slug: 'openrouter',
     title: 'Connect to a cloud model gateway (OpenRouter)',
     description:
       'Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your coding agent.',
     href: '/tutorials/openrouter/',
     status: 'live',
-    meta: ['Craftsman', 'Cloud gateway', '~25\u00A0min'],
+    meta: ['Journeyman', 'Cloud gateway', '~25\u00A0min'],
+  },
+  {
+    tier: 'craftsman',
+    order: 1,
+    slug: 'coding-agent',
+    title: 'Build Your Own Coding Agent in Python',
+    description:
+      'Ten short chapters. You write a Python agent that creates files, runs them, reads the errors, and tries again. Every line is yours to type.',
+    href: '/tutorials/coding-agent/',
+    status: 'live',
+    meta: ['Craftsman', '10 chapters', 'Python'],
+    download: '/downloads/coding-agent/coding-agent-tutorial.zip',
+    chapters: [
+      { id: 'ch1', title: 'Setup and the first call' },
+      { id: 'ch2', title: 'A chat loop' },
+      { id: 'ch3', title: 'The first tool: write_file' },
+      { id: 'ch4', title: 'The agent loop' },
+      { id: 'ch5', title: 'Reading and listing files' },
+      { id: 'ch6', title: 'Running programs' },
+      { id: 'ch7', title: 'Safety' },
+      { id: 'ch8', title: 'Polish' },
+      { id: 'ch9', title: 'Demo projects' },
+      { id: 'ch10', title: 'Next steps' },
+    ],
   },
   {
     tier: 'craftsman',
@@ -251,30 +275,6 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'master',
     order: 1,
-    slug: 'coding-agent',
-    title: 'Build Your Own Coding Agent in Python',
-    description:
-      'Ten short chapters. You write a Python agent that creates files, runs them, reads the errors, and tries again. Every line is yours to type.',
-    href: '/tutorials/coding-agent/',
-    status: 'live',
-    meta: ['Master', '10 chapters', 'Python'],
-    download: '/downloads/coding-agent/coding-agent-tutorial.zip',
-    chapters: [
-      { id: 'ch1', title: 'Setup and the first call' },
-      { id: 'ch2', title: 'A chat loop' },
-      { id: 'ch3', title: 'The first tool: write_file' },
-      { id: 'ch4', title: 'The agent loop' },
-      { id: 'ch5', title: 'Reading and listing files' },
-      { id: 'ch6', title: 'Running programs' },
-      { id: 'ch7', title: 'Safety' },
-      { id: 'ch8', title: 'Polish' },
-      { id: 'ch9', title: 'Demo projects' },
-      { id: 'ch10', title: 'Next steps' },
-    ],
-  },
-  {
-    tier: 'master',
-    order: 2,
     slug: 'build-an-ai-code-reviewer',
     title: 'How to build an AI code reviewer',
     description:
@@ -285,7 +285,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 3,
+    order: 2,
     slug: 'teach-a-model-a-book',
     title: 'Teach a model a book: fine-tune Qwen on Paradise Lost',
     description:
@@ -296,7 +296,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 4,
+    order: 3,
     slug: 'smarter-code-editing-and-navigation',
     title: 'Smarter code editing and navigation',
     description:
@@ -307,7 +307,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 5,
+    order: 4,
     slug: 'tracing-agents-and-real-world-coding-tests',
     title: 'Tracing agents and real-world coding tests',
     description:
@@ -359,5 +359,5 @@ export function tutorialsInTier(tierId: TutorialTierId): TutorialSeriesItem[] {
 /** First live tutorial — homepage starting point. */
 export const featuredTutorial = tutorialSeries[0];
 
-/** Long coding-agent tutorial (Master · Tutorial 1). */
+/** Long coding-agent tutorial (Craftsman · Tutorial 1). */
 export const codingAgentTutorial = tutorialSeries.find((t) => t.slug === 'coding-agent')!;

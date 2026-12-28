@@ -418,4 +418,4 @@ With only version 3 of the prompt, every test passes and the exit code is 0. Tha
 - You can test a whole app, not just a prompt, by letting promptfoo call your own code.
 - It all ran on your laptop, with no cloud and no bill.
 
-Next: [Master · Tutorial 1](/tutorials/coding-agent/) — the coding agent, built on the same local server. Now we have a way to test it.
+Next: [Craftsman · Tutorial 3](/tutorials/search-a-codebase-by-meaning/) — search a big codebase by meaning, then keep using this pass/fail grid when the prompt or the model changes.

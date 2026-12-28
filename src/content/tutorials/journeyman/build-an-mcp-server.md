@@ -34,10 +34,10 @@ The SDK writes these objects as UTF-8 JSON. You will rarely type them by hand. R
 
 The JSON-RPC stays the same; the **transport** is how the bytes move. The 2025-06-18 spec defines two standard transports:
 
-- **stdio.** The client launches the server as a subprocess, writes requests to its stdin, and reads responses from its stdout, one JSON object per line. Logging goes to stderr. This is the default for a local server.
+- **stdio.** The client launches the server as a subprocess, writes requests to its stdin, and reads responses from its stdout, one JSON object per line. Logging goes to stderr. `mcp.run()` with no transport uses this.
 - **Streamable HTTP.** The server listens on a URL such as `http://127.0.0.1:8000/mcp`. Each JSON-RPC message is an HTTP POST. The reply is `application/json` or a short Server-Sent Events stream.
 
-This tutorial runs stdio for the assistant. FastMCP can also serve HTTP with `mcp.run(transport="streamable-http")`.
+This tutorial uses Streamable HTTP. You start `mcp_server.py` in one terminal and leave it listening at `http://127.0.0.1:8000/mcp`. The assistant, in a second terminal, connects to that address. stdio is how many published servers still start: the client launches them. [Tutorial 4](/tutorials/plug-into-external-mcp-servers/) does that.
 
 ## 4. The initialize handshake
 
@@ -84,7 +84,7 @@ FastMCP turns type hints and docstrings into those schemas. Save this as `mcp_se
 import ast, datetime, operator, urllib.request
 from mcp.server.fastmcp import FastMCP
 
-mcp = FastMCP("journeyman-tools")
+mcp = FastMCP("journeyman-tools", host="127.0.0.1", port=8000)
 OPS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
     ast.Div: operator.truediv, ast.Pow: operator.pow, ast.USub: operator.neg, ast.UAdd: operator.pos,
@@ -131,38 +131,62 @@ def explain_result(tool_name: str, result: str) -> str:
     return f"Explain this {tool_name} result in one sentence: {result}"
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    mcp.run(transport="streamable-http")
 ```
 
-`mcp.run(transport="stdio")` is the default; `mcp.run()` does the same thing. If you start `python mcp_server.py` yourself, it waits silently on stdin. That is correct: stdout is the protocol wire, so the server must keep `print()` off stdout. FastMCP may log to stderr.
+`host` and `port` are the address. `transport="streamable-http"` serves MCP at `http://127.0.0.1:8000/mcp`. `127.0.0.1` is localhost: this machine only.
+
+Open a terminal, turn the environment on, and start the server. Leave this window running:
+
+```bash
+cd qwen-tutorial
+source .venv/bin/activate
+pip install "mcp[cli]<2"
+python mcp_server.py
+```
+
+```
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+```
+
+Ctrl+C in that window stops the server. The next two sections need it to stay up.
 
 ## 8. Test with MCP Inspector
 
-The official Inspector is `@modelcontextprotocol/inspector`. From `qwen-tutorial`, with the SDK installed in the same environment:
+The official Inspector is `@modelcontextprotocol/inspector`. The server from section 7 has to be running. From another terminal:
 
 ```bash
 npx @modelcontextprotocol/inspector
 ```
 
-Pick the **stdio** transport, command `python`, argument `mcp_server.py`, then Connect. Open **Tools**, run `calculate` with `19 * 24`, and read **Resources** and **Prompts**. The CLI talks the same protocol and prints JSON:
+Choose **Streamable HTTP** and set the URL to `http://127.0.0.1:8000/mcp`, then Connect. Open **Tools**, run `calculate` with `19 * 24`, and read **Resources** and **Prompts**. The CLI talks to the same URL and prints JSON:
 
 ```bash
-npx @modelcontextprotocol/inspector --cli python mcp_server.py --method tools/list
-npx @modelcontextprotocol/inspector --cli python mcp_server.py --method tools/call --tool-name calculate --tool-arg expression='19 * 24'
+npx @modelcontextprotocol/inspector --cli http://127.0.0.1:8000/mcp --method tools/list
+npx @modelcontextprotocol/inspector --cli http://127.0.0.1:8000/mcp --method tools/call --tool-name calculate --tool-arg expression='19 * 24'
 ```
 
 `tools/list` should name `calculate`, `get_current_time`, and `fetch_url`. The call should return text `456`. You just watched `initialize`, `tools/list`, and `tools/call` without the assistant in the way.
 
 ## 9. Make the assistant an MCP client
 
-Keep the Tutorial 2 loop. Replace the in-process `TOOLS` dict with an MCP session: launch `mcp_server.py` over stdio, `initialize`, `list_tools`, map each tool into the OpenAI `tools` array, and `call_tool` when the model asks. Save this as `assistant.py`:
+The first terminal is busy with `mcp_server.py`. Open a second terminal. A new window does not have the virtual environment turned on, so set that up again, then replace `assistant.py` with the whole file below. Do not edit the old one in place. This program does not start the server. It connects to `http://127.0.0.1:8000/mcp`.
+
+```bash
+cd qwen-tutorial
+source .venv/bin/activate
+pip install "mcp[cli]<2"
+```
+
+Save this as `assistant.py`:
 
 ```python
-import asyncio, json, sys, urllib.request
-from mcp import ClientSession, StdioServerParameters
-from mcp.client.stdio import stdio_client
+import asyncio, json, urllib.request
+from mcp import ClientSession
+from mcp.client.streamable_http import streamable_http_client
 
-URL = "http://localhost:8080/v1/chat/completions"   # llama-server
+LLAMA = "http://127.0.0.1:8080/v1/chat/completions"   # llama-server
+MCP_URL = "http://127.0.0.1:8000/mcp"                 # mcp_server.py in the other terminal
 MAX_STEPS = 5
 SYSTEM = (
     "You are a helpful ChatGPT-style assistant with tools from an MCP server. "
@@ -172,7 +196,7 @@ SYSTEM = (
 
 def ask(messages, tools):
     body = json.dumps({"messages": messages, "tools": tools, "temperature": 0}).encode()
-    request = urllib.request.Request(URL, data=body, headers={"Content-Type": "application/json"})
+    request = urllib.request.Request(LLAMA, data=body, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(request) as response:
         return json.load(response)["choices"][0]["message"]
 
@@ -197,8 +221,7 @@ async def run_tool(session, call):
         return f"Error: {error}"
 
 async def chat():
-    params = StdioServerParameters(command=sys.executable, args=["mcp_server.py"])
-    async with stdio_client(params) as (read, write):
+    async with streamable_http_client(MCP_URL) as (read, write, _session_id):
         async with ClientSession(read, write) as session:
             init = await session.initialize()          # handshake + notifications/initialized
             listed = await session.list_tools()        # tools/list
@@ -228,7 +251,7 @@ if __name__ == "__main__":
     asyncio.run(chat())
 ```
 
-`stdio_client` starts the server. `ClientSession` speaks JSON-RPC. `initialize`, `list_tools`, and `call_tool` are the handshake and the two tool methods from sections 4 and 6. Run `python assistant.py` while `llama-server` stays up. The `(using …)` lines are the same as Tutorial 2; the functions now live in the MCP server:
+`streamable_http_client` opens the HTTP connection. `ClientSession` speaks JSON-RPC. `initialize`, `list_tools`, and `call_tool` are the handshake and the two tool methods from sections 4 and 6. The first terminal should show `POST /mcp` lines while you chat. If Python says it cannot connect, the server window is not still running. `llama-server` stays up on port 8080. The `(using …)` lines are the same as Tutorial 2; the functions now live in the MCP server:
 
 ```bash
 python assistant.py
@@ -243,10 +266,10 @@ You: What is 19 * 24?
 Assistant: 19 times 24 is 456.
 ```
 
-The model still only writes `tool_calls`. Your harness still appends `role: tool` messages. MCP is the new hop in the middle: assistant → MCP server → result. Add a tool on the server, restart the assistant, and `tools/list` picks it up.
+The model still only writes `tool_calls`. Your harness still appends `role: tool` messages. MCP is the new hop in the middle: assistant → `http://127.0.0.1:8000/mcp` → result. Quitting the assistant can print a session-closed error in the server window. The server is still listening. Run `python assistant.py` again, or Ctrl+C that window when you are done. Add a tool on the server, restart `mcp_server.py`, start the assistant again, and `tools/list` picks it up.
 
 ## 10. What just happened
 
-You saw the protocol first: JSON-RPC requests, stdio or Streamable HTTP, the `initialize` handshake, three primitives, then `tools/list` and `tools/call`. FastMCP generated the schemas. The Inspector and `assistant.py` were two clients of the same server. Next you will plug this assistant into servers you did not write.
+You saw the protocol first: JSON-RPC requests, stdio or Streamable HTTP, the `initialize` handshake, three primitives, then `tools/list` and `tools/call`. FastMCP generated the schemas. One terminal ran the server. The Inspector and `assistant.py`, in other terminals, were two clients of `http://127.0.0.1:8000/mcp`. Next you will plug this assistant into servers you did not write.
 
 Next: [Journeyman · Tutorial 4](/tutorials/plug-into-external-mcp-servers/)

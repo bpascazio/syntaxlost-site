@@ -18,13 +18,13 @@ node -v
 
 ## 1. Ready-made servers speak the same protocol
 
-Any MCP client can talk to any MCP server. After `initialize`, every compliant server answers `tools/list` and `tools/call`. Tutorial 3's `assistant.py` already does that hop. Swap the command that starts `mcp_server.py` for a command that starts someone else's server, and the loop stays the same.
+Any MCP client can talk to any MCP server. After `initialize`, every compliant server answers `tools/list` and `tools/call`. Tutorial 3's `assistant.py` already does that hop, over HTTP to a server you left running. These reference servers are different: the client launches them, and the loop stays the same.
 
 The MCP steering group keeps a small set of reference servers in [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers). They are teaching implementations. Two of them match jobs this assistant already cares about: files, and fetching a web page.
 
 ## 2. Start with the filesystem server
 
-The filesystem server is published on npm as `@modelcontextprotocol/server-filesystem`. The client launches it. A stdio server waits on stdin, the same as Tutorial 3's `python mcp_server.py`.
+The filesystem server is published on npm as `@modelcontextprotocol/server-filesystem`. The client launches it over stdio. A stdio server waits on stdin. Tutorial 3's server did not: it listened on `http://127.0.0.1:8000/mcp` until you stopped it.
 
 Pass the directories it may touch. That path list is the permission boundary:
 
@@ -101,12 +101,10 @@ SERVERS = [
     {"name": "files", "command": "npx",
      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp/demo"]},
     {"name": "fetch", "command": "uvx", "args": ["mcp-server-fetch"]},
-    # alongside, or leave it out:
-    # {"name": "journeyman", "command": sys.executable, "args": ["mcp_server.py"]},
 ]
 ```
 
-The custom server from Tutorial 3 can sit in that list beside the ready-made ones, or you can run filesystem and fetch instead. The merge step is the same either way.
+Tutorial 3's server is the HTTP process you already left on port 8000. It is not one of these commands. This list is filesystem and fetch, which the client launches. The merge step is the same either way.
 
 ## 6. Put the merged catalog in assistant.py
 

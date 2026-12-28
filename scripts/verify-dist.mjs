@@ -646,6 +646,35 @@ if (tutorial.includes('Tutorial 4 · in Python')) fail('coding-agent page still 
 if (!tutorial.includes('/tutorials/test-prompts-with-promptfoo/')) {
   fail('coding-agent page missing Craftsman Tutorial 2 Next link');
 }
+if (!tutorial.includes('id="ch10-harness"')) {
+  fail('coding-agent Chapter 10 missing harness subsection');
+}
+if (!tutorial.includes('From this 247-line agent to Claude Code')) {
+  fail('coding-agent Chapter 10 missing Claude Code harness heading');
+}
+if (!tutorial.includes('What separates it from a production coding agent is the')) {
+  fail('coding-agent Chapter 10 missing harness insight');
+}
+if (!tutorial.includes('A real toolbelt')) fail('coding-agent Chapter 10 missing toolbelt harness bullet');
+if (!tutorial.includes('Context management and prompt caching')) {
+  fail('coding-agent Chapter 10 missing context/caching harness bullet');
+}
+if (!tutorial.includes('Project instructions and session memory')) {
+  fail('coding-agent Chapter 10 missing project-instructions harness bullet');
+}
+if (!tutorial.includes('Tiered permissions and undo')) {
+  fail('coding-agent Chapter 10 missing permissions harness bullet');
+}
+if (!tutorial.includes('Subagents and parallel work')) {
+  fail('coding-agent Chapter 10 missing subagents harness bullet');
+}
+if (!tutorial.includes('MCP and external tools')) {
+  fail('coding-agent Chapter 10 missing MCP harness bullet');
+}
+if (!tutorial.includes('Terminal polish')) fail('coding-agent Chapter 10 missing terminal-polish harness bullet');
+if (!tutorial.includes('Craftsman, Master, and Industrial Revolution')) {
+  fail('coding-agent Chapter 10 missing pathway pointer');
+}
 
 const journeyman1 = read('tutorials/build-a-chatgpt-style-assistant/index.html');
 if (!journeyman1.includes('Journeyman · 1')) fail('Journeyman Tutorial 1 missing tier badge');

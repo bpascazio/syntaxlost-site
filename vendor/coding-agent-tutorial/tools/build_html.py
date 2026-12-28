@@ -503,6 +503,19 @@ python agent.py''', "Windows (PowerShell)", "example: a local Ollama server")}
 <li>Count tokens, or read <code>response.usage</code>, to show what each session costs.</li>
 <li>Add a web-search or HTTP-fetch tool. Anything you add that reads outside text also opens the door to prompt injection, so keep the confirmation step.</li>
 </ul>
+
+{h3("ch10-harness", f"From this {AGENT_LINES}-line agent to Claude Code")}
+<p>Architecturally, this {AGENT_LINES}-line chat + tools + loop is the same core engine behind tools like Claude Code and Cursor. What separates it from a production coding agent is the <strong>harness</strong> built around that loop:</p>
+<ul>
+<li><strong>A real toolbelt.</strong> Swap <code>run_python</code> for a general shell tool (<code>git</code>, tests, builds, linters). Add fast <code>ripgrep</code>/<code>glob</code> search across big repos, read files by line range, and make <code>search_replace</code> (in <code>extras/</code>) the default edit tool instead of rewriting whole files.</li>
+<li><strong>Context management and prompt caching.</strong> Truncate huge command outputs, cache the prompt prefix so repeated turns stay fast and cheap, and compact older history before the context window fills up.</li>
+<li><strong>Project instructions and session memory.</strong> Auto-load repo rules (<code>CLAUDE.md</code> / <code>AGENTS.md</code>), pull in on-demand skills, and save or resume sessions on disk.</li>
+<li><strong>Tiered permissions and undo.</strong> Turn <code>[y/N]</code> into allow/deny rules (auto-approve reads, ask on destructive shell commands), run the agent in an OS or container sandbox, and keep git checkpoints so a bad turn is easy to roll back.</li>
+<li><strong>Subagents and parallel work.</strong> Run read/search tool calls in parallel, track a plan on multi-file refactors, and hand noisy exploration to subagents with their own context window.</li>
+<li><strong>MCP and external tools.</strong> Plug in the MCP client from Journeyman Tutorials 3–4 so the agent can pull live docs, issues, or pull requests alongside local code.</li>
+<li><strong>Terminal polish.</strong> Stream replies (<code>extras/streaming.py</code>), show colored diffs before applying edits, and interrupt or steer mid-run without killing the session.</li>
+</ul>
+<p>The rest of the <a href="/tutorials/">Craftsman, Master, and Industrial Revolution</a> pathways on this site pick those harness pieces up one by one.</p>
 <p>Happy building!</p>
 """))
 

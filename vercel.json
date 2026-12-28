@@ -12,12 +12,22 @@
     },
     {
       "source": "/blog/ai-beyond-the-headlines",
-      "destination": "/blog/ai-is-about-convergence/",
+      "destination": "/blog/ai-is-convergence/",
       "permanent": true
     },
     {
       "source": "/blog/ai-beyond-the-headlines/",
-      "destination": "/blog/ai-is-about-convergence/",
+      "destination": "/blog/ai-is-convergence/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-is-about-convergence",
+      "destination": "/blog/ai-is-convergence/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-is-about-convergence/",
+      "destination": "/blog/ai-is-convergence/",
       "permanent": true
     }
   ]

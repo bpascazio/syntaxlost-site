@@ -1,5 +1,5 @@
 ---
-title: AI Is About Convergence
+title: AI Is Convergence
 description: Why "AI" is an umbrella word for several different technologies, what each one actually does, and why they are all converging now.
 pubDate: 2026-12-28
 ---

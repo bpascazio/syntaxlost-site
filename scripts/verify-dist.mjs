@@ -181,8 +181,8 @@ if (!home.includes('/tutorials/teach-a-model-a-book/')) fail('home missing Maste
 if (!hasClass(home, 'craft-preview-empty') && !home.includes('craft-preview-empty')) {
   fail('home missing Industrial Revolution empty-bench placeholder');
 }
-if (!home.includes('AI Is About Convergence')) fail('home missing AI is about convergence post');
-if (!home.includes('/blog/ai-is-about-convergence/')) fail('home missing AI is about convergence post link');
+if (!home.includes('AI Is Convergence')) fail('home missing AI is convergence post');
+if (!home.includes('/blog/ai-is-convergence/')) fail('home missing AI is convergence post link');
 if (!home.includes('The AI Factory Engineer')) fail('home missing AI factory engineer post');
 if (!home.includes('/blog/ai-factory-engineer/')) fail('home missing AI factory engineer post link');
 if (!home.includes('Are We All AI Engineers Now?')) fail('home missing AI engineers post');
@@ -296,7 +296,7 @@ if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
 
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
-if (!feed.includes('AI Is About Convergence')) fail('RSS missing AI is about convergence post');
+if (!feed.includes('AI Is Convergence')) fail('RSS missing AI is convergence post');
 if (!feed.includes('The AI Factory Engineer')) fail('RSS missing AI factory engineer post');
 if (!feed.includes('Are We All AI Engineers Now?')) fail('RSS missing AI engineers post');
 if (!feed.includes('Harness or Runtime?')) fail('RSS missing harness post');
@@ -304,25 +304,25 @@ if (!feed.includes('<rss')) fail('RSS is not a feed');
 
 /* —— Blog index: posts present; lede flexible —— */
 assertNonEmpty('blog index lede', elementText(blog, 'p', 'lede'));
-if (!blog.includes('AI Is About Convergence')) fail('blog index missing AI is about convergence post');
+if (!blog.includes('AI Is Convergence')) fail('blog index missing AI is convergence post');
 if (!blog.includes('The AI Factory Engineer')) fail('blog index missing AI factory engineer post');
 if (!blog.includes('Are We All AI Engineers Now?')) fail('blog index missing AI engineers post');
 if (!blog.includes('Harness or Runtime?')) fail('blog index missing harness post');
 if (!blog.includes('Anything Goes in AI')) fail('blog index missing Anything Goes in AI');
 if (!blog.includes('Why Did I Create Syntax Lost?')) fail('blog index missing welcome post');
 {
-  const convergenceAt = blog.indexOf('AI Is About Convergence');
+  const convergenceAt = blog.indexOf('AI Is Convergence');
   const factoryAt = blog.indexOf('The AI Factory Engineer');
   const engineersAt = blog.indexOf('Are We All AI Engineers Now?');
   const harnessAt = blog.indexOf('Harness or Runtime?');
   if (convergenceAt < 0) {
-    fail('blog index missing AI is about convergence post for ordering check');
+    fail('blog index missing AI is convergence post for ordering check');
   }
   if (factoryAt < 0 || engineersAt < 0 || harnessAt < 0) {
     fail('blog index missing same-day Dec 27 posts');
   }
   if (!(convergenceAt < factoryAt)) {
-    fail('blog index should list AI is about convergence before Dec 27 posts');
+    fail('blog index should list AI is convergence before Dec 27 posts');
   }
   if (!(factoryAt < engineersAt && engineersAt < harnessAt)) {
     fail('blog index should list factory, then AI engineers, then harness on the same day');
@@ -359,7 +359,7 @@ if (factoryPost.includes('WOODCUT_HERE')) fail('factory post still has WOODCUT_H
 if (!fs.existsSync(path.join(dist, 'images/spinning-tops-woodcut.jpg'))) {
   fail('missing spinning-tops-woodcut.jpg');
 }
-const convergencePost = read('blog/ai-is-about-convergence/index.html');
+const convergencePost = read('blog/ai-is-convergence/index.html');
 if (!convergencePost.includes('ai-convergence-woodcut.jpg')) fail('convergence post missing convergence woodcut');
 if (!convergencePost.includes('Woodcut of several streams flowing through a valley')) {
   fail('convergence post missing convergence woodcut alt');

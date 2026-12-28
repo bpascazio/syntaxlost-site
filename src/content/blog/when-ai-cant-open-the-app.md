@@ -24,6 +24,31 @@ If a growing share of what we do moves into a chat with an AI, we stop practicin
 
 That sounds minor. I don't think it is. Familiarity is a big part of why people stay loyal to an app. If the app becomes the place you visit only when something goes wrong, it stops being home.
 
+## What the numbers actually show
+
+AI chat has hit mass-market reach in record time. Put the hours next to all mobile app time, though, and it is still a small sliver. Right now people are layering one general assistant on top of the apps they already use, not dropping those apps. The ratio is compressing fast.
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="AI chat versus app usage figures">
+
+| Measure | What the data says |
+|---|---|
+| Time in GenAI mobile apps | ~4.8B hrs (2023), ~13B hrs (2024) → **48B hrs** (2025) — still **~0.9%** of 5.3T total mobile app hours ([Sensor Tower](https://sensortower.com/blog/state-of-mobile-2026)) |
+| GenAI app downloads | ~1.9B (2024) → **3.8B** (2025, doubled YoY vs. +0.8% for all apps) ([TechCrunch / Sensor Tower](https://techcrunch.com/2026/01/21/consumers-spent-more-on-mobile-apps-than-games-in-2025-driven-by-ai-app-adoption/)) |
+| US mobile-only AI assistant users | ~13M (2024) → **110M** (end of 2025, over half of 200M US users) ([TechCrunch / Sensor Tower](https://techcrunch.com/2026/01/21/consumers-spent-more-on-mobile-apps-than-games-in-2025-driven-by-ai-app-adoption/)) |
+| Avg. AI app session length | 17.0 min (2024) → **30.4 min** (2026 YTD) ([Adjust](https://www.adjust.com/blog/ai-app-trends-2026/)) |
+| ChatGPT weekly active users | 800M (Oct 2025) → **1.2B** (Sep 2026), with **100M+** paying (Dec 2026) ([a16z](https://a16z.com/100-gen-ai-apps-7/) / [OpenAI](https://bitsfrombytes.com/chatgpt-statistics/)) |
+| Population using chatbots (GPAI countries) | 18% (Jan 2025) → **28%** (Jan 2026); ~50% in the Netherlands and Singapore ([OECD.AI](https://oecd.ai/en/wonk/how-people-are-using-genai-chatbots-evidence-from-web-traffic-data)) |
+| Organic search vs. AI web referrals | **143 : 1** (Jan 2026) → **32 : 1** (Nov 2026; AI reached **1.18%** of all web visits) ([SE Ranking](https://i10x.ai/news/chatgpt-95-percent-ai-referral-traffic-101574-websites-se-ranking)) |
+
+</div>
+
+A few takeaways sharpen the picture:
+
+- **People haven't dropped their apps yet.** The average mobile user still opened **34 different apps a month** in 2025 (3.6 hours/day overall), and **95% of ChatGPT users still use Google** (Similarweb).
+- **Habit is deepening faster than installs.** AI sessions topped **1 trillion** in 2025 and grew faster than downloads; Pew (2026) puts US adult chatbot use at **49%** (**24% daily**) and teens at **64%**.
+- **Search is losing clicks before apps lose opens.** **68%** of US Google searches ended without a click in early 2026 (SparkToro/Similarweb), and AI referrals jumped sharply after June 2026.
+- **Users want one general assistant, not 34 tiny chatbots.** A 2026 Gartner survey found customers are **3x more likely** to ask a third-party AI (ChatGPT, Gemini, Claude) than a company's own chatbot—only **7%** used a company chatbot in their last support interaction, flat since 2022.
+
 ## Who decides what gets built
 
 There's a second effect that worries me more.

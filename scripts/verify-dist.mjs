@@ -76,6 +76,7 @@ const pages = [
   'tutorials/openrouter/index.html',
   'tutorials/search-a-codebase-by-meaning/index.html',
   'tutorials/build-an-ai-code-reviewer/index.html',
+  'tutorials/teach-a-model-a-book/index.html',
   'tutorials/test-prompts-with-promptfoo/index.html',
   'first-principles/index.html',
   'about/index.html',
@@ -175,6 +176,8 @@ if (!home.includes('Build Your Own Coding Agent in Python')) fail('home missing 
 if (!home.includes('/tutorials/coding-agent/')) fail('home missing Master Tutorial 1 link');
 if (!home.includes('How to build an AI code reviewer')) fail('home missing Master Tutorial 2');
 if (!home.includes('/tutorials/build-an-ai-code-reviewer/')) fail('home missing Master Tutorial 2 link');
+if (!home.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')) fail('home missing Master Tutorial 3');
+if (!home.includes('/tutorials/teach-a-model-a-book/')) fail('home missing Master Tutorial 3 link');
 if (!hasClass(home, 'craft-preview-empty') && !home.includes('craft-preview-empty')) {
   fail('home missing Industrial Revolution empty-bench placeholder');
 }
@@ -394,6 +397,9 @@ if (!tutorials.includes('Test your prompts and LLM apps with promptfoo')) fail('
 if (!tutorials.includes('Search a codebase by meaning')) fail('tutorials index missing Craftsman Tutorial 3');
 if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing Master Tutorial 1');
 if (!tutorials.includes('How to build an AI code reviewer')) fail('tutorials index missing Master Tutorial 2');
+if (!tutorials.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')) {
+  fail('tutorials index missing Master Tutorial 3');
+}
 if (!tutorials.includes('Coming soon')) fail('tutorials index missing coming-soon labels');
 if (!tutorials.includes('coding-agent-tutorial.zip')) fail('tutorials index missing the download');
 if (!tutorials.includes('Apprentice · Tutorial 1')) fail('tutorials index missing Apprentice Tutorial 1 badge');
@@ -409,6 +415,7 @@ if (!tutorials.includes('Craftsman · Tutorial 2 · promptfoo')) fail('tutorials
 if (!tutorials.includes('Craftsman · Tutorial 3 · Embeddings')) fail('tutorials index missing Craftsman Tutorial 3 badge');
 if (!tutorials.includes('Master · Tutorial 1 · 10 chapters')) fail('tutorials index missing Master Tutorial 1 badge');
 if (!tutorials.includes('Master · Tutorial 2 · Code review')) fail('tutorials index missing Master Tutorial 2 badge');
+if (!tutorials.includes('Master · Tutorial 3 · Fine-tuning')) fail('tutorials index missing Master Tutorial 3 badge');
 if (!tutorials.includes('Industrial Revolution')) fail('tutorials index missing Industrial Revolution label');
 if (!hasClass(tutorials, 'craft-placeholder')) {
   fail('tutorials index missing Industrial Revolution placeholder');
@@ -604,12 +611,43 @@ if (!master2.includes('/tutorials/give-it-tools/')) {
 }
 if (!master2.includes('essay-copy.js')) fail('Master Tutorial 2 missing copy script');
 if (!master2.includes('response_format')) fail('Master Tutorial 2 missing structured-output code');
+if (!master2.includes('/tutorials/teach-a-model-a-book/')) {
+  fail('Master Tutorial 2 missing Master Tutorial 3 Next link');
+}
+if (!master2.includes('Master · Tutorial 3')) {
+  fail('Master Tutorial 2 should point Next at Master Tutorial 3');
+}
 if (!master2.includes('/tutorials/test-prompts-with-promptfoo/')) {
-  fail('Master Tutorial 2 missing Craftsman promptfoo Next link');
+  fail('Master Tutorial 2 missing Craftsman promptfoo cross-link');
 }
-if (!master2.includes('Craftsman · Tutorial 2')) {
-  fail('Master Tutorial 2 should call promptfoo Craftsman Tutorial 2');
+
+const master3 = read('tutorials/teach-a-model-a-book/index.html');
+if (!master3.includes('Master · Tutorial 3')) fail('Master Tutorial 3 missing tier badge');
+if (!master3.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')) {
+  fail('Master Tutorial 3 missing title');
 }
+if (!master3.includes('/tutorials/download-a-model/')) {
+  fail('Master Tutorial 3 missing Apprentice Tutorial 1 link');
+}
+if (!master3.includes('Qwen/Qwen2.5-0.5B-Instruct')) fail('Master Tutorial 3 missing model id');
+if (!master3.includes('Paradise Lost')) fail('Master Tutorial 3 missing Paradise Lost');
+if (!master3.includes('gutenberg.org/files/26/26-0.txt')) fail('Master Tutorial 3 missing Gutenberg download');
+if (!master3.includes('Of Man')) fail('Master Tutorial 3 missing poem opening strip');
+if (!master3.includes('Sapphira')) fail('Master Tutorial 3 missing genuine baseline answer');
+if (!master3.includes('train_loss=4.287')) fail('Master Tutorial 3 missing CPT loss');
+if (!master3.includes('train_loss=1.049')) fail('Master Tutorial 3 missing SFT loss');
+if (!master3.includes('LoRA')) fail('Master Tutorial 3 missing LoRA');
+if (!master3.includes('hand')) fail('Master Tutorial 3 should note hand-written Q&A');
+if (!master3.includes('/tutorials/search-a-codebase-by-meaning/')) {
+  fail('Master Tutorial 3 missing Craftsman RAG link');
+}
+if (!master3.includes('/tutorials/llama-server/')) fail('Master Tutorial 3 missing llama-server link');
+if (!master3.includes('essay-callout')) fail('Master Tutorial 3 missing callout markup');
+if (!master3.includes('essay-copy.js')) fail('Master Tutorial 3 missing copy script');
+if (!master3.includes('<table')) fail('Master Tutorial 3 missing before/after table');
+if (!master3.includes('prepare_book.py')) fail('Master Tutorial 3 missing prepare_book.py');
+if (!master3.includes('train_cpt.py')) fail('Master Tutorial 3 missing train_cpt.py');
+if (!master3.includes('train_sft.py')) fail('Master Tutorial 3 missing train_sft.py');
 const ids = [
   'intro',
   'ch1',
@@ -695,6 +733,7 @@ for (const page of [
   'tutorials/openrouter/index.html',
   'tutorials/search-a-codebase-by-meaning/index.html',
   'tutorials/build-an-ai-code-reviewer/index.html',
+  'tutorials/teach-a-model-a-book/index.html',
   'tutorials/test-prompts-with-promptfoo/index.html',
   'first-principles/index.html',
   'about/index.html',

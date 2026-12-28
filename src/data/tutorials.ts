@@ -49,7 +49,8 @@ export const tutorialTiers: TutorialTier[] = [
   {
     id: 'master',
     label: 'Master',
-    description: 'Deep systems — a full coding agent and an AI code reviewer you control.',
+    description:
+      'Deep systems — a coding agent, an AI code reviewer, and teaching a model a book.',
   },
   {
     id: 'industrial-revolution',
@@ -217,6 +218,17 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     href: '/tutorials/build-an-ai-code-reviewer/',
     status: 'live',
     meta: ['Master · Tutorial 2', 'Code review', 'CI'],
+  },
+  {
+    tier: 'master',
+    order: 3,
+    slug: 'teach-a-model-a-book',
+    title: 'Teach a model a book: fine-tune Qwen on Paradise Lost',
+    description:
+      'Download Paradise Lost, measure what Qwen2.5-0.5B already “knows,” then teach it with LoRA — first continued pretraining on the poem, then a small Q&A fine-tune — and compare before and after.',
+    href: '/tutorials/teach-a-model-a-book/',
+    status: 'live',
+    meta: ['Master · Tutorial 3', 'Fine-tuning', 'LoRA'],
   },
 ];
 

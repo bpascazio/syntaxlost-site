@@ -1,11 +1,11 @@
 ---
 title: 'Tokens: how text becomes numbers'
-description: Open the tokenizer and watch a sentence get cut into pieces, then see the chat template those pieces are wrapped in.
+description: Open the tokenizer and watch a sentence get cut into pieces, then see the numbers those pieces become.
 pubDate: 2026-12-24
 order: 2
 ---
 
-You have a real model in a folder now. It still cannot read a sentence. What it reads and writes are [tokens](/first-principles/#tokens): small chunks of text, a whole word or a piece of one. That is the unit a large language model actually works in, and it is one of the ideas the rest of this site keeps coming back to. Here you will watch a sentence get cut into those pieces, see the numbers each piece becomes, and look at the little wrapper a chat puts around them before the model answers.
+You have a real model in a folder now. It still cannot read a sentence. What it reads and writes are [tokens](/first-principles/#tokens): small chunks of text, a whole word or a piece of one. That is the unit a large language model actually works in, and it is one of the ideas the rest of this site keeps coming back to. Here you will watch a sentence get cut into those pieces and see the numbers each piece becomes.
 
 You'll need the `qwen-tutorial` folder from [Tutorial 1](/tutorials/download-a-model/), with `.venv` turned on and the model already downloaded.
 
@@ -130,19 +130,5 @@ python show_tokens.py
 ```
 
 Here `Syntax` comes after a space, so it's the piece `ĠSyntax`, number 32117, not `Syntax`, 33890: the same word, a different piece, just like the table above. When it decodes, the tokenizer turns the `Ġ` back into a space, which is why the output shows `' Syntax'`. In the second line, every word is a single piece, and each one after the first carries its space with it: `' is'`, `' fun'`, `' again'`.
-
-### The chat template
-
-The model doesn't see your question on its own. Chat models expect the conversation wrapped in a template. Ask "What is a syntax error? Answer in one sentence." and the text actually sent to the model is:
-
-```
-<|im_start|>system
-You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
-<|im_start|>user
-What is a syntax error? Answer in one sentence.<|im_end|>
-<|im_start|>assistant
-```
-
-That's 40 tokens. The trailing `<|im_start|>assistant` tells the model it's its turn to write.
 
 Next: [Tutorial 3](/tutorials/open-the-weights/) opens the weight file and watches the model write one token at a time.

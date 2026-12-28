@@ -102,7 +102,7 @@ POST https://api.openai.com/v1/chat/completions
 
 The parts line up with what you've built:
 
-- **`messages`** carry roles like `system`, `user` and `assistant`. They get turned into a chat template like the one in [Tutorial 2](/tutorials/tokens/), with the same labels you saw printed in [Tutorial 3](/tutorials/open-the-weights/).
+- **`messages`** carry roles like `system`, `user` and `assistant`. They get turned into a chat template like the one in [Tutorial 3](/tutorials/open-the-weights/), with the same labels you saw printed there.
 - **The reply** comes back with a `usage` section counting `prompt_tokens` and `completion_tokens`, just like our server's `prompt_tokens` and `new_tokens`. That's how these APIs charge you: per token. Yours is free.
 - **What the big services add** is everything around the loop: API keys, much bigger models running on GPUs, many users at once, and streaming, which sends each token as soon as it's picked instead of waiting for the whole answer.
 

@@ -80,7 +80,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     slug: 'tokens',
     title: 'Tokens: how text becomes numbers',
     description:
-      'Open the tokenizer and watch a sentence get cut into pieces, then see the chat template those pieces are wrapped in.',
+      'Open the tokenizer and watch a sentence get cut into pieces, then see the numbers those pieces become.',
     href: '/tutorials/tokens/',
     status: 'live',
     meta: ['Apprentice', 'Tokens'],

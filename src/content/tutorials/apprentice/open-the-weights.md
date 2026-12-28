@@ -89,7 +89,19 @@ That's one round of **inference**. To write a whole reply, the model adds that t
 
 ## 2. Watch inference happen, one token at a time
 
+### The chat template
 
+The model doesn't see your question on its own. Chat models expect the conversation wrapped in a template. Ask "What is a syntax error? Answer in one sentence." and the text actually sent to the model is:
+
+```
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+What is a syntax error? Answer in one sentence.<|im_end|>
+<|im_start|>assistant
+```
+
+That's 40 tokens. The trailing `<|im_start|>assistant` tells the model it's its turn to write.
 
 Now let's run the model ourselves and watch it write, one token at a time. The script asks the same question as above, then repeats one simple step in a loop:
 
@@ -166,7 +178,7 @@ A syntax error occurs when a programming language interpreter encounters a part 
 generated in 3.6s
 ```
 
-**What the last part of the output is.** After the loop, the last `print` line turns all the tokens back into text, so you see the whole conversation at once. To the model, a conversation is just one long piece of text with labels in it: `system` marks the hidden instructions, `user` marks your question, and `assistant` marks where the answer goes. The model doesn't really "reply". It just continues the text after `assistant`. (The special markers `<|im_start|>` and `<|im_end|>` from [Tutorial 2](/tutorials/tokens/) are hidden here, so only the labels show.)
+**What the last part of the output is.** After the loop, the last `print` line turns all the tokens back into text, so you see the whole conversation at once. To the model, a conversation is just one long piece of text with labels in it: `system` marks the hidden instructions, `user` marks your question, and `assistant` marks where the answer goes. The model doesn't really "reply". It just continues the text after `assistant`. (The special markers `<|im_start|>` and `<|im_end|>` from the template above are hidden here, so only the labels show.)
 
 Things worth noticing:
 

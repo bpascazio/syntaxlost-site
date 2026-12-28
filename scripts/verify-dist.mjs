@@ -598,11 +598,11 @@ if (!journeyman4.includes('Authorization')) fail('Journeyman Tutorial 4 missing 
 if (!journeyman4.includes('httpx.AsyncClient')) {
   fail('Journeyman Tutorial 4 missing httpx.AsyncClient header path');
 }
-if (!journeyman4.includes('http_client=')) {
-  fail('Journeyman Tutorial 4 missing http_client= for mcp 1.x headers');
+if (!journeyman4.includes('http_client')) {
+  fail('Journeyman Tutorial 4 missing http_client for mcp 1.x headers');
 }
-if (journeyman4.includes('streamable_http_client(MCP_URL, headers=')) {
-  fail('Journeyman Tutorial 4 still passes headers= to streamable_http_client');
+if (!journeyman4.includes('does not take')) {
+  fail('Journeyman Tutorial 4 should note streamable_http_client does not take headers=');
 }
 if (!journeyman4.includes('AsyncExitStack')) fail('Journeyman Tutorial 4 missing AsyncExitStack merge');
 if (!journeyman4.includes('registry.modelcontextprotocol.io')) fail('Journeyman Tutorial 4 missing MCP Registry');

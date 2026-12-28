@@ -28,7 +28,7 @@ Every MCP message is JSON-RPC 2.0. A **request** has an `id`, a `method`, and `p
 {"jsonrpc": "2.0", "id": 2, "result": {"content": [{"type": "text", "text": "456"}], "isError": false}}
 ```
 
-The SDK writes these objects as UTF-8 JSON. You will rarely type them by hand. Reading one pair is enough to see that MCP is ordinary request/response, the same idea as the HTTP API in [Apprentice Tutorial 2](/tutorials/python-api/).
+The SDK writes these objects as UTF-8 JSON. You will rarely type them by hand. Reading one pair is enough to see that MCP is ordinary request/response, the same idea as the HTTP API in [Apprentice Tutorial 5](/tutorials/python-api/).
 
 ## 3. Two transports: stdio and Streamable HTTP
 

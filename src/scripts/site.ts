@@ -67,7 +67,30 @@ const pop = document.querySelector<HTMLElement>('#tool-pop');
 let openNote: HTMLButtonElement | null = null;
 
 function useSheet(): boolean {
-  return narrowScreen.matches || !finePointer.matches || lastPointer === 'touch';
+  const docW = document.documentElement.clientWidth;
+  const visibleW = Math.min(docW || window.innerWidth, window.visualViewport?.width || window.innerWidth);
+  // Chrome's device toolbar keeps a desktop pointer and can report a window
+  // wider than the emulated page. The page width is what the reader sees.
+  return visibleW <= 860 || narrowScreen.matches || !finePointer.matches || lastPointer === 'touch';
+}
+
+/** Device mode can make position:fixed use a box taller and wider than the page. */
+function placeSheet() {
+  if (!pop || !layer?.classList.contains('is-sheet')) return;
+  const vv = window.visualViewport;
+  const docW = document.documentElement.clientWidth;
+  const docH = document.documentElement.clientHeight;
+  const layoutW = window.innerWidth;
+  const layoutH = window.innerHeight;
+  const width = Math.min(layoutW, docW || layoutW, vv?.width || layoutW);
+  const vvInset = vv ? Math.max(0, layoutH - vv.offsetTop - vv.height) : 0;
+  const docInset = docH > 0 && docH < layoutH - 1 ? layoutH - docH : 0;
+  const margin = 12;
+  pop.style.left = `${margin}px`;
+  pop.style.right = 'auto';
+  pop.style.top = 'auto';
+  pop.style.width = `${Math.max(160, Math.round(width - margin * 2))}px`;
+  pop.style.bottom = `${Math.round(Math.max(vvInset, docInset) + margin)}px`;
 }
 
 function toolsOn(): boolean {
@@ -86,12 +109,18 @@ function syncTools(state: 'on' | 'off') {
   if (state === 'off') hidePop();
 }
 
-function hidePop() {
+let hideTimer = 0;
+
+function finishHide() {
   if (!layer || !pop) return;
+  window.clearTimeout(hideTimer);
   layer.hidden = true;
-  layer.classList.remove('is-sheet', 'is-hover');
+  layer.classList.remove('is-sheet', 'is-hover', 'is-leaving');
   pop.style.left = '';
+  pop.style.right = '';
   pop.style.top = '';
+  pop.style.bottom = '';
+  pop.style.width = '';
   pop.replaceChildren();
   if (openNote) {
     openNote.setAttribute('aria-expanded', 'false');
@@ -99,11 +128,25 @@ function hidePop() {
   }
 }
 
+function hidePop() {
+  if (!layer || !pop || layer.hidden) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (layer.classList.contains('is-sheet') && !layer.classList.contains('is-leaving') && !reduce) {
+    layer.classList.add('is-leaving');
+    hideTimer = window.setTimeout(finishHide, 230);
+    return;
+  }
+  if (layer.classList.contains('is-leaving')) return;
+  finishHide();
+}
+
 function showPop(note: HTMLButtonElement, sheet: boolean) {
   if (!layer || !pop || !toolsOn()) return;
   const record = catalog[note.dataset.tool ?? ''];
   if (!record) return;
   if (openNote && openNote !== note) openNote.setAttribute('aria-expanded', 'false');
+  window.clearTimeout(hideTimer);
+  layer.classList.remove('is-leaving');
   openNote = note;
   note.setAttribute('aria-expanded', 'true');
   pop.replaceChildren();
@@ -126,8 +169,7 @@ function showPop(note: HTMLButtonElement, sheet: boolean) {
   layer.hidden = false;
   pop.setAttribute('aria-modal', sheet ? 'true' : 'false');
   if (sheet) {
-    pop.style.left = '';
-    pop.style.top = '';
+    placeSheet();
     return;
   }
   const anchor = note.getBoundingClientRect();
@@ -216,8 +258,15 @@ document.addEventListener('keydown', (event) => {
 window.addEventListener(
   'scroll',
   () => {
-    if (layer?.classList.contains('is-sheet')) return;
+    if (layer?.classList.contains('is-sheet')) {
+      placeSheet();
+      return;
+    }
     hidePop();
   },
   { passive: true },
 );
+
+window.visualViewport?.addEventListener('resize', placeSheet);
+window.visualViewport?.addEventListener('scroll', placeSheet);
+window.addEventListener('resize', placeSheet);

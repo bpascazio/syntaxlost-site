@@ -286,7 +286,7 @@ To teach facts, train on **question → answer** examples in the same chat forma
 
 ### Where the Q&A comes from
 
-In a richer setup you would ask a **bigger** local model (via [Apprentice Tutorial 3](/tutorials/llama-server/)) or an OpenAI-compatible API to propose Q&A pairs from each chunk, then hand-check them. On the machine that wrote this tutorial, no larger generator was available, so the sixteen pairs below were **written by hand from the poem** and checked against the text. That is the better habit anyway: synthetic data is a draft; you own the final labels.
+In a richer setup you would ask a **bigger** local model (via [Apprentice Tutorial 6](/tutorials/llama-server/)) or an OpenAI-compatible API to propose Q&A pairs from each chunk, then hand-check them. On the machine that wrote this tutorial, no larger generator was available, so the sixteen pairs below were **written by hand from the poem** and checked against the text. That is the better habit anyway: synthetic data is a draft; you own the final labels.
 
 Save `qa.jsonl` (one object per line), or keep them in Python as in `train_sft.py`:
 
@@ -470,7 +470,7 @@ merged.save_pretrained("qwen-paradise-merged")
 tok.save_pretrained("qwen-paradise-merged")
 ```
 
-Optional next step: convert or quantize for [llama-server](/tutorials/llama-server/) and chat with the same OpenAI-compatible API the Apprentice track already uses. The training loop changes the weights; the serving loop from Tutorial 3 does not care how you got them.
+Optional next step: convert or quantize for [llama-server](/tutorials/llama-server/) and chat with the same OpenAI-compatible API the Apprentice track already uses. The training loop changes the weights; the serving loop from [Apprentice Tutorial 6](/tutorials/llama-server/) does not care how you got them.
 
 ## What you've seen
 

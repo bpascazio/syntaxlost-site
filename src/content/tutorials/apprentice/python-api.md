@@ -2,10 +2,10 @@
 title: Put your model behind an API
 description: Put the model behind a tiny HTTP API in Python — the same idea as OpenAI’s — so a coding agent or an app can call it with curl. Same model, same laptop, still free.
 pubDate: 2026-12-25
-order: 2
+order: 5
 ---
 
-**TL;DR:** In [Tutorial 1](/tutorials/download-a-model/) you ran a model by hand. Now we put it behind a tiny HTTP API in Python, the same idea as OpenAI's: send a prompt over the network, get JSON back. Same model, same laptop, still free. [Tutorial 3](/tutorials/llama-server/) will replace this server with a much faster one.
+**TL;DR:** In [Tutorial 4](/tutorials/a-simple-chat/) you typed to the model on your own computer. Now we put it behind a tiny HTTP API in Python, the same idea as OpenAI's: send a prompt over the network, get JSON back. Same model, same laptop, still free. [Tutorial 6](/tutorials/llama-server/) will replace this server with a much faster one.
 
 You'll need the `qwen-tutorial` folder from Tutorial 1, with its virtual environment and the downloaded model.
 
@@ -102,8 +102,8 @@ POST https://api.openai.com/v1/chat/completions
 
 The parts line up with what you've built:
 
-- **`messages`** carry roles like `system`, `user` and `assistant`. They get turned into a chat template like the one in Tutorial 1, step 4, with the same labels you saw printed in step 6.
+- **`messages`** carry roles like `system`, `user` and `assistant`. They get turned into a chat template like the one in [Tutorial 2](/tutorials/tokens/), with the same labels you saw printed in [Tutorial 3](/tutorials/open-the-weights/).
 - **The reply** comes back with a `usage` section counting `prompt_tokens` and `completion_tokens`, just like our server's `prompt_tokens` and `new_tokens`. That's how these APIs charge you: per token. Yours is free.
 - **What the big services add** is everything around the loop: API keys, much bigger models running on GPUs, many users at once, and streaming, which sends each token as soon as it's picked instead of waiting for the whole answer.
 
-Next: [Tutorial 3](/tutorials/llama-server/) replaces this tiny Python server with `llama-server` — about five times faster, speaking the real OpenAI format — and looks at the best free open models you can run locally.
+Next: [Tutorial 6](/tutorials/llama-server/) replaces this tiny Python server with `llama-server` — about five times faster, speaking the real OpenAI format — and looks at the best free open models you can run locally.

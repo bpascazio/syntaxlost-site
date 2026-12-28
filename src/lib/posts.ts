@@ -19,11 +19,19 @@ export async function getPosts(): Promise<Post[]> {
   return visible(await getCollection('articles'));
 }
 
+function directoryHasMarkdown(dir: string): boolean {
+  if (!fs.existsSync(dir)) return false;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory() && directoryHasMarkdown(full)) return true;
+    if (entry.isFile() && entry.name.endsWith('.md')) return true;
+  }
+  return false;
+}
+
 export async function getTutorialDocs(): Promise<TutorialDoc[]> {
   const dir = path.join(process.cwd(), 'src/content/tutorials');
-  const hasMarkdown =
-    fs.existsSync(dir) && fs.readdirSync(dir).some((name) => name.endsWith('.md'));
-  if (!hasMarkdown) return [];
+  if (!directoryHasMarkdown(dir)) return [];
   const entries = await getCollection('tutorials');
   const published = import.meta.env.PROD
     ? entries.filter((entry) => entry.data.draft !== true)

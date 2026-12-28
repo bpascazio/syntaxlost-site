@@ -62,6 +62,12 @@ function hashIndex(key: string, modulo: number): number {
 }
 
 function funFactThumb(label: string, body: string) {
+  if (/beanstalk/i.test(label)) {
+    return {
+      src: '/images/callouts/funfact-beanstalk.jpg',
+      alt: 'Woodcut of a beanstalk climbing past the clouds',
+    };
+  }
   // Bare "Fun fact:" labels (body carries the punchline) rotate through rabbit/turtle.
   // Titled fun facts (e.g. "Fun fact: is this the real deal?") stay in the full set.
   if (/^fun\s*fact:?$/i.test(label)) {

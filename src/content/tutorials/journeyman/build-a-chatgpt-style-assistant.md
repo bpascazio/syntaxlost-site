@@ -5,9 +5,9 @@ pubDate: 2026-12-27
 order: 1
 ---
 
-**TL;DR:** [Apprentice Tutorial 4](/tutorials/chat-with-memory/) gave you a chatbot that remembers. This lesson turns that into a **ChatGPT-style assistant**: you control the system prompt, the conversation history stays in your program, and replies **stream** token by token instead of arriving all at once. Same local `llama-server`, same laptop, still free. Later Journeyman tutorials add tools and MCP to this same project.
+**TL;DR:** [Apprentice Tutorial 7](/tutorials/chat-with-memory/) gave you a chatbot that remembers. This lesson turns that into a **ChatGPT-style assistant**: you control the system prompt, the conversation history stays in your program, and replies **stream** token by token instead of arriving all at once. Same local `llama-server`, same laptop, still free. Later Journeyman tutorials add tools and MCP to this same project.
 
-You'll need `llama-server` from [Apprentice Tutorial 3](/tutorials/llama-server/) running on port 8080:
+You'll need `llama-server` from [Apprentice Tutorial 6](/tutorials/llama-server/) running on port 8080:
 
 ```bash
 llama-server -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080
@@ -29,7 +29,7 @@ Tools come in [Journeyman · Tutorial 2](/tutorials/give-it-tools/).
 
 ## 2. Start from the Apprentice chatbot
 
-[Apprentice Tutorial 4](/tutorials/chat-with-memory/) saved `chatbot.py`. Copy it to `assistant.py` in your `qwen-tutorial` folder (or rename it). We will change three things: how we set the system prompt, how we call the API with `stream: true`, and how we print tokens as they arrive.
+[Apprentice Tutorial 7](/tutorials/chat-with-memory/) saved `chatbot.py`. Copy it to `assistant.py` in your `qwen-tutorial` folder (or rename it). We will change three things: how we set the system prompt, how we call the API with `stream: true`, and how we print tokens as they arrive.
 
 ## 3. Streaming replies
 
@@ -40,7 +40,7 @@ Save this as `assistant.py`:
 ```python
 import json, sys, urllib.request
 
-URL = "http://localhost:8080/v1/chat/completions"   # llama-server from Apprentice Tutorial 3
+URL = "http://localhost:8080/v1/chat/completions"   # llama-server from Apprentice Tutorial 6
 SYSTEM = "You are a helpful ChatGPT-style assistant. Keep answers clear and concise."
 messages = [{"role": "system", "content": SYSTEM}]
 
@@ -119,7 +119,7 @@ Ask the same question again and the tone shifts. That is the whole point of a Ch
 
 ## 5. Where the history lives (still)
 
-Nothing about streaming changes the memory lesson from [Apprentice Tutorial 4](/tutorials/chat-with-memory/). The model still starts cold on every request. Your `messages` list is the memory. After two turns it looks like:
+Nothing about streaming changes the memory lesson from [Apprentice Tutorial 7](/tutorials/chat-with-memory/). The model still starts cold on every request. Your `messages` list is the memory. After two turns it looks like:
 
 ```
 system → user → assistant → user → (streaming assistant…)

@@ -70,7 +70,7 @@ Here's the core, in about 70 lines. It reads `git diff`, numbers the lines for t
 ```python
 import json, re, subprocess, sys, urllib.request
 
-URL = "http://localhost:8081/v1/chat/completions"   # the 7B coding model (your Apprentice Tutorial 3 llama-server is on 8080)
+URL = "http://localhost:8081/v1/chat/completions"   # the 7B coding model (your Apprentice Tutorial 6 llama-server is on 8080)
 SKIP = ("package-lock.json", "yarn.lock", "poetry.lock", ".min.js")   # noise not worth reviewing
 
 RULES = """You are a careful code reviewer. Only flag real problems you can see in the change:

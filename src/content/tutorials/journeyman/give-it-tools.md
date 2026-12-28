@@ -7,7 +7,7 @@ order: 2
 
 **TL;DR:** [Journeyman · Tutorial 1](/tutorials/build-a-chatgpt-style-assistant/) gave you a ChatGPT-style assistant that streams replies and keeps history. This lesson hangs **tools** on that same `assistant.py`: you describe a few functions in the OpenAI `tools` format, the model asks for one by writing a request, your code runs it, and the result goes back as a `tool` message. We start with three harmless tools — a calculator, the current time, and a web fetch — then wrap them in a loop with a step limit. Same local `llama-server`, same laptop, still free.
 
-You'll need `llama-server` from [Apprentice Tutorial 3](/tutorials/llama-server/) running on port 8080. Tool use is harder for the tiny 0.5B starter than plain chat, so the 4B model from that tutorial is a better match if your machine can hold it:
+You'll need `llama-server` from [Apprentice Tutorial 6](/tutorials/llama-server/) running on port 8080. Tool use is harder for the tiny 0.5B starter than plain chat, so the 4B model from that tutorial is a better match if your machine can hold it:
 
 ```bash
 llama-server -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080
@@ -25,7 +25,7 @@ Keep `assistant.py` from Tutorial 1 in your `qwen-tutorial` folder. For this les
 
 A language model cannot look at the clock, evaluate `19 * 24`, or download a web page. It can only write the next tokens. **Function calling** is a convention that lets it *ask* for those jobs. You send the conversation plus a list of tool descriptions. The model may answer in ordinary text, or it may reply with a tool name and arguments. Your program runs the real function, puts the result in the conversation, and asks the model again. That loop is the **agent harness** Tutorial 1 named: the software around inference. See [Harness or Runtime?](/articles/harness-or-runtime/) if you want the vocabulary.
 
-The history lesson from [Apprentice Tutorial 4](/tutorials/chat-with-memory/) still holds. The model starts cold on every request. Memory is the `messages` list you keep sending.
+The history lesson from [Apprentice Tutorial 7](/tutorials/chat-with-memory/) still holds. The model starts cold on every request. Memory is the `messages` list you keep sending.
 
 ## 2. Three tools, written as ordinary Python
 
@@ -41,7 +41,7 @@ You will see the full functions in the complete `assistant.py` in section 5. Try
 
 ## 3. Describe the tools in the OpenAI format
 
-The model never sees your Python. It sees a `tools` array in the same chat request you have been sending since [Apprentice Tutorial 2](/tutorials/python-api/). Each entry names the function, says what it is for, and lists JSON parameters. One tool looks like this; the complete `TOOL_SPECS` list for all three sits in section 5:
+The model never sees your Python. It sees a `tools` array in the same chat request you have been sending since [Apprentice Tutorial 5](/tutorials/python-api/). Each entry names the function, says what it is for, and lists JSON parameters. One tool looks like this; the complete `TOOL_SPECS` list for all three sits in section 5:
 
 ```python
 {"type": "function", "function": {
@@ -86,7 +86,7 @@ Replace `assistant.py` with this full file. It keeps Tutorial 1's system prompt 
 ```python
 import ast, datetime, json, operator, urllib.request
 
-URL = "http://localhost:8080/v1/chat/completions"   # llama-server from Apprentice Tutorial 3
+URL = "http://localhost:8080/v1/chat/completions"   # llama-server from Apprentice Tutorial 6
 MAX_STEPS = 5                                       # guardrail: never loop forever
 SYSTEM = (
     "You are a helpful assistant with calculate, get_current_time, and fetch_url. "
@@ -218,7 +218,7 @@ Assistant: It is Sunday 27 December 2026, 08:51. 17 times 24 is 408. The page is
 You: quit
 ```
 
-A chain is the same loop running more than once, or one turn that requests several tools. The model sees each result, then decides whether it still needs another tool. If a follow-up like "What is a syntax error?" starts talking about tools, a larger local model from [Apprentice Tutorial 3](/tutorials/llama-server/) usually follows the tool descriptions more reliably.
+A chain is the same loop running more than once, or one turn that requests several tools. The model sees each result, then decides whether it still needs another tool. If a follow-up like "What is a syntax error?" starts talking about tools, a larger local model from [Apprentice Tutorial 6](/tutorials/llama-server/) usually follows the tool descriptions more reliably.
 
 ## 7. What just happened
 

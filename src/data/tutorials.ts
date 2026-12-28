@@ -33,7 +33,7 @@ export const tutorialTiers: TutorialTier[] = [
   {
     id: 'apprentice',
     label: 'Apprentice',
-    description: 'Foundations — models, APIs, local serving, and chat with memory.',
+    description: 'Foundations — setup, tokens, inference, a local API, and a chat that remembers.',
   },
   {
     id: 'journeyman',
@@ -67,16 +67,49 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     tier: 'apprentice',
     order: 1,
     slug: 'download-a-model',
-    title: 'Understand models, tokens, and inference all in Python.',
+    title: 'Set up Python and look inside a model',
     description:
-      'Download a small Qwen model from Hugging Face, open its weights and tokenizer, and run it locally — first one token at a time, then in a simple chat.',
+      'Install Python, download a small Qwen model from Hugging Face, and look at the files inside the folder.',
     href: '/tutorials/download-a-model/',
     status: 'live',
-    meta: ['Apprentice', 'Local model', '~30\u00A0min'],
+    meta: ['Apprentice', 'Setup', 'Local model'],
   },
   {
     tier: 'apprentice',
     order: 2,
+    slug: 'tokens',
+    title: 'Tokens: how text becomes numbers',
+    description:
+      'Open the tokenizer and watch a sentence get cut into pieces, then see the chat template those pieces are wrapped in.',
+    href: '/tutorials/tokens/',
+    status: 'live',
+    meta: ['Apprentice', 'Tokens'],
+  },
+  {
+    tier: 'apprentice',
+    order: 3,
+    slug: 'open-the-weights',
+    title: 'Open the weights and watch inference',
+    description:
+      'Read the weight file with plain Python, then run the model one token at a time and watch it decide what comes next.',
+    href: '/tutorials/open-the-weights/',
+    status: 'live',
+    meta: ['Apprentice', 'Weights', 'Inference'],
+  },
+  {
+    tier: 'apprentice',
+    order: 4,
+    slug: 'a-simple-chat',
+    title: 'Chat with the model',
+    description:
+      'Wrap the inference loop in a small chat you can type into, on your own computer, and see how this little model compares with the big ones.',
+    href: '/tutorials/a-simple-chat/',
+    status: 'live',
+    meta: ['Apprentice', 'Chat'],
+  },
+  {
+    tier: 'apprentice',
+    order: 5,
     slug: 'python-api',
     title: 'Put your model behind an API',
     description:
@@ -87,7 +120,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'apprentice',
-    order: 3,
+    order: 6,
     slug: 'llama-server',
     title: 'Make it fast with llama-server',
     description:
@@ -98,7 +131,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'apprentice',
-    order: 4,
+    order: 7,
     slug: 'chat-with-memory',
     title: 'Build a chatbot that remembers',
     description:

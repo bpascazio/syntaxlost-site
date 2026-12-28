@@ -50,7 +50,7 @@ Write the note in Markdown. First person is the house style.
 
 ## Add a tutorial
 
-The site’s tutorials are a numbered six-part sequence (see `src/data/tutorials.ts`). Shorter lessons are Markdown in `src/content/tutorials/`. `src/content/tutorials/download-a-model.md` becomes `/tutorials/download-a-model/`.
+The site’s tutorials are ordered by craft tier in `src/data/tutorials.ts`. Lessons are Markdown under `src/content/tutorials/`, grouped into `apprentice/`, `journeyman/`, `craftsman/`, and `master/`. The public URL is the filename, so `src/content/tutorials/apprentice/download-a-model.md` is still `/tutorials/download-a-model/`.
 
 ```markdown
 ---

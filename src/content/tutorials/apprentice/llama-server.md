@@ -2,12 +2,12 @@
 title: Make it fast with llama-server
 description: Swap the tiny Python server for llama-server — a fast OpenAI-compatible local API — and pick the best free open-weight models for your machine’s memory.
 pubDate: 2026-12-25
-order: 3
+order: 6
 ---
 
-**TL;DR:** In [Tutorial 2](/tutorials/python-api/) you put the model behind a tiny Python HTTP server. Now we swap that for `llama-server` from llama.cpp: it speaks the real OpenAI format, runs about five times faster on the same laptop, and opens a built-in chat UI in your browser. Then we'll look at the best free open-weight models you can serve locally, as of December 2026. Same idea, still free.
+**TL;DR:** In [Tutorial 5](/tutorials/python-api/) you put the model behind a tiny Python HTTP server. Now we swap that for `llama-server` from llama.cpp: it speaks the real OpenAI format, runs about five times faster on the same laptop, and opens a built-in chat UI in your browser. Then we'll look at the best free open-weight models you can serve locally, as of December 2026. Same idea, still free.
 
-You'll need the `qwen-tutorial` folder from Tutorial 1. You don't need the Python `server.py` from Tutorial 2 still running — `llama-server` replaces it.
+You'll need the `qwen-tutorial` folder from Tutorial 1. You don't need the Python `server.py` from [Tutorial 5](/tutorials/python-api/) still running — `llama-server` replaces it.
 
 ---
 
@@ -15,7 +15,7 @@ You'll need the `qwen-tutorial` folder from Tutorial 1. You don't need the Pytho
 
 Python is great for looking inside a model, but it's slow. `llama-server`, from the llama.cpp project, is a fast local server that speaks the real OpenAI format. It needs the model packed into a single file in its own format, called GGUF, which it downloads from Hugging Face.
 
-> **Is it the same model?** Yes, just packed differently: one file that holds the settings, the tokenizer and the weights. To prove it, look up the same row in both files, row 33890 for "Syntax". Tutorial 1's file starts it with `0.0060, 0.0006, 0.0256, 0.0103`, and the GGUF file with `0.0061, 0.0006, 0.0255, 0.0103`. The tiny differences are rounding: GGUF stores each number in 8 bits instead of 16, which is also why its file is smaller, 676 MB instead of 988 MB.
+> **Is it the same model?** Yes, just packed differently: one file that holds the settings, the tokenizer and the weights. To prove it, look up the same row in both files, row 33890 for "Syntax". [Tutorial 3](/tutorials/open-the-weights/)'s file starts it with `0.0060, 0.0006, 0.0256, 0.0103`, and the GGUF file with `0.0061, 0.0006, 0.0255, 0.0103`. The tiny differences are rounding: GGUF stores each number in 8 bits instead of 16, which is also why its file is smaller, 676 MB instead of 988 MB.
 
 ```bash
 brew install llama.cpp
@@ -106,8 +106,8 @@ llama-server -hf bartowski/Qwen3.8-27B-GGUF:Q4_K_M --port 8080
 llama-server -hf unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:Q4_K_M --port 8080
 ```
 
-Because the HTTP API on `http://localhost:8080` stays identical, every script in [Apprentice Tutorial 4](/tutorials/chat-with-memory/) and the Journeyman assistant series works unchanged with any of these models. You swap the server command, not the Python.
+Because the HTTP API on `http://localhost:8080` stays identical, every script in [Apprentice Tutorial 7](/tutorials/chat-with-memory/) and the Journeyman assistant series works unchanged with any of these models. You swap the server command, not the Python.
 
 > **Leaderboards move.** These picks are dated December 2026. Check Hugging Face's GGUF search and a current local-LLM leaderboard before you download a multi-gigabyte file, in case a newer release has taken the crown for your memory band.
 
-Next: [Tutorial 4](/tutorials/chat-with-memory/) uses this server to build a chatbot that remembers the conversation, a tiny version of ChatGPT.
+Next: [Tutorial 7](/tutorials/chat-with-memory/) uses this server to build a chatbot that remembers the conversation, a tiny version of ChatGPT.

@@ -5,7 +5,7 @@ pubDate: 2026-12-26
 order: 3
 ---
 
-**TL;DR:** We'll ask questions in plain English about a big codebase: Django, 166,718 lines of Python. The LLM from [Apprentice Tutorial 1](/tutorials/download-a-model/) has never seen this code, and pasting the code into the prompt is slow at best and impossible at worst. So we'll add a second, much smaller model from Hugging Face, an embedding model, which lets you search code by meaning instead of exact words. A vector database stores the results, and the same LLM, running in `llama-server` from [Apprentice Tutorial 3](/tutorials/llama-server/), reads just the best matches and writes the answer. Everything runs on your laptop, for free.
+**TL;DR:** We'll ask questions in plain English about a big codebase: Django, 166,718 lines of Python. The LLM from [Apprentice Tutorial 1](/tutorials/download-a-model/) has never seen this code, and pasting the code into the prompt is slow at best and impossible at worst. So we'll add a second, much smaller model from Hugging Face, an embedding model, which lets you search code by meaning instead of exact words. A vector database stores the results, and the same LLM, running in `llama-server` from [Apprentice Tutorial 6](/tutorials/llama-server/), reads just the best matches and writes the answer. Everything runs on your laptop, for free.
 
 You'll need the `qwen-tutorial` folder and virtual environment from [Apprentice Tutorial 1](/tutorials/download-a-model/).
 
@@ -15,7 +15,7 @@ You'll need the `qwen-tutorial` folder and virtual environment from [Apprentice 
 
 Say you've just joined a team whose product is built on Django, the popular Python web framework. Its code is 166,718 lines in 909 files, and you have questions like "How many iterations does Django's PBKDF2 password hasher use?" or "How do I make text safe to put in a web page?" You don't know the file or function names yet, so grep doesn't get you far: search for "safe" and you get 490 lines in 106 files. The function you want is called `escape`, and you'd only find it if you already knew that.
 
-The LLM can't answer from memory either. Everything it knows was stored in its weights during training, and code keeps changing. When I asked the 0.5B model from [Apprentice Tutorial 3](/tutorials/llama-server/), without the code, it said Django's PBKDF2 hasher "uses 10 iterations". The real number in Django's code today is 1,800,000, and Django raises it with almost every new version.
+The LLM can't answer from memory either. Everything it knows was stored in its weights during training, and code keeps changing. When I asked the 0.5B model from [Apprentice Tutorial 6](/tutorials/llama-server/), without the code, it said Django's PBKDF2 hasher "uses 10 iterations". The real number in Django's code today is 1,800,000, and Django raises it with almost every new version.
 
 ### Where programmers actually use this
 
@@ -270,14 +270,14 @@ The first search is the one grep couldn't do. It went straight to `escape`, whos
 
 Searching is useful on its own, but the real trick is to hand what you found to a chat model and let it answer. This is called **RAG**, short for retrieval-augmented generation: retrieve the relevant text first, then generate an answer from it.
 
-`ask.py` does both halves. It searches the code just like `search.py`, then sends the 3 best chunks to `llama-server` along with your question and an instruction to answer only from that code. The request is the same OpenAI-style one the chatbot in [Apprentice Tutorial 4](/tutorials/chat-with-memory/) sends, with `max_tokens` set so a confused model can't ramble forever. Save it:
+`ask.py` does both halves. It searches the code just like `search.py`, then sends the 3 best chunks to `llama-server` along with your question and an instruction to answer only from that code. The request is the same OpenAI-style one the chatbot in [Apprentice Tutorial 7](/tutorials/chat-with-memory/) sends, with `max_tokens` set so a confused model can't ramble forever. Save it:
 
 ```python
 import json, sys, urllib.request
 from qdrant_client import QdrantClient
 from embedder import embed
 
-URL = "http://localhost:8080/v1/chat/completions"   # the llama-server from Apprentice Tutorial 3
+URL = "http://localhost:8080/v1/chat/completions"   # the llama-server from Apprentice Tutorial 6
 question = " ".join(sys.argv[1:])
 
 # 1. find the 3 chunks of code closest in meaning to the question
@@ -298,7 +298,7 @@ with urllib.request.urlopen(request) as response:
 print("\nSources:", ", ".join(f'{h.payload["file"]}:{h.payload["line"]}' for h in hits))
 ```
 
-It needs `llama-server` from [Apprentice Tutorial 3](/tutorials/llama-server/). If it isn't running, start it in another terminal and leave it open:
+It needs `llama-server` from [Apprentice Tutorial 6](/tutorials/llama-server/). If it isn't running, start it in another terminal and leave it open:
 
 ```bash
 llama-server -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080

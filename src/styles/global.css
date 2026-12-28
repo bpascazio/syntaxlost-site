@@ -194,24 +194,6 @@ p {
   margin: 0.8rem 0;
 }
 
-.skip {
-  position: absolute;
-  left: 0.75rem;
-  top: -3.5rem;
-  z-index: 5;
-  background: var(--fg);
-  color: var(--bg);
-  padding: 0.45rem 0.7rem;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  text-decoration: none;
-  border-radius: 0.4rem;
-}
-
-.skip:focus {
-  top: 0.55rem;
-}
-
 .site-header {
   position: sticky;
   top: 0;
@@ -367,6 +349,55 @@ html[data-tools='off'] .tool-icon {
   max-height: min(70vh, 24rem);
   overflow: auto;
   padding-top: 2.1rem;
+  animation: tool-sheet-in 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tool-layer.is-sheet.is-leaving .tool-pop {
+  animation: tool-sheet-out 0.22s ease-in forwards;
+}
+
+.tool-layer.is-sheet .tool-backdrop {
+  animation: tool-backdrop-in 0.28s ease;
+}
+
+.tool-layer.is-sheet.is-leaving .tool-backdrop {
+  animation: tool-backdrop-out 0.22s ease forwards;
+}
+
+@keyframes tool-sheet-in {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes tool-sheet-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes tool-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tool-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 .tool-backdrop {
@@ -962,27 +993,6 @@ a.term-card:hover,
   max-width: 40rem;
   font-size: 1.125rem;
   line-height: 1.75;
-}
-
-.road-note {
-  display: flex;
-  gap: 0.9rem;
-  align-items: flex-start;
-  margin: 0 0 0.4rem;
-}
-
-.road-note img {
-  flex: none;
-  width: 5.5rem;
-  height: 5.5rem;
-  object-fit: cover;
-  border-radius: 0.7rem;
-  border: 1px solid color-mix(in srgb, var(--fg) 18%, var(--border));
-  background: var(--bg-elev);
-}
-
-.road-note p {
-  margin: 0;
 }
 
 .essay > p > img,
@@ -1719,5 +1729,12 @@ html.js .essay .copy {
   .term-card,
   .term-card-expandable {
     transition: none;
+  }
+
+  .tool-layer.is-sheet .tool-pop,
+  .tool-layer.is-sheet.is-leaving .tool-pop,
+  .tool-layer.is-sheet .tool-backdrop,
+  .tool-layer.is-sheet.is-leaving .tool-backdrop {
+    animation: none;
   }
 }

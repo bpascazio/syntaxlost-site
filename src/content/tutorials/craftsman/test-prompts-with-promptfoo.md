@@ -11,7 +11,7 @@ order: 2
 
 **TL;DR:** LLM answers change when you change the prompt or the model, so "it worked when I tried it" isn't a test. **promptfoo**, a free, open-source tool, runs your prompts against a list of test cases and models, checks every answer, and shows a pass/fail grid. We'll test a prompt that turns Python tracebacks into JSON and fix it until it passes on both local models. Then we'll test the code Q&A app from [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/) and catch the dangerous answer we found there by hand. Everything runs on your laptop, for free.
 
-You'll need `llama-server` from [Apprentice Tutorial 3](/tutorials/llama-server/) running the 0.5B model on port 8080, and the 7B model from [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/), step 7, on port 8081. Step 5 also uses the files from [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/).
+You'll need `llama-server` from [Apprentice Tutorial 6](/tutorials/llama-server/) running the 0.5B model on port 8080, and the 7B model from [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/), step 7, on port 8081. Step 5 also uses the files from [Craftsman Tutorial 3](/tutorials/search-a-codebase-by-meaning/).
 
 ---
 
@@ -73,7 +73,7 @@ providers:
   - id: openai:chat:qwen-0.5b
     label: 0.5B model
     config:
-      apiBaseUrl: http://localhost:8080/v1   # the llama-server from Apprentice Tutorial 3
+      apiBaseUrl: http://localhost:8080/v1   # the llama-server from Apprentice Tutorial 6
       apiKey: not-needed                     # llama-server doesn't check it
       temperature: 0
 
@@ -206,7 +206,7 @@ providers:
   - id: openai:chat:qwen-0.5b
     label: 0.5B model
     config:
-      apiBaseUrl: http://localhost:8080/v1   # the llama-server from Apprentice Tutorial 3
+      apiBaseUrl: http://localhost:8080/v1   # the llama-server from Apprentice Tutorial 6
       apiKey: not-needed                     # llama-server doesn't check it
       temperature: 0
   - id: openai:chat:qwen-7b

@@ -52,8 +52,11 @@ while True:
 
 Here's a conversation with it. Your bot's wording will differ:
 
+```bash
+python chatbot.py
 ```
-$ python chatbot.py
+
+```
 Chat with the model. Type quit to stop.
 
 You: Hi! My name is Bob and I learned to code in BASIC.

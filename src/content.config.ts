@@ -14,8 +14,8 @@ const tutorialSchema = postSchema.extend({
   comingSoon: z.boolean().optional(),
 });
 
-const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
   schema: postSchema,
 });
 
@@ -30,4 +30,4 @@ const tutorials = hasTutorialMarkdown
     })
   : undefined;
 
-export const collections = hasTutorialMarkdown && tutorials ? { blog, tutorials } : { blog };
+export const collections = hasTutorialMarkdown && tutorials ? { articles, tutorials } : { articles };

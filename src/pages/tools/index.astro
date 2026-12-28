@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { toolNotes } from '../../data/tools';
+
+const description =
+  'Short notes for the tool marks on Syntax Lost: what each one is, and a woodcut for it.';
+---
+
+<Base title="Tools" description={description}>
+  <article class="post">
+    <header class="page-head">
+      <p class="kicker">syntaxlost.com</p>
+      <h1>Tools</h1>
+    </header>
+    <div class="essay">
+      <p>
+        These are the notes behind the little tool marks in the essays. The button in the header
+        turns them on or off.
+      </p>
+      <ul class="tool-index">
+        {
+          toolNotes.map((note) => (
+            <li id={note.id}>
+              <img src={note.image} alt={note.imageAlt} width="512" height="512" />
+              <div>
+                <h2>{note.title}</h2>
+                <p>{note.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </article>
+</Base>

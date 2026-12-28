@@ -13,6 +13,7 @@ import Analytics from '@vercel/analytics/astro';
 import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
 import sourceSerifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
 import plexMonoLatin from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import { toolNotes } from '../data/tools';
 
 interface Props {
   title: string;
@@ -39,6 +40,7 @@ const jsonLd = {
   author: { '@type': 'Person', name: 'Bob Pascazio' },
 };
 const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+const toolJson = JSON.stringify(toolNotes).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -59,6 +61,9 @@ const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
           document.documentElement.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', theme === 'dark' ? '#12110e' : '#f4efe6');
+          var tools = localStorage.getItem('syntaxlost-tools');
+          if (tools !== 'on' && tools !== 'off') tools = 'on';
+          document.documentElement.setAttribute('data-tools', tools);
         } catch (e) {}
       })();
     </script>
@@ -119,6 +124,11 @@ const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
       )
     }
     <Footer />
+    <div id="tool-layer" class="tool-layer" hidden>
+      <div class="tool-backdrop"></div>
+      <div id="tool-pop" class="tool-pop" role="dialog" aria-modal="false"></div>
+    </div>
+    <script type="application/json" id="tool-catalog" set:html={toolJson} />
     <Analytics />
     <script>
       import '../scripts/site.ts';

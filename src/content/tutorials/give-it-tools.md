@@ -186,8 +186,11 @@ The inner `for` is the whole trick. Each time round, the model either answers, a
 
 Run `python assistant.py` in a second terminal while `llama-server` stays up. Your wording will differ:
 
+```bash
+python assistant.py
 ```
-$ python assistant.py
+
+```
 Assistant with tools. Type quit to stop.
 
 You: What time is it right now?

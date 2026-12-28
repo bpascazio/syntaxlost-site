@@ -2,7 +2,7 @@
 
 Personal site for Bob Pascazio, built to ship as a static site at [syntaxlost.com](https://syntaxlost.com).
 
-The voice is AI coding therapy: warm, reflective, and a little playful. Tutorials are the code-along. The blog is where we look up from the keyboard and talk about where AI has taken the work of programming, and where it might be going.
+The voice is AI coding therapy: warm, reflective, and a little playful. Tutorials are the code-along. Articles are where we look up from the keyboard and talk about where AI has taken the work of programming, and where it might be going.
 
 ## Run locally
 
@@ -30,7 +30,7 @@ The first visit follows the operating system. The Dark / Light control in the he
 
 ## Add a dispatch
 
-Create a Markdown file in `src/content/blog/`. The filename is the URL slug. `src/content/blog/steering-wheel.md` becomes `/articles/steering-wheel/`.
+Create a Markdown file in `src/content/articles/`. The filename is the URL slug. `src/content/articles/steering-wheel.md` becomes `/articles/steering-wheel/`.
 
 ```markdown
 ---
@@ -45,7 +45,7 @@ Write the note in Markdown. First person is the house style.
 
 - `title`, `description`, and `pubDate` are required.
 - Set `draft: true` while you are still writing. Drafts show up in `npm run dev` and are left out of `npm run build`, so they are not published.
-- The home page lists the three newest posts. The blog index and the RSS feed list all of them, newest first.
+- The home page lists the three newest posts. The articles index and the RSS feed list all of them, newest first.
 - Posts are flat files in that folder. A file named `notes/idea.md` will not get a route.
 
 ## Add a tutorial
@@ -101,7 +101,7 @@ The page template is `src/pages/tutorials/coding-agent.astro`. Download links ar
 | Path | What it is |
 | --- | --- |
 | `src/pages/` | Routes: home, articles, tutorials, about, RSS, 404 |
-| `src/content/blog/` | Articles (essays) |
+| `src/content/articles/` | Articles (essays) |
 | `src/content/tutorials/` | Future Markdown tutorials |
 | `src/layouts/Base.astro` | Head, theme boot, header, footer |
 | `src/styles/global.css` | Site theme, light and dark |

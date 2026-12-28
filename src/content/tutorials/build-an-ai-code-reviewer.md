@@ -168,8 +168,11 @@ It's a 4.7 GB download the first time. This time the review was real. In about 8
 
 **Third try: the same 7B model with the checklist** that's now in `RULES` above:
 
+```bash
+python review.py
 ```
-$ python review.py
+
+```
 Summary: The change introduces several issues.
 
 [BLOCKER] calc.py:1

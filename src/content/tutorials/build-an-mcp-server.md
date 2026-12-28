@@ -230,8 +230,11 @@ if __name__ == "__main__":
 
 `stdio_client` starts the server. `ClientSession` speaks JSON-RPC. `initialize`, `list_tools`, and `call_tool` are the handshake and the two tool methods from sections 4 and 6. Run `python assistant.py` while `llama-server` stays up. The `(using …)` lines are the same as Tutorial 2; the functions now live in the MCP server:
 
+```bash
+python assistant.py
 ```
-$ python assistant.py
+
+```
 Assistant with MCP tools. Type quit to stop.
 MCP server: journeyman-tools protocol 2025-11-25
 

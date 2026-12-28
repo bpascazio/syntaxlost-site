@@ -76,8 +76,11 @@ Path("paradise_lost_clean.txt").write_text(clean, encoding="utf-8")
 print(f"Wrote paradise_lost_clean.txt ({len(clean)} characters)")
 ```
 
+```bash
+python prepare_book.py
 ```
-$ python prepare_book.py
+
+```
 Wrote paradise_lost_clean.txt (about 450–460k characters)
 ```
 

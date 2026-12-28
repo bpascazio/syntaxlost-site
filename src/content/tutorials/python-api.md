@@ -45,7 +45,11 @@ print("Listening on http://localhost:8000")
 HTTPServer(("localhost", 8000), Handler).serve_forever()
 ```
 
-Start it with `python server.py`, then in another terminal, send it a question:
+Start it, then in another terminal, send it a question:
+
+```bash
+python server.py
+```
 
 ```bash
 curl -s -X POST http://localhost:8000 -H 'Content-Type: application/json' \

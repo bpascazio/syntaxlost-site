@@ -5,22 +5,29 @@ pubDate: 2026-12-24
 order: 1
 ---
 
-An AI **Large Language Model** (LLM) sounds mysterious and abstract until you have one sitting right there in a folder on your own machine. **Tokens** can seem equally as mysterious: a cost you pay for that shows up in the financial reports of Nvidia, SpaceX and Anthropic. So let's download a small, real LLM, open its files to see that it's really just named tables of numbers, called **Weights**, and run it on our own laptop: first by hand, watching it write an answer one token at a time, then in a simple chat you can type into. No cloud, no account, about 30 minutes.
+<div class="road-note">
+<img src="/images/callouts/long-road-castle.jpg" alt="Woodcut of a long road leading to a castle" width="1024" height="1024" />
+<p>This first tutorial is long, and it isn't easy. I highly recommend you go deep on it before anything else. I didn't split it up because the pieces belong together: when you come out the other side, the fundamentals of an LLM and of inference should feel comfortable.</p>
+</div>
 
-The model is **Qwen2.5-0.5B-Instruct** from Hugging Face. It's free to use (Apache 2.0), needs no account, and the download is about 1 GB. It's a modern **Transformer**. It runs on a normal laptop CPU with floating point operations. (Jensen Huang we will call you when we need you!)
+An AI **Large Language Model** (LLM) sounds mysterious and abstract until you interact with one sitting right there in a folder on your own computer. **Tokens** can seem equally as mysterious: a cost you pay for that shows up in the financial reports of Nvidia, SpaceX and Anthropic. So let's download a small, real LLM, open its files to see that it's really just named tables of numbers, called **Weights**, and run it on our own laptop: first by hand, watching it write an answer one token at a time, then in a simple chat you can type into. No cloud, no account, about 30 minutes.
 
-**Hugging Face** ([huggingface.co](https://huggingface.co)) is often called the GitHub of AI. It hosts well over a million models and datasets, each stored as a repository of files you can browse and download. The company also makes the open-source Python libraries most people use to run those models. We'll use it for two things:
+The model is **Qwen2.5-0.5B-Instruct** from Hugging Face. It's free to use ([Apache 2.0]{tool:apache}), needs no account, and the download is about 1 GB. It's a modern **Transformer**. It runs on a normal laptop CPU with floating point operations. (Jensen Huang we will call you when we need you!)
+
+**Hugging Face** ([huggingface.co](https://huggingface.co)) is often called the GitHub of AI. It hosts about 3.4 million models and 1.2 million datasets, each stored as a repository of files you can browse and download. The company also makes the open-source [Python]{tool:python} libraries most people use to run those models. We'll use it for two things:
 
 - **The Hub**, to download Qwen's model files with the `hf` command.
 - **`transformers`**, the library that loads those files and runs the model.
 
-> **Side note: why a million models?** The famous ones you use in apps, like Claude, ChatGPT and Gemini, aren’t on Hugging Face at all, because their weights are kept private. Most of the million are open models and copies of them. A few companies release big base models, such as Meta’s Llama, Alibaba’s Qwen and Mistral, and then thousands of people upload their own versions: tuned for a language or a task, shrunk to run on smaller computers, or just experiments. Quite a few are tailored specifically for coding—trained heavily on source code to write, edit, and autocomplete programs. And many aren’t designed for chat at all, but for other jobs like generating images, transcribing speech, or translating between languages.
+> **Side note: why millions of models?** The famous ones you use in apps, like Claude, ChatGPT and Gemini, aren’t on Hugging Face at all, because their weights are kept private. Most of them are open models and copies of them. A few companies release big base models, such as Meta’s Llama, Alibaba’s Qwen and Mistral, and then thousands of people upload their own versions: tuned for a language or a task, shrunk to run on smaller computers, or just experiments. Quite a few are tailored specifically for coding—trained heavily on source code to write, edit, and autocomplete programs. And many aren’t designed for chat at all, but for other jobs like generating images, transcribing speech, or translating between languages.
 
-Everything here is meant to be typed yourself. If you'd rather work through it with a coding agent, that's fine too. In a later section I will describe how to create your own custom coding agent so maybe hold out for that fun and bootstrap your experience.
+Everything here is meant to be typed yourself. If you'd rather work through it with a coding agent, that's fine too. In a later tutorial I will describe how to create your own custom coding agent so maybe hold out for that fun and bootstrap your experience.
 
 ---
 
 ## 1. Set up a folder
+
+On a Mac, open [Terminal]{tool:terminal} to type the commands below.
 
 > **You need Python 3.11 or newer**, because the current `transformers` Python library won’t install on anything older. On a Mac, don't use the `python3` that comes with macOS: it's Python 3.9, and pip gets stuck trying old library versions that don't fit together. Install a current Python with `brew install python@3.12`. Homebrew installs it as `python3.12`, so plain `python3` still means the old 3.9 until you're inside the virtual environment. On Linux, check `python3 --version`, and if it's 3.11 or newer, type `python3` wherever this says `python3.12`.
 >
@@ -126,8 +133,11 @@ You get a folder, not an archive, so there's nothing to unzip:
 
 
 
+```bash
+ls -l Qwen2.5-0.5B-Instruct
 ```
-$ ls -l Qwen2.5-0.5B-Instruct
+
+```
 -rw-r--r-- 1 box box 1519 .gitattributes
 -rw-r--r-- 1 box box 11343 LICENSE
 -rw-r--r-- 1 box box 4917 README.md
@@ -338,8 +348,11 @@ for s in ["Hello, Syntax Lost!", "Programming is fun again"]:
     print(repr(s), ids, [tok.decode([i]) for i in ids])
 ```
 
+```bash
+python show_tokens.py
 ```
-$ python show_tokens.py
+
+```
 'Hello, Syntax Lost!' [9707, 11, 32117, 27252, 0] ['Hello', ',', ' Syntax', ' Lost', '!']
 'Programming is fun again' [45719, 374, 2464, 1549] ['Programming', ' is', ' fun', ' again']
 ```
@@ -396,8 +409,11 @@ print(f"parameters stored: {total:,}")
 
 
 
+```bash
+python inspect_weights.py
 ```
-$ python inspect_weights.py
+
+```
 model.embed_tokens.weight                     BF16  [151936, 896]
 model.layers.0.input_layernorm.weight         BF16  [896]
 model.layers.0.mlp.down_proj.weight           BF16  [896, 4864]
@@ -487,8 +503,11 @@ That loop is **inference**. It's how every chatbot writes its answers: one token
 
 Real output on a Mac (the start and end of the 37 lines):
 
+```bash
+python token_loop.py
 ```
-$ python token_loop.py
+
+```
 prompt tokens: 40
   1     32 'A'
   2  19482 ' syntax'
@@ -558,9 +577,11 @@ Here `model.generate()` runs the same loop as step 6 for us, and stops on its ow
 
 
 
-````text
-$ python chat.py
+```bash
+python chat.py
+```
 
+````text
 You: What is a transformer in AI? Answer in two sentences.
 
 Model: A transformer is an advanced type of neural network architecture designed to handle sequential data and improve the efficiency and accuracy of natural language processing tasks. It consists of multiple layers that process input sequences through self-attention mechanisms, allowing for more complex and context-aware representations of text or other types of data.

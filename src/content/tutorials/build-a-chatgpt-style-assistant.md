@@ -88,8 +88,11 @@ while True:
 
 Run it while `llama-server` is up:
 
+```bash
+python assistant.py
 ```
-$ python assistant.py
+
+```
 ChatGPT-style assistant. Type quit to stop.
 (system: You are a helpful ChatGPT-style assistant. Keep answers clear and concise.)
 

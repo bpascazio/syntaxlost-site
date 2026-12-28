@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type Post = CollectionEntry<'blog'>;
+export type Post = CollectionEntry<'articles'>;
 export type TutorialDoc = CollectionEntry<'tutorials'>;
 
 function visible<T extends { id: string; data: { draft?: boolean; pubDate: Date } }>(entries: T[]): T[] {
@@ -16,7 +16,7 @@ function visible<T extends { id: string; data: { draft?: boolean; pubDate: Date 
 }
 
 export async function getPosts(): Promise<Post[]> {
-  return visible(await getCollection('blog'));
+  return visible(await getCollection('articles'));
 }
 
 export async function getTutorialDocs(): Promise<TutorialDoc[]> {

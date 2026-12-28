@@ -279,7 +279,14 @@ p {
   box-shadow: inset 0 -1px 0 var(--accent);
 }
 
-.theme-toggle {
+.header-toggles {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.theme-toggle,
+.tools-toggle {
   font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
@@ -294,9 +301,135 @@ p {
   cursor: pointer;
 }
 
-.theme-toggle:hover {
+.tools-toggle {
+  min-width: 6.4rem;
+}
+
+.theme-toggle:hover,
+.tools-toggle:hover,
+.tools-toggle[aria-pressed='true'] {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.tool-note {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: help;
+  text-decoration: underline dotted color-mix(in srgb, var(--accent) 70%, var(--fg));
+  text-underline-offset: 0.18em;
+}
+
+.tool-icon {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.12em;
+  vertical-align: -0.08em;
+}
+
+html[data-tools='off'] .tool-note {
+  cursor: text;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+html[data-tools='off'] .tool-icon {
+  display: none;
+}
+
+.tool-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+}
+
+.tool-layer[hidden] {
+  display: none;
+}
+
+.tool-layer.is-hover {
+  pointer-events: none;
+}
+
+.tool-layer.is-sheet .tool-pop {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  width: auto;
+  max-height: min(70vh, 24rem);
+  overflow: auto;
+  padding-top: 2.1rem;
+}
+
+.tool-backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--fg) 42%, transparent);
+}
+
+.tool-layer.is-hover .tool-backdrop {
+  display: none;
+}
+
+.tool-pop {
+  position: relative;
+  z-index: 1;
+  width: min(22rem, calc(100vw - 2.5rem));
+  padding: 0.85rem 1rem 0.95rem;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 0.7rem;
+  box-shadow: var(--shadow);
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.tool-layer.is-hover .tool-pop {
+  position: fixed;
+  pointer-events: auto;
+}
+
+.tool-pop p {
+  margin: 0;
+}
+
+.tool-pop-title {
+  margin-bottom: 0.35rem !important;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tool-pop-close {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--bg-elev);
+  color: var(--fg);
+  font: 500 1.25rem/1 var(--mono);
+  cursor: pointer;
+}
+
+.tool-layer.is-hover .tool-pop-close {
+  display: none;
 }
 
 .when-dark {
@@ -341,6 +474,13 @@ p {
   max-width: 40rem;
   margin: 0 0 2rem;
   text-align: left;
+}
+
+/* Article and tutorial pages use the same shell as the index pages. */
+.post .page-head,
+.post .essay,
+.post .end-links {
+  max-width: none;
 }
 
 /* Keep reading blocks inside the centered shell, left-aligned with .page-head. */
@@ -824,6 +964,27 @@ a.term-card:hover,
   line-height: 1.75;
 }
 
+.road-note {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin: 0 0 0.4rem;
+}
+
+.road-note img {
+  flex: none;
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: cover;
+  border-radius: 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, var(--border));
+  background: var(--bg-elev);
+}
+
+.road-note p {
+  margin: 0;
+}
+
 .essay > p > img,
 .essay > img {
   display: block;
@@ -833,6 +994,38 @@ a.term-card:hover,
   aspect-ratio: 16 / 9;
   margin: 1.5rem 0;
   background: var(--bg-elev);
+}
+
+.essay .tool-index {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+}
+
+.essay .tool-index li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 0 0 1.5rem;
+}
+
+.essay .tool-index img {
+  flex: none;
+  width: 7.5rem;
+  height: 7.5rem;
+  object-fit: cover;
+  border-radius: 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, var(--border));
+  background: var(--bg-elev);
+}
+
+.essay .tool-index h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+}
+
+.essay .tool-index p {
+  margin: 0;
 }
 
 .essay h2 {
@@ -1475,12 +1668,17 @@ html.js .essay .copy {
     padding: 0.05rem 0;
   }
 
-  .theme-toggle {
+  .header-toggles {
     margin-left: auto;
+  }
+
+  .theme-toggle,
+  .tools-toggle {
+    margin-left: 0;
     font-size: 0.72rem;
     letter-spacing: 0.05em;
     padding: 0.26rem 0.48rem;
-    min-width: 3.2rem;
+    min-width: 0;
   }
 
   .page {

@@ -260,4 +260,4 @@ def post_note(text):
 
 `review.py` only reads. Give it read-only tools from [Journeyman · Tutorial 2](/tutorials/give-it-tools/), like searching for where a changed function is called or reading its tests, and it can follow the change through the codebase instead of guessing from the diff alone. That's the same loop, now pointed at your pull requests.
 
-Next: [Craftsman · Tutorial 2](/tutorials/test-prompts-with-promptfoo/) shows how to test prompts and whole LLM apps with promptfoo, so changes to a prompt or a model don't quietly break what used to work.
+Next: [Master · Tutorial 3](/tutorials/teach-a-model-a-book/) — fine-tune the same small Qwen on *Paradise Lost*, measure what it knew before, and see what LoRA actually changes. When you want a pass/fail grid for prompts like the six questions in that lesson, [Craftsman · Tutorial 2](/tutorials/test-prompts-with-promptfoo/) is the eval bench.

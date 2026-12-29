@@ -7,7 +7,7 @@ order: 2
 
 You have a real model in a folder now. It still cannot read a sentence. What it reads and writes are [tokens](/first-principles/#tokens): small chunks of text, a whole word or a piece of one. That is the unit a large language model actually works in, and it is one of the ideas the rest of this site keeps coming back to. Here you will watch a sentence get cut into those pieces and see the numbers each piece becomes.
 
-You'll need the `qwen-tutorial` folder from [Tutorial 1](/tutorials/download-a-model/), with `.venv` turned on and the model already downloaded.
+You'll need the `syntax-lost` folder from [Tutorial 1](/tutorials/download-a-model/), with `.venv` turned on and the model already downloaded.
 
 ---
 
@@ -106,7 +106,7 @@ So "Syntax" becomes the number 33890. A space in front or a capital letter makes
 
 That's the whole job. When you type "Syntax Lost", the tokenizer cuts it into `Syntax` and `ĠLost`, and the model receives just two numbers: `[33890, 27252]`. On the way out it runs in reverse: the model picks 33890, and the tokenizer looks it up and gets "Syntax". The script below tries it on a few examples. Watch what happens to `Syntax` when it comes after a space.
 
-> **Running the scripts.** Save each one in your `qwen-tutorial` folder, check that your prompt starts with `(.venv)`, and run it with `python`. After each script we show what your command line will look like and the output you should see. The `$` stands for your prompt, so don't type it.
+> **Running the scripts.** Save each one in your `syntax-lost` folder, check that your prompt starts with `(.venv)`, and run it with `python`. After each script we show what your command line will look like and the output you should see. The `$` stands for your prompt, so don't type it.
 
 Save this as `show_tokens.py` to see the tokenizer at work:
 

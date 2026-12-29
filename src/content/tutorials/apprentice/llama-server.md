@@ -7,7 +7,7 @@ order: 6
 
 **TL;DR:** In [Tutorial 5](/tutorials/python-api/) you put the model behind a tiny Python HTTP server. Now we swap that for `llama-server` from llama.cpp: it speaks the real OpenAI format, runs about five times faster on the same laptop, and opens a built-in chat UI in your browser. Then we'll look at the best free open-weight models you can serve locally, as of December 2026. Same idea, still free.
 
-You'll need the `qwen-tutorial` folder from Tutorial 1. You don't need the Python `server.py` from [Tutorial 5](/tutorials/python-api/) still running — `llama-server` replaces it.
+You'll need the `syntax-lost` folder from Tutorial 1. You don't need the Python `server.py` from [Tutorial 5](/tutorials/python-api/) still running — `llama-server` replaces it.
 
 ---
 

@@ -10,7 +10,7 @@ order: 4
 
 **TL;DR:** [Journeyman · Tutorial 3](/tutorials/build-an-mcp-server/) made `assistant.py` an MCP client for a server you wrote. This lesson looks at the servers people actually plug in — hosted ones on the public internet and downloadable ones on your laptop — then connects that same client to **Context7** at `https://mcp.context7.com/mcp` over Streamable HTTP. You list its tools, look up live docs, optionally keep Tutorial 3's local server beside it, and learn how to judge a server before it joins the catalog. Same local [`llama-server`](/tutorials/llama-server/), same `mcp[cli]<2` environment, same laptop.
 
-You'll need the `qwen-tutorial` folder and the Tutorial 3 client. No API key is required for the Context7 path in this lesson:
+You'll need the `syntax-lost` folder and the Tutorial 3 client. No API key is required for the Context7 path in this lesson:
 
 ```bash
 pip install "mcp[cli]<2"
@@ -74,7 +74,7 @@ The URL is `https://mcp.context7.com/mcp`. The Python client is the same import 
 
 ### Step 1 — Standalone check (`check_context7.py`)
 
-Save this as `check_context7.py` in `qwen-tutorial` and run it. The sample output below is from a live call on the machine that wrote this tutorial (protocol `2025-11-25`, SDK `mcp` 1.x):
+Save this as `check_context7.py` in `syntax-lost` and run it. The sample output below is from a live call on the machine that wrote this tutorial (protocol `2025-11-25`, SDK `mcp` 1.x):
 
 ```python
 import asyncio

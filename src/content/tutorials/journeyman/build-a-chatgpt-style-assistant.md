@@ -29,7 +29,7 @@ Tools come in [Journeyman · Tutorial 2](/tutorials/give-it-tools/).
 
 ## 2. Start from the Apprentice chatbot
 
-[Apprentice Tutorial 7](/tutorials/chat-with-memory/) saved `chatbot.py`. Copy it to `assistant.py` in your `qwen-tutorial` folder (or rename it). We will change three things: how we set the system prompt, how we call the API with `stream: true`, and how we print tokens as they arrive.
+[Apprentice Tutorial 7](/tutorials/chat-with-memory/) saved `chatbot.py`. Copy it to `assistant.py` in your `syntax-lost` folder (or rename it). We will change three things: how we set the system prompt, how we call the API with `stream: true`, and how we print tokens as they arrive.
 
 ## 3. Streaming replies
 

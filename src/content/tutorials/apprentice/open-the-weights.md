@@ -7,7 +7,7 @@ order: 3
 
 [Tutorial 2](/tutorials/tokens/) turned text into numbers. This tutorial opens the file those numbers are multiplied by, then watches the model pick the next token.
 
-You'll need the same `qwen-tutorial` folder, with `.venv` active.
+You'll need the same `syntax-lost` folder, with `.venv` active.
 
 ---
 

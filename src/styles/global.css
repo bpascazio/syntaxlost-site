@@ -1006,6 +1006,12 @@ a.term-card:hover,
   background: var(--bg-elev);
 }
 
+.essay > p > img.woodcut-small,
+.essay > img.woodcut-small {
+  max-width: min(100%, 30rem);
+  margin: 1.5rem auto;
+}
+
 .essay .tool-index {
   list-style: none;
   margin: 1.6rem 0 0;

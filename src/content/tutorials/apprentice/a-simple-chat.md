@@ -7,7 +7,7 @@ order: 4
 
 [Tutorial 3](/tutorials/open-the-weights/) ran the loop by hand. This one hides that loop inside `model.generate()` and lets you type.
 
-You'll need the same `qwen-tutorial` folder, with `.venv` active.
+You'll need the same `syntax-lost` folder, with `.venv` active.
 
 ---
 

@@ -368,4 +368,4 @@ Still outside this file:
 
 The format definition is the [Agent Skills specification](https://agentskills.io/specification). The loading steps follow [How to add skills support to your agent](https://agentskills.io/client-implementation/adding-skills-support).
 
-Next: [Master · Tutorial 1](/tutorials/test-prompts-with-promptfoo/) — test prompts against the same local server. Reasoning models are the next Craftsman bench, still on the press.
+Next: [Master · Tutorial 1](/tutorials/build-a-chatgpt-style-web-app/) — turn the Journeyman assistant into a web chat app with saved chats, on OpenRouter. Reasoning models are the next Craftsman bench, still on the press.

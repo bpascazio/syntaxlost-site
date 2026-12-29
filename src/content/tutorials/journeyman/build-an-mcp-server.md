@@ -7,7 +7,7 @@ order: 3
 
 **TL;DR:** [Journeyman · Tutorial 2](/tutorials/give-it-tools/) hung three hand-written tools on `assistant.py`. This lesson packages those same tools as a **Model Context Protocol (MCP)** server, then turns the assistant into an MCP **client**. You will see the JSON-RPC messages, the `initialize` handshake, and `tools/list` / `tools/call` before any decorator hides them. Same local [`llama-server`](/tutorials/llama-server/), same [ChatGPT-style assistant](/tutorials/build-a-chatgpt-style-assistant/), same laptop.
 
-You'll need the `qwen-tutorial` folder, Python 3.11+, and `llama-server` on port 8080. Install the official MCP Python SDK. FastMCP lives on the 1.x line; an unpinned install currently pulls 2.x, which renamed that class:
+You'll need the `syntax-lost` folder, Python 3.11+, and `llama-server` on port 8080. Install the official MCP Python SDK. FastMCP lives on the 1.x line; an unpinned install currently pulls 2.x, which renamed that class:
 
 ```bash
 pip install "mcp[cli]<2"
@@ -78,7 +78,7 @@ After the handshake, the client discovers tools with `tools/list` and runs one w
 
 ## 7. Build the server with FastMCP
 
-FastMCP turns type hints and docstrings into those schemas. Save this as `mcp_server.py` in `qwen-tutorial`. The three tools are Tutorial 2's calculator, clock, and fetch, moved behind `@mcp.tool()`:
+FastMCP turns type hints and docstrings into those schemas. Save this as `mcp_server.py` in `syntax-lost`. The three tools are Tutorial 2's calculator, clock, and fetch, moved behind `@mcp.tool()`:
 
 ```python
 import ast, datetime, operator, urllib.request
@@ -139,7 +139,7 @@ if __name__ == "__main__":
 Open a terminal, turn the environment on, and start the server. Leave this window running:
 
 ```bash
-cd qwen-tutorial
+cd syntax-lost
 source .venv/bin/activate
 pip install "mcp[cli]<2"
 python mcp_server.py
@@ -173,7 +173,7 @@ npx @modelcontextprotocol/inspector --cli http://127.0.0.1:8000/mcp --method too
 The first terminal is busy with `mcp_server.py`. Open a second terminal. A new window does not have the virtual environment turned on, so set that up again, then replace `assistant.py` with the whole file below. Do not edit the old one in place. This program does not start the server. It connects to `http://127.0.0.1:8000/mcp`.
 
 ```bash
-cd qwen-tutorial
+cd syntax-lost
 source .venv/bin/activate
 pip install "mcp[cli]<2"
 ```

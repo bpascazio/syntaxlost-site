@@ -42,7 +42,7 @@ python -c 'import os; k=os.environ["OPENROUTER_API_KEY"]; print(k[:8] + "...")'
 
 The request looks just like the ones you sent to `llama-server`. The path is `/api/v1/chat/completions`, and the key goes in an `Authorization: Bearer …` header. Two more headers, `HTTP-Referer` and `X-OpenRouter-Title`, are optional (older docs call the second one `X-Title`). They tell OpenRouter which app is calling, and we send them so the request looks like it comes from a real app.
 
-Save this as `openrouter_ping.py` in your `qwen-tutorial` folder:
+Save this as `openrouter_ping.py` in your `syntax-lost` folder:
 
 ```python
 import json, os, urllib.error, urllib.request
@@ -254,4 +254,4 @@ You already had an OpenAI-compatible client. A gateway turns it into a menu of b
 
 The same switch works in the [Craftsman · Tutorial 1](/tutorials/coding-agent/) coding agent: change the address, the key, and the model, and the agent loop stays the same. [Craftsman · Tutorial 2](/tutorials/agent-skills/) then teaches that agent skills.
 
-Next: [Craftsman · Tutorial 1](/tutorials/coding-agent/) — build a Python coding agent on the same client. After that, [Craftsman · Tutorial 2](/tutorials/agent-skills/) adds skills, and [Master · Tutorial 1](/tutorials/test-prompts-with-promptfoo/) puts local and cloud models side by side in one pass/fail grid.
+Next: [Craftsman · Tutorial 1](/tutorials/coding-agent/) — build a Python coding agent on the same client. After that, [Craftsman · Tutorial 2](/tutorials/agent-skills/) adds skills, [Master · Tutorial 1](/tutorials/build-a-chatgpt-style-web-app/) turns this assistant into a web chat app, and [Master · Tutorial 4](/tutorials/test-prompts-with-promptfoo/) puts local and cloud models side by side in one pass/fail grid.

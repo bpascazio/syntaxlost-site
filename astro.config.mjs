@@ -7,6 +7,9 @@ import { remarkToolNotes } from './src/lib/remark-tool-notes.ts';
 export default defineConfig({
   site: 'https://syntaxlost.com',
   trailingSlash: 'always',
+  redirects: {
+    '/articles/agent-assisted-coding-in-2026/': '/articles/agent-assisted-coding-in-2027/',
+  },
   integrations: [sitemap()],
   markdown: {
     remarkPlugins: [remarkToolNotes, remarkMermaidBlocks],

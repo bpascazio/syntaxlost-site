@@ -21,7 +21,7 @@ Chatbots seem to remember what you said earlier. The model doesn't: as [Tutorial
 
 ## 2. The chatbot
 
-Save this as `chatbot.py` in your `qwen-tutorial` folder, and run it with `python chatbot.py` in a second terminal while `llama-server` keeps running in the first:
+Save this as `chatbot.py` in your `syntax-lost` folder, and run it with `python chatbot.py` in a second terminal while `llama-server` keeps running in the first:
 
 ```python
 import json, sys, urllib.request

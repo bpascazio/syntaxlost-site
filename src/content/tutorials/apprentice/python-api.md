@@ -7,13 +7,13 @@ order: 5
 
 **TL;DR:** In [Tutorial 4](/tutorials/a-simple-chat/) you typed to the model on your own computer. Now we put it behind a tiny HTTP API in Python, the same idea as OpenAI's: send a prompt over the network, get JSON back. Same model, same laptop, still free. [Tutorial 6](/tutorials/llama-server/) will replace this server with a much faster one.
 
-You'll need the `qwen-tutorial` folder from Tutorial 1, with its virtual environment and the downloaded model.
+You'll need the `syntax-lost` folder from Tutorial 1, with its virtual environment and the downloaded model.
 
 ---
 
 ## 1. A tiny HTTP server in Python
 
-This turns the model into a small API you can call with `curl`, the way a coding agent or an app would talk to it. Save it as `server.py` in your `qwen-tutorial` folder:
+This turns the model into a small API you can call with `curl`, the way a coding agent or an app would talk to it. Save it as `server.py` in your `syntax-lost` folder:
 
 ```python
 import json, torch

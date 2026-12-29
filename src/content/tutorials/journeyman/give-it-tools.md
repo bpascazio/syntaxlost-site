@@ -17,7 +17,7 @@ llama-server -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080
 llama-server -hf bartowski/Qwen_Qwen3.5-4B-GGUF:Q4_K_M --port 8080
 ```
 
-Keep `assistant.py` from Tutorial 1 in your `qwen-tutorial` folder. For this lesson we turn streaming off: a tool request arrives as structured JSON (`tool_calls`), and it is easier to read the whole message at once. Streaming can come back later for the final spoken answer.
+Keep `assistant.py` from Tutorial 1 in your `syntax-lost` folder. For this lesson we turn streaming off: a tool request arrives as structured JSON (`tool_calls`), and it is easier to read the whole message at once. Streaming can come back later for the final spoken answer.
 
 ---
 

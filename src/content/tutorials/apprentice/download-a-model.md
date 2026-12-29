@@ -37,8 +37,8 @@ On a Mac, open [Terminal]{tool:terminal} to type the commands below.
 > *Last updated December 24, 2026, when the current `transformers` was 5.27.1. Version requirements change, so check [pypi.org/project/transformers](https://pypi.org/project/transformers) if this step fails.*
 
 ```bash
-mkdir qwen-tutorial
-cd qwen-tutorial
+mkdir syntax-lost
+cd syntax-lost
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip

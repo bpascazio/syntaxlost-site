@@ -50,7 +50,7 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'master',
     label: 'Master',
     description:
-      'Deep systems — prompt evals, search, reviewers, fine-tuning, and evolving your coding agent into Pi on OpenRouter.',
+      'Deep systems — a web chat app on OpenRouter, evolving your coding agent into Pi, an LLM-as-judge news radar, then prompt evals, search, reviewers, and fine-tuning.',
   },
   {
     id: 'industrial-revolution',
@@ -264,61 +264,17 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'master',
     order: 1,
-    slug: 'test-prompts-with-promptfoo',
-    title: 'Test your prompts and LLM apps with promptfoo',
+    slug: 'build-a-chatgpt-style-web-app',
+    title: 'Build a ChatGPT-style web app',
     description:
-      'Use promptfoo to test prompts and LLM apps against local models — catch brittle prompts and dangerous RAG answers with a pass/fail grid, all on your laptop for free.',
-    href: '/tutorials/test-prompts-with-promptfoo/',
+      'Grow the Journeyman assistant into a web chat app — a familiar chat page, a New chat button, saved chat history, and streaming replies from DeepSeek V4.1 Flash 1214 on OpenRouter.',
+    href: '/tutorials/build-a-chatgpt-style-web-app/',
     status: 'live',
-    meta: ['Master', 'promptfoo', 'Eval'],
+    meta: ['Master', 'Web chat', 'OpenRouter'],
   },
   {
     tier: 'master',
     order: 2,
-    slug: 'search-a-codebase-by-meaning',
-    title: 'Search a codebase by meaning',
-    description:
-      'Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.',
-    href: '/tutorials/search-a-codebase-by-meaning/',
-    status: 'live',
-    meta: ['Master', 'Embeddings', 'RAG'],
-  },
-  {
-    tier: 'master',
-    order: 3,
-    slug: 'structured-outputs-and-guaranteed-json',
-    title: 'Structured outputs and guaranteed JSON',
-    description:
-      'Make a model reply in valid JSON every single time, instead of hoping it follows your formatting instructions.',
-    href: '/tutorials/structured-outputs-and-guaranteed-json/',
-    status: 'coming-soon',
-    meta: ['Master', 'JSON', 'Grammar'],
-  },
-  {
-    tier: 'master',
-    order: 4,
-    slug: 'build-an-ai-code-reviewer',
-    title: 'How to build an AI code reviewer',
-    description:
-      'Build an AI code reviewer for merge requests: trigger, context builder, structured reviewer model, validator, and publisher — tested on a real buggy change with two local models.',
-    href: '/tutorials/build-an-ai-code-reviewer/',
-    status: 'live',
-    meta: ['Master', 'Code review', 'CI'],
-  },
-  {
-    tier: 'master',
-    order: 5,
-    slug: 'teach-a-model-a-book',
-    title: 'Teach a model a book: fine-tune Qwen on Paradise Lost',
-    description:
-      'Download Paradise Lost, measure what Qwen2.5-0.5B already “knows,” then teach it with LoRA — first continued pretraining on the poem, then a small Q&A fine-tune — and compare before and after.',
-    href: '/tutorials/teach-a-model-a-book/',
-    status: 'live',
-    meta: ['Master', 'Fine-tuning', 'LoRA'],
-  },
-  {
-    tier: 'master',
-    order: 6,
     slug: 'evolve-your-agent-into-pi',
     title: 'Evolve your coding agent into Pi on OpenRouter',
     description:
@@ -329,7 +285,73 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
+    order: 3,
+    slug: 'ai-news-radar-with-horizon',
+    title: 'Build an AI news radar: LLM-as-judge with Horizon',
+    description:
+      'Write a small LLM judge that ranks Hacker News against a Markdown list of your interests, learn to judge the judge, then run Horizon — a self-hosted AI news radar — on DeepSeek or your own llama-server.',
+    href: '/tutorials/ai-news-radar-with-horizon/',
+    status: 'live',
+    meta: ['Master', 'LLM-as-judge', 'Horizon'],
+  },
+  {
+    tier: 'master',
+    order: 4,
+    slug: 'test-prompts-with-promptfoo',
+    title: 'Test your prompts and LLM apps with promptfoo',
+    description:
+      'Use promptfoo to test prompts and LLM apps against local models — catch brittle prompts and dangerous RAG answers with a pass/fail grid, all on your laptop for free.',
+    href: '/tutorials/test-prompts-with-promptfoo/',
+    status: 'live',
+    meta: ['Master', 'promptfoo', 'Eval'],
+  },
+  {
+    tier: 'master',
+    order: 5,
+    slug: 'search-a-codebase-by-meaning',
+    title: 'Search a codebase by meaning',
+    description:
+      'Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.',
+    href: '/tutorials/search-a-codebase-by-meaning/',
+    status: 'live',
+    meta: ['Master', 'Embeddings', 'RAG'],
+  },
+  {
+    tier: 'master',
+    order: 6,
+    slug: 'structured-outputs-and-guaranteed-json',
+    title: 'Structured outputs and guaranteed JSON',
+    description:
+      'Make a model reply in valid JSON every single time, instead of hoping it follows your formatting instructions.',
+    href: '/tutorials/structured-outputs-and-guaranteed-json/',
+    status: 'coming-soon',
+    meta: ['Master', 'JSON', 'Grammar'],
+  },
+  {
+    tier: 'master',
     order: 7,
+    slug: 'build-an-ai-code-reviewer',
+    title: 'How to build an AI code reviewer',
+    description:
+      'Build an AI code reviewer for merge requests: trigger, context builder, structured reviewer model, validator, and publisher — tested on a real buggy change with two local models.',
+    href: '/tutorials/build-an-ai-code-reviewer/',
+    status: 'live',
+    meta: ['Master', 'Code review', 'CI'],
+  },
+  {
+    tier: 'master',
+    order: 8,
+    slug: 'teach-a-model-a-book',
+    title: 'Teach a model a book: fine-tune Qwen on Paradise Lost',
+    description:
+      'Download Paradise Lost, measure what Qwen2.5-0.5B already “knows,” then teach it with LoRA — first continued pretraining on the poem, then a small Q&A fine-tune — and compare before and after.',
+    href: '/tutorials/teach-a-model-a-book/',
+    status: 'live',
+    meta: ['Master', 'Fine-tuning', 'LoRA'],
+  },
+  {
+    tier: 'master',
+    order: 9,
     slug: 'tracing-agents-and-real-world-coding-tests',
     title: 'Tracing agents and real-world coding tests',
     description:

@@ -78,6 +78,8 @@ const pages = [
   'tutorials/build-an-ai-code-reviewer/index.html',
   'tutorials/teach-a-model-a-book/index.html',
   'tutorials/evolve-your-agent-into-pi/index.html',
+  'tutorials/build-a-chatgpt-style-web-app/index.html',
+  'tutorials/ai-news-radar-with-horizon/index.html',
   'tutorials/test-prompts-with-promptfoo/index.html',
   'first-principles/index.html',
   'about/index.html',
@@ -181,6 +183,10 @@ if (!home.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')) fai
 if (!home.includes('/tutorials/teach-a-model-a-book/')) fail('home missing Master teach-a-book link');
 if (!home.includes('Evolve your coding agent into Pi on OpenRouter')) fail('home missing Master Pi tutorial');
 if (!home.includes('/tutorials/evolve-your-agent-into-pi/')) fail('home missing Master Pi tutorial link');
+if (!home.includes('Build a ChatGPT-style web app')) fail('home missing Master web chat tutorial');
+if (!home.includes('/tutorials/build-a-chatgpt-style-web-app/')) fail('home missing Master web chat tutorial link');
+if (!home.includes('Build an AI news radar: LLM-as-judge with Horizon')) fail('home missing Master Horizon tutorial');
+if (!home.includes('/tutorials/ai-news-radar-with-horizon/')) fail('home missing Master Horizon tutorial link');
 if (!home.includes('Structured outputs and guaranteed JSON')) fail('home missing Master structured JSON');
 if (!home.includes('Reasoning models and thinking time')) fail('home missing Craftsman reasoning');
 if (!home.includes('Managing context and prompt caching')) fail('home missing Craftsman context');
@@ -197,8 +203,8 @@ if (home.includes('/tutorials/structured-outputs-and-guaranteed-json/')) {
 if (home.includes('/tutorials/sandboxing-agents-safely/')) {
   fail('home should not link coming-soon Industrial Revolution Tutorial 1');
 }
-if (!home.includes('Agent-Assisted Coding in 2026')) fail('home missing agent-coding-2026 post');
-if (!home.includes('/articles/agent-assisted-coding-in-2026/')) fail('home missing agent-coding-2026 post link');
+if (!home.includes('Agent-Assisted Coding in 2027')) fail('home missing agent-coding-2027 post');
+if (!home.includes('/articles/agent-assisted-coding-in-2027/')) fail('home missing agent-coding-2027 post link');
 if (!home.includes('AI Is Convergence')) fail('home missing AI is convergence post');
 if (!home.includes('/articles/ai-is-convergence/')) fail('home missing AI is convergence post link');
 if (!home.includes("When AI Can&#39;t Open the App")) fail('home missing native apps post');
@@ -317,7 +323,7 @@ if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
 
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
-if (!feed.includes('Agent-Assisted Coding in 2026')) fail('RSS missing agent-coding-2026 post');
+if (!feed.includes('Agent-Assisted Coding in 2027')) fail('RSS missing agent-coding-2027 post');
 if (!feed.includes('AI Is Convergence')) fail('RSS missing AI is convergence post');
 if (!feed.includes("When AI Can&apos;t Open the App") && !feed.includes("When AI Can't Open the App")) {
   fail('RSS missing native apps post');
@@ -329,7 +335,7 @@ if (!feed.includes('<rss')) fail('RSS is not a feed');
 
 /* —— Articles index: posts present; lede flexible —— */
 assertNonEmpty('articles index lede', elementText(articles, 'p', 'lede'));
-if (!articles.includes('Agent-Assisted Coding in 2026')) fail('articles index missing agent-coding-2026 post');
+if (!articles.includes('Agent-Assisted Coding in 2027')) fail('articles index missing agent-coding-2027 post');
 if (!articles.includes('AI Is Convergence')) fail('articles index missing AI is convergence post');
 if (!articles.includes("When AI Can&#39;t Open the App")) fail('articles index missing native apps post');
 if (!articles.includes('The AI Factory Engineer')) fail('articles index missing AI factory engineer post');
@@ -338,7 +344,7 @@ if (!articles.includes('Harness or Runtime?')) fail('articles index missing harn
 if (!articles.includes('Anything Goes in AI')) fail('articles index missing Anything Goes in AI');
 if (!articles.includes('Why Did I Create Syntax Lost?')) fail('articles index missing welcome post');
 {
-  const agentCodingAt = articles.indexOf('Agent-Assisted Coding in 2026');
+  const agentCodingAt = articles.indexOf('Agent-Assisted Coding in 2027');
   const convergenceAt = articles.indexOf('AI Is Convergence');
   const nativeAppsAt = articles.indexOf("When AI Can&#39;t Open the App");
   const factoryAt = articles.indexOf('The AI Factory Engineer');
@@ -427,41 +433,45 @@ if (!fs.existsSync(path.join(dist, 'images/ai-native-apps-woodcut.jpg'))) {
   if (!sitemap.includes('https://syntaxlost.com/articles/when-ai-cant-open-the-app/')) {
     fail('sitemap missing native apps post');
   }
-  if (!sitemap.includes('https://syntaxlost.com/articles/agent-assisted-coding-in-2026/')) {
-    fail('sitemap missing agent-coding-2026 post');
+  if (!sitemap.includes('https://syntaxlost.com/articles/agent-assisted-coding-in-2027/')) {
+    fail('sitemap missing agent-coding-2027 post');
   }
 }
-const agentCodingPost = read('articles/agent-assisted-coding-in-2026/index.html');
-if (!agentCodingPost.includes('agent-coding-2026-woodcut.jpg')) fail('agent-coding-2026 post missing woodcut');
+const agentCodingPost = read('articles/agent-assisted-coding-in-2027/index.html');
+if (!agentCodingPost.includes('agent-coding-2027-woodcut.jpg')) fail('agent-coding-2027 post missing woodcut');
 if (
   !agentCodingPost.includes("craftsman's workbench") &&
   !agentCodingPost.includes('craftsman&#39;s workbench') &&
   !agentCodingPost.includes('craftsman&#x27;s workbench')
 ) {
-  fail('agent-coding-2026 post missing woodcut alt');
+  fail('agent-coding-2027 post missing woodcut alt');
 }
 if (!agentCodingPost.includes('https://arxiv.org/abs/2612.05657')) {
-  fail('agent-coding-2026 post missing HarnessTax arXiv link');
+  fail('agent-coding-2027 post missing HarnessTax arXiv link');
 }
-if (!agentCodingPost.includes('1.88T')) fail('agent-coding-2026 post missing Pi OpenRouter token figure');
-if (!agentCodingPost.includes('2.27T')) fail('agent-coding-2026 post missing Hermes OpenRouter token figure');
+if (!agentCodingPost.includes('1.88T')) fail('agent-coding-2027 post missing Pi OpenRouter token figure');
+if (!agentCodingPost.includes('2.27T')) fail('agent-coding-2027 post missing Hermes OpenRouter token figure');
 if (!agentCodingPost.includes('@earendil-works/pi-coding-agent')) {
-  fail('agent-coding-2026 post missing Pi npm package');
+  fail('agent-coding-2027 post missing Pi npm package');
 }
 if (!agentCodingPost.includes('anthropic/claude-sonnet-5.6')) {
-  fail('agent-coding-2026 post missing Claude Sonnet slug');
+  fail('agent-coding-2027 post missing Claude Sonnet slug');
 }
 if (!agentCodingPost.includes('deepseek/deepseek-v4.1-flash-1214')) {
-  fail('agent-coding-2026 post missing DeepSeek slug');
+  fail('agent-coding-2027 post missing DeepSeek slug');
 }
 if (!agentCodingPost.includes('/tutorials/evolve-your-agent-into-pi/')) {
-  fail('agent-coding-2026 post missing Pi Master tutorial link');
+  fail('agent-coding-2027 post missing Pi Master tutorial link');
 }
 if (!agentCodingPost.includes('/tutorials/openrouter/')) {
-  fail('agent-coding-2026 post missing OpenRouter tutorial link');
+  fail('agent-coding-2027 post missing OpenRouter tutorial link');
 }
-if (!fs.existsSync(path.join(dist, 'images/agent-coding-2026-woodcut.jpg'))) {
-  fail('missing agent-coding-2026-woodcut.jpg');
+if (!fs.existsSync(path.join(dist, 'images/agent-coding-2027-woodcut.jpg'))) {
+  fail('missing agent-coding-2027-woodcut.jpg');
+}
+if (!agentCodingPost.includes('class="woodcut-small"')) fail('agent-coding-2027 post woodcut should use the small size');
+if (!read('articles/agent-assisted-coding-in-2026/index.html').includes('/articles/agent-assisted-coding-in-2027/')) {
+  fail('old agent-coding-2026 URL should redirect to the 2027 post');
 }
 
 /* —— Tutorials index: tiers/titles; intro lede flexible —— */
@@ -547,6 +557,8 @@ if (tutorials.includes('Craftsman · Cloud gateway')) {
 if (!tutorials.includes('Master · Code review')) fail('tutorials index missing Master code-review badge');
 if (!tutorials.includes('Master · Fine-tuning')) fail('tutorials index missing Master fine-tuning badge');
 if (!tutorials.includes('Master · Pi · OpenRouter')) fail('tutorials index missing Master Pi badge');
+if (!tutorials.includes('Master · Web chat · OpenRouter')) fail('tutorials index missing Master web chat badge');
+if (!tutorials.includes('Master · LLM-as-judge · Horizon')) fail('tutorials index missing Master Horizon badge');
 if (!tutorials.includes('Craftsman · Diffs · LSP')) fail('tutorials index missing Craftsman smarter-editing badge');
 if (!tutorials.includes('Master · Tracing · Benchmarks')) {
   fail('tutorials index missing Master tracing badge');
@@ -590,20 +602,24 @@ if (tutorials.includes('>Preview<') || tutorials.includes('>Preview</a>')) {
   const reviewAt = tutorials.indexOf('How to build an AI code reviewer');
   const bookAt = tutorials.indexOf('Teach a model a book: fine-tune Qwen on Paradise Lost');
   const piAt = tutorials.indexOf('Evolve your coding agent into Pi on OpenRouter');
+  const webChatAt = tutorials.indexOf('Build a ChatGPT-style web app');
+  const radarAt = tutorials.indexOf('Build an AI news radar: LLM-as-judge with Horizon');
   const traceAt = tutorials.indexOf('Tracing agents and real-world coding tests');
   if (
     !(
-      promptAt > editAt &&
+      webChatAt > editAt &&
+      piAt > webChatAt &&
+      radarAt > piAt &&
+      promptAt > radarAt &&
       searchAt > promptAt &&
       jsonAt > searchAt &&
       reviewAt > jsonAt &&
       bookAt > reviewAt &&
-      piAt > bookAt &&
-      traceAt > piAt
+      traceAt > bookAt
     )
   ) {
     fail(
-      'tutorials index Master order should be promptfoo, search, structured JSON, reviewer, teach-a-book, Pi, then tracing',
+      'tutorials index Master order should be web chat, Pi, Horizon, promptfoo, search, structured JSON, reviewer, teach-a-book, then tracing',
     );
   }
   if (!(agentAt < reviewAt)) {
@@ -694,8 +710,11 @@ if (!tutorial6.includes('/tutorials/coding-agent/')) {
 if (!tutorial6.includes('Craftsman · Tutorial 1')) {
   fail('Journeyman Tutorial 5 should reference the coding agent as Craftsman Tutorial 1');
 }
-if (!tutorial6.includes('Master · Tutorial 1')) {
-  fail('Journeyman Tutorial 5 should call promptfoo Master Tutorial 1');
+if (!tutorial6.includes('Master · Tutorial 1') || !tutorial6.includes('/tutorials/build-a-chatgpt-style-web-app/')) {
+  fail('Journeyman Tutorial 5 should point at the web chat as Master Tutorial 1');
+}
+if (!tutorial6.includes('Master · Tutorial 4')) {
+  fail('Journeyman Tutorial 5 should call promptfoo Master Tutorial 4');
 }
 if (!tutorial6.includes('essay-copy.js')) fail('Journeyman Tutorial 5 missing copy script');
 if (!tutorial.includes('Craftsman · 1')) fail('coding-agent page missing Craftsman Tutorial 1 label');
@@ -716,7 +735,7 @@ if (!skillsLesson.includes('https://agentskills.io/specification')) fail('skills
 if (!skillsLesson.includes('activate_skill')) fail('skills lesson missing activate_skill');
 if (!skillsLesson.includes('.agents/skills/')) fail('skills lesson missing the skills folder');
 if (!skillsLesson.includes('/tutorials/coding-agent/')) fail('skills lesson missing the coding-agent link');
-if (!skillsLesson.includes('/tutorials/test-prompts-with-promptfoo/')) {
+if (!skillsLesson.includes('/tutorials/build-a-chatgpt-style-web-app/')) {
   fail('skills lesson missing Master Tutorial 1 Next link');
 }
 if (!skillsLesson.includes('essay-copy.js')) fail('skills lesson missing copy script');
@@ -817,7 +836,7 @@ if (!journeyman4.includes('essay-copy.js')) fail('Journeyman Tutorial 4 missing 
 if (!journeyman4.includes('essay-callout')) fail('Journeyman Tutorial 4 missing callout markup');
 
 const craftsman2 = read('tutorials/test-prompts-with-promptfoo/index.html');
-if (!craftsman2.includes('Master · 1')) fail('Master Tutorial 1 missing tier badge');
+if (!craftsman2.includes('Master · 4')) fail('Master Tutorial 4 missing tier badge');
 if (!craftsman2.includes('Test your prompts and LLM apps with promptfoo')) {
   fail('Craftsman Tutorial 2 missing title');
 }
@@ -828,8 +847,8 @@ if (!craftsman2.includes('/tutorials/llama-server/')) fail('Craftsman Tutorial 2
 if (!craftsman2.includes('/tutorials/search-a-codebase-by-meaning/')) {
   fail('Craftsman Tutorial 2 missing Craftsman Tutorial 3 link');
 }
-if (!craftsman2.includes('Master Tutorial 2')) {
-  fail('Master Tutorial 1 should call search Master Tutorial 2');
+if (!craftsman2.includes('Master Tutorial 5')) {
+  fail('Master Tutorial 4 should call search Master Tutorial 5');
 }
 if (!craftsman2.includes('/tutorials/download-a-model/')) {
   fail('Craftsman Tutorial 2 missing Apprentice Tutorial 1 link');
@@ -852,7 +871,7 @@ if (!craftsman2.includes('promptfoo')) fail('Craftsman Tutorial 2 missing prompt
 if (!craftsman2.includes('tracebacks.yaml')) fail('Craftsman Tutorial 2 missing tracebacks.yaml');
 
 const craftsman3 = read('tutorials/search-a-codebase-by-meaning/index.html');
-if (!craftsman3.includes('Master · 2')) fail('Master Tutorial 2 missing tier badge');
+if (!craftsman3.includes('Master · 5')) fail('Master Tutorial 5 missing tier badge');
 if (!craftsman3.includes('Search a codebase by meaning')) fail('Craftsman Tutorial 3 missing title');
 if (craftsman3.includes('DRAFT for Bob')) fail('Craftsman Tutorial 3 still has draft comment');
 if (craftsman3.includes('[[')) fail('Craftsman Tutorial 3 still has raw wiki-links');
@@ -884,7 +903,7 @@ if (!craftsman3.includes('qdrant-client')) fail('Craftsman Tutorial 3 missing qd
 if (!craftsman3.includes('1_800_000')) fail('Craftsman Tutorial 3 missing Mac-verified 7B output');
 
 const master1 = read('tutorials/build-an-ai-code-reviewer/index.html');
-if (!master1.includes('Master · 4')) fail('Master Tutorial 4 missing tier badge');
+if (!master1.includes('Master · 7')) fail('Master Tutorial 7 missing tier badge');
 if (!master1.includes('How to build an AI code reviewer')) fail('Master Tutorial 1 missing title');
 if (master1.includes('[[')) fail('Master Tutorial 1 still has raw wiki-links');
 if (master1.includes('Deep Dive: How to build an AI code reviewer')) {
@@ -903,15 +922,15 @@ if (!master1.includes('response_format')) fail('Master Tutorial 1 missing struct
 if (!master1.includes('/tutorials/teach-a-model-a-book/')) {
   fail('Master Tutorial 1 missing Master Tutorial 2 Next link');
 }
-if (!master1.includes('Master · Tutorial 5')) {
-  fail('Master Tutorial 4 should point Next at Master Tutorial 5');
+if (!master1.includes('Master · Tutorial 8')) {
+  fail('Master Tutorial 7 should point Next at Master Tutorial 8');
 }
 if (!master1.includes('/tutorials/test-prompts-with-promptfoo/')) {
   fail('Master Tutorial 1 missing Craftsman promptfoo cross-link');
 }
 
 const master2 = read('tutorials/teach-a-model-a-book/index.html');
-if (!master2.includes('Master · 5')) fail('Master Tutorial 5 missing tier badge');
+if (!master2.includes('Master · 8')) fail('Master Tutorial 8 missing tier badge');
 if (!master2.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')) {
   fail('Master Tutorial 2 missing title');
 }
@@ -940,12 +959,64 @@ if (!master2.includes('train_sft.py')) fail('Master Tutorial 2 missing train_sft
 if (!master2.includes('/tutorials/evolve-your-agent-into-pi/')) {
   fail('Master teach-a-book missing Pi Next link');
 }
-if (!master2.includes('Master · 6')) {
-  fail('Master teach-a-book should point Next at Master · 6');
+if (!master2.includes('Master · 2')) {
+  fail('Master teach-a-book should point at Pi as Master · 2');
 }
 
+const masterWebChat = read('tutorials/build-a-chatgpt-style-web-app/index.html');
+if (!masterWebChat.includes('Master · 1')) fail('Master web chat tutorial missing tier badge');
+if (!masterWebChat.includes('Build a ChatGPT-style web app')) fail('Master web chat tutorial missing title');
+if (!masterWebChat.includes('deepseek/deepseek-v4.1-flash-1214')) {
+  fail('Master web chat tutorial missing DeepSeek model id');
+}
+if (!masterWebChat.includes('chat_server.py')) fail('Master web chat tutorial missing chat_server.py');
+if (!masterWebChat.includes('getReader')) fail('Master web chat tutorial missing streaming reader');
+if (!masterWebChat.includes('ThreadingHTTPServer')) fail('Master web chat tutorial missing ThreadingHTTPServer');
+if (!masterWebChat.includes('/tutorials/build-a-chatgpt-style-assistant/')) {
+  fail('Master web chat tutorial missing Journeyman Tutorial 1 link');
+}
+if (!masterWebChat.includes('/tutorials/openrouter/')) fail('Master web chat tutorial missing OpenRouter link');
+if (!masterWebChat.includes('https://openrouter.ai/rankings')) {
+  fail('Master web chat tutorial missing OpenRouter rankings link');
+}
+if (!masterWebChat.includes('/tutorials/evolve-your-agent-into-pi/') || !masterWebChat.includes('Master · Tutorial 2')) {
+  fail('Master web chat tutorial should point Next at Pi as Master Tutorial 2');
+}
+if (!masterWebChat.includes('essay-callout')) fail('Master web chat tutorial missing callout markup');
+if (!masterWebChat.includes('essay-copy.js')) fail('Master web chat tutorial missing copy script');
+
+const masterRadar = read('tutorials/ai-news-radar-with-horizon/index.html');
+if (!masterRadar.includes('Master · 3')) fail('Master Horizon tutorial missing tier badge');
+if (!masterRadar.includes('Build an AI news radar: LLM-as-judge with Horizon')) {
+  fail('Master Horizon tutorial missing title');
+}
+if (!masterRadar.includes('judge.py') || !masterRadar.includes('interests.md')) {
+  fail('Master Horizon tutorial missing judge.py and interests.md');
+}
+if (!masterRadar.includes('hacker-news.firebaseio.com')) fail('Master Horizon tutorial missing Hacker News API');
+if (!masterRadar.includes('https://github.com/Thysrael/Horizon')) fail('Master Horizon tutorial missing Horizon repo link');
+if (!masterRadar.includes('v2.1.0')) fail('Master Horizon tutorial missing pinned Horizon version');
+if (!masterRadar.includes('deepseek/deepseek-v4.1-flash-1214')) {
+  fail('Master Horizon tutorial missing DeepSeek model id');
+}
+if (!masterRadar.includes('analysis.md') || !masterRadar.includes('enrichment.md') || !masterRadar.includes('match.md')) {
+  fail('Master Horizon tutorial missing profile files');
+}
+if (!masterRadar.includes('horizon-mcp')) fail('Master Horizon tutorial missing MCP server');
+if (!masterRadar.includes('Thysrael/Horizon</span>') || !masterRadar.includes('--skill')) {
+  fail('Master Horizon tutorial missing skill install');
+}
+if (!masterRadar.includes('/tutorials/build-an-mcp-server/')) fail('Master Horizon tutorial missing Journeyman MCP link');
+if (!masterRadar.includes('/tutorials/agent-skills/')) fail('Master Horizon tutorial missing Craftsman skills link');
+if (!masterRadar.includes('/tutorials/test-prompts-with-promptfoo/') || !masterRadar.includes('Master · Tutorial 4')) {
+  fail('Master Horizon tutorial should point Next at promptfoo as Master Tutorial 4');
+}
+if (!masterRadar.includes('<table')) fail('Master Horizon tutorial missing judge tables');
+if (!masterRadar.includes('essay-callout')) fail('Master Horizon tutorial missing callout markup');
+if (!masterRadar.includes('essay-copy.js')) fail('Master Horizon tutorial missing copy script');
+
 const masterPi = read('tutorials/evolve-your-agent-into-pi/index.html');
-if (!masterPi.includes('Master · 6')) fail('Master Pi tutorial missing tier badge');
+if (!masterPi.includes('Master · 2')) fail('Master Pi tutorial missing tier badge');
 if (!masterPi.includes('Evolve your coding agent into Pi on OpenRouter')) {
   fail('Master Pi tutorial missing title');
 }
@@ -968,6 +1039,9 @@ if (!masterPi.includes('--no-session') || !masterPi.includes(' -p')) {
 if (!masterPi.includes('AGENTS.md')) fail('Master Pi tutorial missing AGENTS.md');
 if (!masterPi.includes('/tutorials/coding-agent/')) {
   fail('Master Pi tutorial missing Craftsman coding-agent link');
+}
+if (!masterPi.includes('/tutorials/ai-news-radar-with-horizon/') || !masterPi.includes('Master · Tutorial 3')) {
+  fail('Master Pi tutorial should point Next at Horizon as Master Tutorial 3');
 }
 if (!masterPi.includes('/tutorials/openrouter/')) {
   fail('Master Pi tutorial missing Journeyman OpenRouter link');
@@ -1067,11 +1141,14 @@ for (const page of [
   'tutorials/build-an-ai-code-reviewer/index.html',
   'tutorials/teach-a-model-a-book/index.html',
   'tutorials/evolve-your-agent-into-pi/index.html',
+  'tutorials/build-a-chatgpt-style-web-app/index.html',
+  'tutorials/ai-news-radar-with-horizon/index.html',
   'tutorials/test-prompts-with-promptfoo/index.html',
   'first-principles/index.html',
   'about/index.html',
 ]) {
   const html = read(page);
+  if (html.includes('qwen-tutorial')) fail(`${page} still names the old qwen-tutorial folder`);
   for (const href of [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1])) {
     if (href.startsWith('#') && href.length > 1 && !html.includes(`id="${href.slice(1)}"`)) {
       fail(`${page} links to missing ${href}`);

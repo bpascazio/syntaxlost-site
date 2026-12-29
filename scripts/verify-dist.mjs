@@ -197,12 +197,12 @@ if (home.includes('/tutorials/structured-outputs-and-guaranteed-json/')) {
 if (home.includes('/tutorials/sandboxing-agents-safely/')) {
   fail('home should not link coming-soon Industrial Revolution Tutorial 1');
 }
+if (!home.includes('Agent-Assisted Coding in 2026')) fail('home missing agent-coding-2026 post');
+if (!home.includes('/articles/agent-assisted-coding-in-2026/')) fail('home missing agent-coding-2026 post link');
 if (!home.includes('AI Is Convergence')) fail('home missing AI is convergence post');
 if (!home.includes('/articles/ai-is-convergence/')) fail('home missing AI is convergence post link');
 if (!home.includes("When AI Can&#39;t Open the App")) fail('home missing native apps post');
 if (!home.includes('/articles/when-ai-cant-open-the-app/')) fail('home missing native apps post link');
-if (!home.includes('The AI Factory Engineer')) fail('home missing AI factory engineer post');
-if (!home.includes('/articles/ai-factory-engineer/')) fail('home missing AI factory engineer post link');
 if (!home.includes('>Thesis</a>')) fail('home missing Thesis hero button');
 if (!home.includes('href="/about/"')) fail('home missing About hero/footer link');
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
@@ -317,6 +317,7 @@ if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
 
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
+if (!feed.includes('Agent-Assisted Coding in 2026')) fail('RSS missing agent-coding-2026 post');
 if (!feed.includes('AI Is Convergence')) fail('RSS missing AI is convergence post');
 if (!feed.includes("When AI Can&apos;t Open the App") && !feed.includes("When AI Can't Open the App")) {
   fail('RSS missing native apps post');
@@ -328,6 +329,7 @@ if (!feed.includes('<rss')) fail('RSS is not a feed');
 
 /* —— Articles index: posts present; lede flexible —— */
 assertNonEmpty('articles index lede', elementText(articles, 'p', 'lede'));
+if (!articles.includes('Agent-Assisted Coding in 2026')) fail('articles index missing agent-coding-2026 post');
 if (!articles.includes('AI Is Convergence')) fail('articles index missing AI is convergence post');
 if (!articles.includes("When AI Can&#39;t Open the App")) fail('articles index missing native apps post');
 if (!articles.includes('The AI Factory Engineer')) fail('articles index missing AI factory engineer post');
@@ -336,19 +338,23 @@ if (!articles.includes('Harness or Runtime?')) fail('articles index missing harn
 if (!articles.includes('Anything Goes in AI')) fail('articles index missing Anything Goes in AI');
 if (!articles.includes('Why Did I Create Syntax Lost?')) fail('articles index missing welcome post');
 {
+  const agentCodingAt = articles.indexOf('Agent-Assisted Coding in 2026');
   const convergenceAt = articles.indexOf('AI Is Convergence');
   const nativeAppsAt = articles.indexOf("When AI Can&#39;t Open the App");
   const factoryAt = articles.indexOf('The AI Factory Engineer');
   const engineersAt = articles.indexOf('Are We All AI Engineers Now?');
   const harnessAt = articles.indexOf('Harness or Runtime?');
+  if (agentCodingAt < 0) {
+    fail('articles index missing Dec 29 agent-coding post for ordering check');
+  }
   if (convergenceAt < 0 || nativeAppsAt < 0) {
     fail('articles index missing Dec 28 posts for ordering check');
   }
   if (factoryAt < 0 || engineersAt < 0 || harnessAt < 0) {
     fail('articles index missing same-day Dec 27 posts');
   }
-  if (!(convergenceAt < nativeAppsAt && nativeAppsAt < factoryAt)) {
-    fail('articles index should list convergence, then native apps, then Dec 27 posts');
+  if (!(agentCodingAt < convergenceAt && convergenceAt < nativeAppsAt && nativeAppsAt < factoryAt)) {
+    fail('articles index should list agent-coding, then Dec 28 posts, then Dec 27 posts');
   }
   if (!(factoryAt < engineersAt && engineersAt < harnessAt)) {
     fail('articles index should list factory, then AI engineers, then harness on the same day');
@@ -421,6 +427,41 @@ if (!fs.existsSync(path.join(dist, 'images/ai-native-apps-woodcut.jpg'))) {
   if (!sitemap.includes('https://syntaxlost.com/articles/when-ai-cant-open-the-app/')) {
     fail('sitemap missing native apps post');
   }
+  if (!sitemap.includes('https://syntaxlost.com/articles/agent-assisted-coding-in-2026/')) {
+    fail('sitemap missing agent-coding-2026 post');
+  }
+}
+const agentCodingPost = read('articles/agent-assisted-coding-in-2026/index.html');
+if (!agentCodingPost.includes('agent-coding-2026-woodcut.jpg')) fail('agent-coding-2026 post missing woodcut');
+if (
+  !agentCodingPost.includes("craftsman's workbench") &&
+  !agentCodingPost.includes('craftsman&#39;s workbench') &&
+  !agentCodingPost.includes('craftsman&#x27;s workbench')
+) {
+  fail('agent-coding-2026 post missing woodcut alt');
+}
+if (!agentCodingPost.includes('https://arxiv.org/abs/2612.05657')) {
+  fail('agent-coding-2026 post missing HarnessTax arXiv link');
+}
+if (!agentCodingPost.includes('1.88T')) fail('agent-coding-2026 post missing Pi OpenRouter token figure');
+if (!agentCodingPost.includes('2.27T')) fail('agent-coding-2026 post missing Hermes OpenRouter token figure');
+if (!agentCodingPost.includes('@earendil-works/pi-coding-agent')) {
+  fail('agent-coding-2026 post missing Pi npm package');
+}
+if (!agentCodingPost.includes('anthropic/claude-sonnet-5.6')) {
+  fail('agent-coding-2026 post missing Claude Sonnet slug');
+}
+if (!agentCodingPost.includes('deepseek/deepseek-v4.1-flash-1214')) {
+  fail('agent-coding-2026 post missing DeepSeek slug');
+}
+if (!agentCodingPost.includes('/tutorials/evolve-your-agent-into-pi/')) {
+  fail('agent-coding-2026 post missing Pi Master tutorial link');
+}
+if (!agentCodingPost.includes('/tutorials/openrouter/')) {
+  fail('agent-coding-2026 post missing OpenRouter tutorial link');
+}
+if (!fs.existsSync(path.join(dist, 'images/agent-coding-2026-woodcut.jpg'))) {
+  fail('missing agent-coding-2026-woodcut.jpg');
 }
 
 /* —— Tutorials index: tiers/titles; intro lede flexible —— */

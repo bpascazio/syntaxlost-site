@@ -44,7 +44,7 @@ export const tutorialTiers: TutorialTier[] = [
   {
     id: 'craftsman',
     label: 'Craftsman',
-    description: 'Advanced craft — a coding agent, then reasoning, context, and sharper code edits.',
+    description: 'Advanced craft — a coding agent, skills, then reasoning, context, and sharper code edits.',
   },
   {
     id: 'master',
@@ -220,6 +220,17 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'craftsman',
     order: 2,
+    slug: 'agent-skills',
+    title: 'Give the coding agent skills',
+    description:
+      'Add Agent Skills to the Python coding agent: a SKILL.md folder, a short catalog in the prompt, and the full instructions only when a task needs them.',
+    href: '/tutorials/agent-skills/',
+    status: 'live',
+    meta: ['Craftsman', 'Skills', 'Python'],
+  },
+  {
+    tier: 'craftsman',
+    order: 3,
     slug: 'reasoning-models-and-thinking-time',
     title: 'Reasoning models and thinking time',
     description:
@@ -230,7 +241,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'craftsman',
-    order: 3,
+    order: 4,
     slug: 'managing-context-and-prompt-caching',
     title: 'Managing context and prompt caching',
     description:
@@ -241,7 +252,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'craftsman',
-    order: 4,
+    order: 5,
     slug: 'smarter-code-editing-and-navigation',
     title: 'Smarter code editing and navigation',
     description:

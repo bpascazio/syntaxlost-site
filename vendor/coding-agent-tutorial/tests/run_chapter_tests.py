@@ -27,6 +27,7 @@ def run(script, stdin, handler, extra_env=None, cwd=None):
     srv = FakeServer(handler)
     cwd = cwd or tempfile.mkdtemp(prefix="agent-test-")
     env = {**os.environ, "OPENAI_API_KEY": "sk-fake-secret", "OPENAI_BASE_URL": srv.url}
+    env.pop("OPENROUTER_API_KEY", None)
     env.update(extra_env or {})
     p = subprocess.run([PY, str(script)], input=stdin, capture_output=True, text=True,
                        cwd=cwd, env=env, timeout=120)
@@ -62,7 +63,7 @@ HELLO = 'print("Hello, world!")\n'
 # ---------------------------------------------------------------- chapter 1
 p, srv, _ = run(CH / "ch01_first_call.py", "", seq(reply("Hi there, new programmer!")))
 check(p.returncode == 0 and "Hi there, new programmer!" in p.stdout, "ch01 prints the model's reply")
-check(srv.requests[0]["model"] == "gpt-4o-mini" and srv.requests[0]["messages"][0]["role"] == "user",
+check(srv.requests[0]["model"] == "local" and srv.requests[0]["messages"][0]["role"] == "user",
       "ch01 sends default model + one user message")
 p, srv, _ = run(CH / "ch01_first_call.py", "", seq(reply("x")), {"OPENAI_MODEL": "gpt-4.1"})
 check(srv.requests[0]["model"] == "gpt-4.1", "ch01 OPENAI_MODEL env var overrides the model")

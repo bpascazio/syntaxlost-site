@@ -24,6 +24,7 @@ def run_source(src, stdin, handler):
     d = Path(tempfile.mkdtemp(prefix="extras-"))
     (d / "a.py").write_text(src)
     env = {**os.environ, "OPENAI_API_KEY": "sk-fake", "OPENAI_BASE_URL": srv.url}
+    env.pop("OPENROUTER_API_KEY", None)
     p = subprocess.run([PY, "a.py"], input=stdin, capture_output=True, text=True, cwd=d, env=env, timeout=120)
     srv.close()
     return p, srv, d
@@ -73,7 +74,10 @@ check(p.returncode == 0 and "Finished writing s.py - streamed in pieces!" in p.s
       and (d / "workspace/s.py").read_text() == "print('streamed')\n", "extras: streaming agent assembles text + fragmented tool calls")
 
 # ---- base_url
-src = AGENT.replace("client = OpenAI()", 'client = OpenAI(base_url=os.environ["MY_BASE"], api_key="anything")')
+src = AGENT.replace(
+    'base_url=os.environ.get("OPENAI_BASE_URL", "http://127.0.0.1:8080/v1")',
+    'base_url=os.environ["MY_BASE"]',
+)
 srv2 = FakeServer(seq(reply("via base_url")))
 d = Path(tempfile.mkdtemp())
 (d / "a.py").write_text(src)

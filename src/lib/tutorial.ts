@@ -119,6 +119,6 @@ export function tutorialFragment(): string {
     if (!html.includes(`id="${id}"`)) throw new Error(`Tutorial section #${id} is missing.`);
   }
   const copies = html.match(/class="copy"/g)?.length ?? 0;
-  if (copies < 85) throw new Error(`Expected at least 85 copy buttons, found ${copies}.`);
+  if (copies < 79) throw new Error(`Expected at least 79 copy buttons, found ${copies}.`);
   return html;
 }

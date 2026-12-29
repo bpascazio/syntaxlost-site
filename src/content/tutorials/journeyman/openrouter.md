@@ -5,42 +5,42 @@ pubDate: 2026-12-28
 order: 5
 ---
 
-**TL;DR:** Everything in Apprentice and Journeyman ran against `http://localhost:8080/v1/chat/completions` ([`llama-server`](/tutorials/llama-server/)). That OpenAI-compatible contract is the point of this lesson. Swap the base URL, add a Bearer API key, pick a model slug — and the same [Python]{tool:python} assistant (including tool calls and MCP) can talk to dozens of cloud models through [OpenRouter](https://openrouter.ai/). Same loop. Different brain.
+**TL;DR:** So far, every lesson has talked to [`llama-server`](/tutorials/llama-server/) on your own laptop, at `http://localhost:8080/v1/chat/completions`. [OpenRouter](https://openrouter.ai/) speaks the same language. Change the address, add an API key, pick a model name, and the same [Python]{tool:python} assistant, tools and MCP included, can talk to dozens of cloud models. Same loop. Different brain.
 
-You'll need the `assistant.py` from the Journeyman path — ideally [Journeyman · Tutorial 2](/tutorials/give-it-tools/) or later, with tools — and a free [OpenRouter](https://openrouter.ai/) account. Keep local `llama-server` around so you can flip back.
+You'll need the `assistant.py` you built on the Journeyman path ([Journeyman · Tutorial 2](/tutorials/give-it-tools/) or later, so it has tools) and a free [OpenRouter](https://openrouter.ai/) account. Keep `llama-server` around too. You'll switch back and forth.
 
 ---
 
-## 1. Why a model gateway (and why now)
+## 1. Why use a model gateway
 
-The small local Qwen is honest teaching gear: you can open the weights, watch tokens, and pay nothing. It also hits limits. Long contexts get expensive in time. Multi-tool calls get flaky. Reasoning that a frontier model handles in one pass can take several retries on a 0.5B.
+The small local Qwen is a great teacher. You can open its weights, watch every token, and it costs nothing. It also has limits. Long conversations get slow, tool calls go wrong more often, and a question a big cloud model answers in one try can take a small model several.
 
-You could open accounts at OpenAI, Anthropic, Google, DeepSeek, and Alibaba, learn five SDKs, and juggle five bills. Or you use a **model gateway**: one OpenAI-compatible `/v1/chat/completions` endpoint, one API key, a catalog of model slugs, per-request cost in the response, and automatic fallbacks when a provider is down.
+You could sign up with OpenAI, Anthropic, Google, DeepSeek, and Alibaba one by one, learn five SDKs, and pay five bills. A **model gateway** gives you a single door instead: one address, one API key, one list of models, the cost of every request, and an automatic fallback when a provider is down.
 
-[OpenRouter](https://openrouter.ai/) is that gateway for this lesson. It speaks the same chat-completions shape as `llama-server`. Your harness barely changes.
+OpenRouter is that gateway for this lesson. It uses the same chat-completions format as `llama-server`, so your agent harness barely changes.
 
-## 2. Set up an OpenRouter key safely
+## 2. Get a key and keep it safe
 
 1. Create an account at [openrouter.ai](https://openrouter.ai/).
-2. Open **Keys**, create a key, and copy it once.
-3. Set a **low credit limit** in the account spend controls before you experiment — a few dollars is plenty for this tutorial.
-4. Export the key in your [terminal]{tool:terminal}. Do not paste it into `assistant.py`, and do not commit it:
+2. Open **Keys**, create a key, and copy it. You only see it once.
+3. Set a **low credit limit** before you experiment. A few dollars is plenty for this tutorial.
+4. Put the key in your [terminal]{tool:terminal} session, with your real key in place of `sk-or-...`. Keep it out of `assistant.py` and out of git.
 
 ```bash
-export OPENROUTER_API_KEY="sk-or-..."   # your real key; keep it out of git
+export OPENROUTER_API_KEY="sk-or-..."
 ```
 
-Check that the shell sees it (this prints only the first characters):
+Check that the terminal can see it. This prints only the first few characters:
 
 ```bash
 python -c 'import os; k=os.environ["OPENROUTER_API_KEY"]; print(k[:8] + "...")'
 ```
 
-> **Side note: spend caps.** OpenRouter can cap how much a key or account spends. Set that before you leave a loop running. A stuck tool loop against a frontier model is how tutorials turn into surprise bills.
+> **Side note: spend caps.** OpenRouter can cap what a key or a whole account spends. Set a cap before you leave anything running. A tool loop stuck on an expensive model is how a tutorial turns into a surprise bill.
 
-## 3. First call with plain Python
+## 3. Your first cloud call
 
-Hit the same path shape you already know: `/api/v1/chat/completions`. OpenRouter wants `Authorization: Bearer …`. Optional `HTTP-Referer` and `X-OpenRouter-Title` (older docs also accept `X-Title`) identify your app on their site. They are optional for a personal script; we send them so the request looks like a real app.
+The request looks just like the ones you sent to `llama-server`. The path is `/api/v1/chat/completions`, and the key goes in an `Authorization: Bearer …` header. Two more headers, `HTTP-Referer` and `X-OpenRouter-Title`, are optional (older docs call the second one `X-Title`). They tell OpenRouter which app is calling, and we send them so the request looks like it comes from a real app.
 
 Save this as `openrouter_ping.py` in your `qwen-tutorial` folder:
 
@@ -92,11 +92,11 @@ Run it:
 python openrouter_ping.py
 ```
 
-You should see two answers and a `usage` object with prompt/completion token counts. OpenRouter often also returns a cost field on `usage` (or you can look the generation up later). The important part: **only the `model` string changed**. Same URL, same key, same prompt.
+You should see two short answers, each followed by a `usage` block with token counts. OpenRouter often puts the cost in there too. Look at what changed between the two calls: **only the `model` string**. Same address, same key, same prompt.
 
-`google/gemma-4-31b-it:free` shares a free pool. When that pool is busy, OpenRouter answers `HTTP Error 429: Too Many Requests` and the script prints that line, then still calls `qwen/qwen3.5-9b`. Wait a minute and run it again if you want the free model. If the Qwen line is also 429, the limit is on the key, not that one model.
+`google/gemma-4-31b-it:free` shares a free pool with everyone else. When that pool is busy, OpenRouter answers `HTTP Error 429: Too Many Requests`. The script prints that and moves on to `qwen/qwen3.5-9b`. Wait a minute and run it again if you want the free answer. If Qwen gets a 429 as well, the limit is on your key rather than on one model.
 
-Same call with `curl`, if you prefer:
+Prefer `curl`? Here is the same call:
 
 ```bash
 curl https://openrouter.ai/api/v1/chat/completions \
@@ -111,28 +111,30 @@ curl https://openrouter.ai/api/v1/chat/completions \
   }'
 ```
 
-### Models we verified for this lesson
+### Models we tested for this lesson
 
-These slugs were checked live against `https://openrouter.ai/api/v1/models` (December 2026). Prices move; treat the numbers as a snapshot.
+We checked these model names live against `https://openrouter.ai/api/v1/models` in December 2026. Prices change, so treat the numbers as a snapshot.
 
-| Slug | Role in this lesson | Approx. price (prompt / completion) |
+| Model name | What it's for here | Rough price (prompt / completion) |
 |---|---|---|
-| `google/gemma-4-31b-it:free` | Free tier | $0 / $0 |
+| `google/gemma-4-31b-it:free` | Free | $0 / $0 |
 | `qwen/qwen3.5-9b` | Cheap open Qwen | ~$0.085 / $0.125 per 1M tokens |
-| `openai/gpt-4.1-mini` | Strong small frontier | ~$0.40 / $1.60 per 1M tokens |
-| `anthropic/claude-sonnet-5.6` | Frontier | ~$2 / $10 per 1M tokens |
+| `openai/gpt-4.1-mini` | Small and strong | ~$0.40 / $1.60 per 1M tokens |
+| `anthropic/claude-sonnet-5.6` | Top tier | ~$2 / $10 per 1M tokens |
 
-Browse the live catalog any time: [openrouter.ai/models](https://openrouter.ai/models). Free-tier models can rate-limit; if `:free` is busy, fall back to `qwen/qwen3.5-9b`.
+You can browse the whole catalog at [openrouter.ai/models](https://openrouter.ai/models). When a `:free` model is busy, `qwen/qwen3.5-9b` makes a cheap stand-in.
 
-## 4. Make `assistant.py` switchable between local and cloud
+> **Side note: see what everyone else is using.** OpenRouter's [rankings](https://openrouter.ai/rankings) page is a great place to pick a cloud model. It shows which models people use most this week, the leaders for jobs like programming, writing, and data work, benchmark scores, and the fastest providers. New models show up there quickly, so it's an easy way to follow what other developers are discovering. Usage tells you what's popular, and your own prompts tell you what works for you. Pick two or three that look good and run them through `openrouter_ping.py`.
 
-Open the Journeyman `assistant.py` from [Tutorial 4](/tutorials/plug-into-external-mcp-servers/). Today it hard-codes:
+## 4. Let `assistant.py` switch between local and cloud
+
+Open your `assistant.py` from [Journeyman · Tutorial 4](/tutorials/plug-into-external-mcp-servers/). Right now it always talks to your laptop:
 
 ```python
 URL = "http://localhost:8080/v1/chat/completions"
 ```
 
-Replace that with a small environment switch. Minimal diff: read `OPENROUTER_API_KEY`, and when it is set, aim at OpenRouter and send a `model`. When it is not set, keep talking to local `llama-server`.
+We'll add a small switch. When `OPENROUTER_API_KEY` is set, the assistant calls OpenRouter and names a model. When it isn't, the assistant keeps calling `llama-server`.
 
 Near the top of `assistant.py`:
 
@@ -149,7 +151,7 @@ else:
     MODEL = None
 ```
 
-Then change `ask`. Tutorials 3 and 4 pass the tool list in, so the signature stays `ask(messages, tools)` and the body sends that list. If you are still on Tutorial 2, keep `ask(messages)` and `TOOL_SPECS` together. Mixing them is what raises `TypeError` on the first question and drops the MCP session.
+Next, update `ask`. In Tutorials 3 and 4 the tool list is passed in, so `ask` takes `(messages, tools)` and sends that list along. Still on Tutorial 2? Keep your `ask(messages)` and `TOOL_SPECS` together as they are. Mixing the two styles raises a `TypeError` on the first question and drops the MCP session.
 
 ```python
 def ask(messages, tools):
@@ -172,7 +174,7 @@ def ask(messages, tools):
         return json.load(response)["choices"][0]["message"]
 ```
 
-Print which brain you are using when the program starts:
+Then have the assistant say which brain is answering when it starts:
 
 ```python
 where = f"OpenRouter · {MODEL}" if API_KEY else "local llama-server"
@@ -181,7 +183,7 @@ print(f"Assistant with tools ({where}). Type quit to stop.")
 
 ### Same question, two brains
 
-Leave `llama-server` running the small Qwen on port 8080. In one terminal, with **no** OpenRouter key in the environment:
+Leave `llama-server` running the small Qwen on port 8080. In one terminal, clear the OpenRouter key and start the assistant:
 
 ```bash
 unset OPENROUTER_API_KEY
@@ -194,15 +196,15 @@ You: What is 19 * 24?
 Assistant: 19 times 24 is 456.
 ```
 
-In another terminal (or after exporting the key):
+In a second terminal, set the key and choose a cloud model. `openai/gpt-4.1-mini` works well here too.
 
 ```bash
 export OPENROUTER_API_KEY="sk-or-..."
-export OPENROUTER_MODEL="anthropic/claude-sonnet-5.6"   # or openai/gpt-4.1-mini
+export OPENROUTER_MODEL="anthropic/claude-sonnet-5.6"
 python assistant.py
 ```
 
-Ask the same math question, then something that needs a fetch:
+Ask the same math question, then try one that needs the web:
 
 ```
 You: Fetch https://example.com and tell me the page title.
@@ -210,15 +212,15 @@ You: Fetch https://example.com and tell me the page title.
 Assistant: The page title is Example Domain.
 ```
 
-The tool loop did not change. MCP servers from [Journeyman · Tutorials 3–4](/tutorials/build-an-mcp-server/) keep working: they hang off *your* process, not off the model host. You only swapped where `ask` sends the chat request.
+The tool loop is exactly the same. Your MCP servers from [Journeyman · Tutorials 3–4](/tutorials/build-an-mcp-server/) keep working too, because they run next to *your* assistant on your own machine. The only thing that moved is where `ask` sends the chat request.
 
-> **Side note: which model for tools?** Tiny local models skip tools more often. Cloud models usually follow `tools` more reliably — that is a big reason to keep this switch. If a free model ignores tools, set `OPENROUTER_MODEL=openai/gpt-4.1-mini` and try again.
+> **Side note: which model for tools?** Small local models skip tools more often. Cloud models usually follow them better, and that's a big reason to keep this switch. If a model keeps ignoring your tools, set `OPENROUTER_MODEL=openai/gpt-4.1-mini` and try again.
 
-## 5. Routing, fallbacks, and privacy
+## 5. Fallbacks, routing, and privacy
 
-OpenRouter is not only a list of slugs. A few knobs matter once you leave the laptop.
+Once you're in the cloud, OpenRouter gives you a few extra controls.
 
-**Fallbacks.** Pass a `models` array (primary first). If the first model’s providers fail, OpenRouter tries the next. On chat completions that looks like:
+**Fallbacks.** Send a `models` list instead of a single `model`, with your favorite first. If the first model's providers are down, OpenRouter tries the next one. In a chat request it looks like this:
 
 ```python
 body = {
@@ -232,24 +234,24 @@ body = {
 }
 ```
 
-You are billed for whichever model actually answered. See [Model Fallbacks](https://openrouter.ai/docs/guides/routing/model-fallbacks).
+You pay for whichever model answered. More in [Model Fallbacks](https://openrouter.ai/docs/guides/routing/model-fallbacks).
 
-**`:floor` and `:nitro`.** These are routing shortcuts you append to a slug — they are not separate entries in the models API. `:floor` prefers cheaper endpoints; `:nitro` prefers higher throughput. Example: `qwen/qwen3.5-9b:floor`. Details: [Provider Routing](https://openrouter.ai/docs/guides/routing/provider-selection).
+**`:floor` and `:nitro`.** Add one to the end of any model name. `:floor` goes for the cheapest providers, and `:nitro` goes for the fastest. For example: `qwen/qwen3.5-9b:floor`. They are shortcuts on a name rather than models of their own, so the catalog lists the plain name. More in [Provider Routing](https://openrouter.ai/docs/guides/routing/provider-selection).
 
-**Budget.** Keep the account credit limit low while you learn. Per-key limits belong in the OpenRouter dashboard, not in your repo.
+**Budget.** Keep your credit limit low while you learn. Per-key limits live in the OpenRouter dashboard, well away from your code.
 
-**Privacy / ZDR.** On your laptop, prompts never left the machine. Through OpenRouter they go to a provider. OpenRouter’s [Zero Data Retention](https://openrouter.ai/docs/guides/features/zdr) controls let you require ZDR endpoints (account setting, guardrail, or `"provider": {"zdr": true}` on a request). Read that page before you send private code. ZDR is not the same as “nobody ever sees this prompt” — it is a retention policy with documented exceptions — but it is the lever you have once you leave localhost.
+**Privacy and ZDR.** On your laptop, prompts stay on your laptop. Through OpenRouter, they go to a model provider. OpenRouter's [Zero Data Retention](https://openrouter.ai/docs/guides/features/zdr) settings let you send requests only to providers that agree to keep no copy of your prompts. You can turn it on as an account setting, as a guardrail, or with `"provider": {"zdr": true}` on a single request. Read that page before you send private code. ZDR is a retention policy with a few documented exceptions, and it's the main lever you have once you leave localhost.
 
-## 6. What just happened
+## 6. What you just did
 
-You already owned an OpenAI-compatible client. A gateway turns that into a menu of brains:
+You already had an OpenAI-compatible client. A gateway turns it into a menu of brains:
 
-1. One URL and one key instead of five vendor SDKs.
-2. Model choice is a string (`google/gemma-4-31b-it:free`, `qwen/qwen3.5-9b`, `anthropic/claude-sonnet-5.6`, …).
-3. `assistant.py` defaults to local `llama-server` and flips to OpenRouter when `OPENROUTER_API_KEY` is set.
-4. Tools and MCP stay in *your* process; only the chat completion moves.
-5. Fallbacks, `:floor` / `:nitro`, spend caps, and ZDR are how you keep cloud use predictable.
+1. One address and one key instead of five vendor SDKs.
+2. Choosing a model is just a string: `google/gemma-4-31b-it:free`, `qwen/qwen3.5-9b`, `anthropic/claude-sonnet-5.6`, and many more.
+3. `assistant.py` uses `llama-server` by default and switches to OpenRouter when `OPENROUTER_API_KEY` is set.
+4. Tools and MCP stay on your machine. Only the chat request travels.
+5. Fallbacks, `:floor` and `:nitro`, spend caps, and ZDR keep cloud use predictable.
 
-The same switch works on the [Craftsman · Tutorial 1](/tutorials/coding-agent/) coding agent next: change `base_url`, key, and model, keep the agent loop.
+The same switch works in the [Craftsman · Tutorial 1](/tutorials/coding-agent/) coding agent: change the address, the key, and the model, and the agent loop stays the same. [Craftsman · Tutorial 2](/tutorials/agent-skills/) then teaches that agent skills.
 
-Next: [Craftsman · Tutorial 1](/tutorials/coding-agent/) — build a Python coding agent on the same OpenAI-compatible client, then [Master · Tutorial 1](/tutorials/test-prompts-with-promptfoo/) to put local and cloud models in the same pass/fail grid.
+Next: [Craftsman · Tutorial 1](/tutorials/coding-agent/) — build a Python coding agent on the same client. After that, [Craftsman · Tutorial 2](/tutorials/agent-skills/) adds skills, and [Master · Tutorial 1](/tutorials/test-prompts-with-promptfoo/) puts local and cloud models side by side in one pass/fail grid.

@@ -101,9 +101,9 @@ chapters = []
 chapters.append(chapter(1, "ch1", "Setup and the first API call", f"""
 {lesson("An LLM call is just <strong>a list of messages in, one message out</strong>. Everything an &ldquo;agent&rdquo; does is built on top of that.",
         "a short script that asks the model a question and prints the answer.")}
-<p>We'll build everything in a single file called <code>agent.py</code> and grow it one chapter at a time. Before writing code we need three things: a recent Python, an isolated place to install packages, and an API key.</p>
+<p>We'll build everything in a single file called <code>agent.py</code> and grow it one chapter at a time. Before writing code we need Python, a virtual environment, and the same model you already used: local <code>llama-server</code> on port 8080, or OpenRouter when <code>OPENROUTER_API_KEY</code> is set. The Python package is named <code>openai</code> because it speaks that chat-completions shape. It does not mean you need an OpenAI account.</p>
 
-{h3("ch1-setup", "Set up your project, virtual environment and API key")}
+{h3("ch1-setup", "Set up your project and point it at a model")}
 
 <div class="setup" id="setup-checklist">
 <div class="setup-head"><span class="ttl">Setup checklist: do this once, before writing any code</span><span class="sub">about 5 minutes</span></div>
@@ -140,17 +140,16 @@ chapters.append(chapter(1, "ch1", "Setup and the first API call", f"""
 </code></pre></div>
 </li>
 <li>
-<p class="stp-title">Set your <code>OPENAI_API_KEY</code></p>
-<p>Create a key on the <a href="https://platform.openai.com/api-keys" rel="noopener">OpenAI API keys page</a> and put it in an <strong>environment variable</strong>, so it never appears in your code. Replace <code>sk-...</code> with your key.</p>
-<div class="cmd-group"><div class="cmd-label">macOS / Linux</div><div class="code cmdrow" data-mode="free"><pre><code>export OPENAI_API_KEY=sk-...</code></pre><button class="copy" type="button" aria-label="Copy command: export OPENAI_API_KEY=sk-...">Copy</button></div></div>
-<div class="cmd-group"><div class="cmd-label">Windows (PowerShell)</div><div class="code cmdrow" data-mode="free"><pre><code>$env:OPENAI_API_KEY = <span class="s">"sk-..."</span></code></pre><button class="copy" type="button" aria-label="Copy command: $env:OPENAI_API_KEY = &quot;sk-...&quot;">Copy</button></div></div>
-<div class="cmd-group"><div class="cmd-label">Windows (Command Prompt)</div><div class="code cmdrow" data-mode="free"><pre><code>set OPENAI_API_KEY=sk-...</code></pre><button class="copy" type="button" aria-label="Copy command: set OPENAI_API_KEY=sk-...">Copy</button></div></div>
-<p>Environment variables only last for the current terminal session. In a new terminal, set the key again (and re-activate the venv, step 3).</p>
+<p class="stp-title">Choose local llama-server or OpenRouter</p>
+<p>This is the same switch as the <a href="/tutorials/openrouter/">OpenRouter lesson</a>. With no OpenRouter key, the agent talks to <code>llama-server</code> at <code>http://127.0.0.1:8080/v1</code>. Leave that server running, the way you did for the assistant. To use a cloud model instead, set the key in this terminal. You do not need an OpenAI account.</p>
+<div class="cmd-group"><div class="cmd-label">Cloud, optional (macOS / Linux)</div><div class="code cmdrow" data-mode="free"><pre><code>export OPENROUTER_API_KEY=sk-or-...</code></pre><button class="copy" type="button" aria-label="Copy command: export OPENROUTER_API_KEY=sk-or-...">Copy</button></div><div class="code cmdrow" data-mode="free"><pre><code>export OPENROUTER_MODEL=qwen/qwen3.5-9b</code></pre><button class="copy" type="button" aria-label="Copy command: export OPENROUTER_MODEL=qwen/qwen3.5-9b">Copy</button></div></div>
+<div class="cmd-group"><div class="cmd-label">Cloud, optional (Windows PowerShell)</div><div class="code cmdrow" data-mode="free"><pre><code>$env:OPENROUTER_API_KEY = <span class="s">"sk-or-..."</span></code></pre><button class="copy" type="button" aria-label="Copy command: $env:OPENROUTER_API_KEY = &quot;sk-or-...&quot;">Copy</button></div><div class="code cmdrow" data-mode="free"><pre><code>$env:OPENROUTER_MODEL = <span class="s">"qwen/qwen3.5-9b"</span></code></pre><button class="copy" type="button" aria-label="Copy command: $env:OPENROUTER_MODEL = &quot;qwen/qwen3.5-9b&quot;">Copy</button></div></div>
+<p>Environment variables only last for the current terminal session. In a new terminal, set the key again if you want the cloud, and re-activate the venv (step 3). <code>unset OPENROUTER_API_KEY</code> returns you to the local server.</p>
 </li>
 </ol>
-{callout("warn", "Keep your key secret", "<p>Never paste the key into a file you might share or commit to Git. Anyone with it can spend your credit. If it leaks, delete it on the keys page and make a new one.</p>")}
-<p>API usage is billed separately from a ChatGPT subscription, so you'll need a little prepaid credit on your API account. The small model we use by default costs very little; a whole tutorial's worth of experiments is typically pocket change.</p>
-<p>The <code>openai</code> package is the official Python SDK. This tutorial uses version 1.x or newer (the current API style, with <code>OpenAI()</code> and <code>client.chat.completions.create</code>).</p>
+{callout("warn", "Keep a cloud key secret", "<p>Never paste <code>OPENROUTER_API_KEY</code> into a file you might share or commit to Git. Anyone with it can spend your credit. If it leaks, delete it on the OpenRouter keys page and make a new one. A local <code>llama-server</code> needs no key.</p>")}
+<p>Local <code>llama-server</code> is free. OpenRouter bills whichever model slug you set, the same as the OpenRouter lesson. The default cloud slug is <code>qwen/qwen3.5-9b</code>.</p>
+<p>The <code>openai</code> package is the Python client for this protocol. This tutorial uses version 1.x or newer (<code>OpenAI()</code> and <code>client.chat.completions.create</code>).</p>
 </div>
 
 {h3("ch1-call", "Make the first call")}
@@ -158,12 +157,12 @@ chapters.append(chapter(1, "ch1", "Setup and the first API call", f"""
 {full_open(1, "chapter 1")}
 <p>What each part does:</p>
 <ul>
-<li><code>MODEL</code> is a constant near the top. It defaults to <code>gpt-4o-mini</code>, and you can switch models without editing code by setting the <code>OPENAI_MODEL</code> environment variable.</li>
-<li><code>OpenAI()</code> creates a client. With no arguments it reads <code>OPENAI_API_KEY</code> from your environment.</li>
+<li>With no <code>OPENROUTER_API_KEY</code>, <code>MODEL</code> is <code>local</code> and the client calls <code>http://127.0.0.1:8080/v1</code>. <code>llama-server</code> uses the model you already started; the name <code>local</code> is just a label. Set <code>OPENAI_MODEL</code> if that server expects a different name.</li>
+<li>With <code>OPENROUTER_API_KEY</code> set, the same client calls OpenRouter and <code>MODEL</code> defaults to <code>qwen/qwen3.5-9b</code>. <code>OPENROUTER_MODEL</code> changes the slug.</li>
 <li><code>messages</code> is a list of dictionaries. Each has a <code>role</code> (<code>"user"</code> for you, <code>"assistant"</code> for the model, <code>"system"</code> for standing instructions) and some <code>content</code>.</li>
 <li>The reply comes back as an object. The text lives at <code>response.choices[0].message.content</code>.</li>
 </ul>
-{callout("tip", "Before you run: is (.venv) showing?", """<p>Check that your terminal prompt starts with <code>(.venv)</code>. If it doesn't, the venv isn't active. Run <code>source .venv/bin/activate</code> (macOS/Linux) or <code>.venv\\Scripts\\activate</code> (Windows) from your project folder; otherwise you'll get <code>ModuleNotFoundError: No module named 'openai'</code>. On a Mac where <code>python</code> is not found, use <code>python3 agent.py</code>. See <a href="#appendix-c">Troubleshooting</a>.</p>""")}
+{callout("tip", "Before you run: is (.venv) showing?", "<p>Check that your terminal prompt starts with <code>(.venv)</code>. If it doesn't, the venv isn't active. Run <code>source .venv/bin/activate</code> (macOS/Linux) or <code>.venv/Scripts/activate</code> (Windows) from your project folder; otherwise you'll get <code>ModuleNotFoundError: No module named 'openai'</code>. On a Mac where <code>python</code> is not found, use <code>python3 agent.py</code>. See <a href=\"#appendix-c\">Troubleshooting</a>.</p>")}
 <p>Run it:</p>
 {sh("python agent.py", "terminal")}
 {term_block("Welcome to the world of programming! I'm excited to help you take your first steps.", "Example output (your wording will differ)")}
@@ -339,7 +338,7 @@ chapters.append(chapter(7, "ch7", "Safety", f"""
 <tr><td>Closed stdin</td><td>Programs can't hang waiting for input</td><td>Ch. 6</td></tr>
 <tr><td>Step limit</td><td>The agent can't loop forever</td><td>Ch. 4</td></tr>
 <tr><td><strong>y/N confirmation</strong></td><td><strong>You see the code and decide whether it runs</strong></td><td><strong>This chapter</strong></td></tr>
-<tr><td><strong>Key scrubbing</strong></td><td><strong>The program doesn't inherit <code>OPENAI_API_KEY</code></strong></td><td><strong>This chapter</strong></td></tr>
+<tr><td><strong>Key scrubbing</strong></td><td><strong>The program doesn't inherit <code>OPENAI_API_KEY</code> or <code>OPENROUTER_API_KEY</code></strong></td><td><strong>This chapter</strong></td></tr>
 </tbody></table>
 <p>Note that the jail only limits the <em>file tools</em>. Once a Python program is running, nothing stops it from opening <code>/etc/passwd</code> by itself. That's why the confirmation step matters most.</p>
 
@@ -349,7 +348,7 @@ chapters.append(chapter(7, "ch7", "Safety", f"""
 {snippet(7, "def confirm", "def format_result", hint="add above format_result()")}
 <p>Now change <code>run_python</code> so it shows the program, asks, and hides your API key from the child process. The changed lines are marked:</p>
 {snippet(7, "def run_python", "def tool_spec", hint="replace run_python()")}
-<p>If you answer anything other than <code>y</code> or <code>yes</code>, the tool returns &ldquo;The user declined to run this program.&rdquo; to the model, which then knows to stop or ask you what to do instead. The <code>env=env</code> argument passes a copy of your environment variables <em>minus</em> <code>OPENAI_API_KEY</code>, so a script can't simply read and print or leak it.</p>
+<p>The <code>env=env</code> argument passes a copy of your environment variables minus <code>OPENAI_API_KEY</code> and <code>OPENROUTER_API_KEY</code>, so a script can't simply read and print or leak a cloud key.</p>
 {full_file(7, "Show the complete agent.py after chapter 7")}
 {term_block(T["ch07"], "You answer y, and it runs")}
 {term_block(T["ch07_no"], "You answer n, and it doesn't")}
@@ -377,7 +376,7 @@ chapters.append(chapter(8, "ch8", "Polish", f"""
 
 {h3("ch8-imports", "Imports and constants")}
 <p>Add <code>re</code> (for validating package names) and <code>openai</code> (so we can catch its errors), plus two new limits:</p>
-{snippet(8, "import json", "client = OpenAI()", hint="update the imports and constants at the top")}
+{snippet(8, "import json", "def safe_path", hint="update the imports and constants at the top")}
 
 {h3("ch8-errors", "1 and 2: readable logs and error handling")}
 <p>Replace <code>run_tool</code> with a version that prints a tidy log line and <strong>catches every exception</strong>. Whatever goes wrong (unknown tool name, malformed JSON from the model, a missing argument, a missing file) the model gets an <code>Error: ...</code> message as the tool result and can adjust, instead of your program crashing:</p>
@@ -440,7 +439,7 @@ python guess.py""", "terminal", "run it yourself")}
 <li>Ask for a <strong>way to verify</strong> the result (&ldquo;then run it and show me the output&rdquo;). Agents that check their work are much more reliable.</li>
 <li>Keep requests <strong>small and specific</strong>, then iterate: &ldquo;now add a <code>--sort</code> option&rdquo; works well because the agent can read what it wrote.</li>
 <li>If it's going in circles, press <kbd>Ctrl</kbd>+<kbd>C</kbd>, start a fresh session, and rephrase.</li>
-<li>Not every attempt succeeds. Cheaper models especially can write code that fails several times in a row. Try setting <code>OPENAI_MODEL</code> to a stronger model for harder tasks.</li>
+<li>Not every attempt succeeds. Smaller models especially can write code that fails several times in a row. For a harder task, set <code>OPENROUTER_MODEL</code> to a stronger slug, such as <code>openai/gpt-4.1-mini</code>, or serve a larger model with <code>llama-server</code>.</li>
 </ul>""")}
 """))
 
@@ -479,21 +478,19 @@ raise SystemExit(pytest.main(["-q", "-p", "no:cacheprovider"]))
 <p>Instead of waiting for the whole answer, you can print words as they arrive. With <code>stream=True</code> the API sends small chunks. Text arrives as <code>delta.content</code>; tool calls arrive in <em>fragments</em> (an id and name first, then the JSON arguments in pieces) that you stitch together by <code>index</code>. This replaces <code>run_agent</code>:</p>
 {code_block(STREAMING, "extras/streaming.py", "python", src="extras/streaming.py", mode="full", hint="replaces run_agent()")}
 
-{h3("ch10-base-url", "5. Other models with an OpenAI-compatible base_url")}
-<p>Many providers and local servers (for example Ollama, LM Studio, vLLM, or OpenRouter) speak the same chat-completions protocol. You can point the same agent at them just by changing where the client connects. No code edits needed:</p>
+{h3("ch10-base-url", "5. The same client, local or OpenRouter")}
+<p>Chapter 1 already chose the server. No OpenRouter key means <code>llama-server</code> at <code>http://127.0.0.1:8080/v1</code>. A key means <code>https://openrouter.ai/api/v1</code>. To point the local side at a different OpenAI-compatible server, such as Ollama, set <code>OPENAI_BASE_URL</code> and leave <code>OPENROUTER_API_KEY</code> unset:</p>
 <div class="twocol">
-{sh('''export OPENAI_BASE_URL="http://localhost:11434/v1"
-export OPENAI_API_KEY="anything"
+{sh('''unset OPENROUTER_API_KEY
+export OPENAI_BASE_URL="http://localhost:11434/v1"
 export OPENAI_MODEL="llama3.1"
 python agent.py''', "macOS / Linux", "example: a local Ollama server")}
-{sh('''$env:OPENAI_BASE_URL = "http://localhost:11434/v1"
-$env:OPENAI_API_KEY = "anything"
+{sh('''Remove-Item Env:OPENROUTER_API_KEY -ErrorAction SilentlyContinue
+$env:OPENAI_BASE_URL = "http://localhost:11434/v1"
 $env:OPENAI_MODEL = "llama3.1"
 python agent.py''', "Windows (PowerShell)", "example: a local Ollama server")}
 </div>
-<p>Or in code, replace <code>client = OpenAI()</code> with:</p>
-{free_py('client = OpenAI(base_url="http://localhost:11434/v1", api_key="anything")', "agent.py", "explicit version")}
-{callout("warn", "Tool calling support varies", "<p>The model must support tool calling, and smaller local models are noticeably worse at it. Expect more malformed arguments, which is a good test of the error handling from Chapter 8. Check your provider's documentation for the right URL and model names.</p>")}
+{callout("warn", "Tool calling support varies", "<p>The model must support tool calling, and smaller local models are noticeably worse at it. Expect more malformed arguments, which is a good test of the error handling from Chapter 8. The 0.5B model from the first lessons is a weak coding agent; a larger local model, or <code>qwen/qwen3.5-9b</code> through OpenRouter, follows tools more reliably.</p>")}
 
 {h3("ch10-more", "More ideas")}
 <ul>
@@ -509,7 +506,7 @@ python agent.py''', "Windows (PowerShell)", "example: a local Ollama server")}
 <ul>
 <li><strong>A real toolbelt.</strong> Swap <code>run_python</code> for a general shell tool (<code>git</code>, tests, builds, linters). Add fast <code>ripgrep</code>/<code>glob</code> search across big repos, read files by line range, and make <code>search_replace</code> (in <code>extras/</code>) the default edit tool instead of rewriting whole files.</li>
 <li><strong>Context management and prompt caching.</strong> Truncate huge command outputs, cache the prompt prefix so repeated turns stay fast and cheap, and compact older history before the context window fills up.</li>
-<li><strong>Project instructions and session memory.</strong> Auto-load repo rules (<code>CLAUDE.md</code> / <code>AGENTS.md</code>), pull in on-demand skills, and save or resume sessions on disk.</li>
+<li><strong>Project instructions and session memory.</strong> Auto-load repo rules (<code>CLAUDE.md</code> / <code>AGENTS.md</code>), pull in on-demand skills, and save or resume sessions on disk. <a href="/tutorials/agent-skills/">Craftsman Tutorial 2</a> adds skills in the <a href="https://agentskills.io/">Agent Skills</a> format.</li>
 <li><strong>Tiered permissions and undo.</strong> Turn <code>[y/N]</code> into allow/deny rules (auto-approve reads, ask on destructive shell commands), run the agent in an OS or container sandbox, and keep git checkpoints so a bad turn is easy to roll back.</li>
 <li><strong>Subagents and parallel work.</strong> Run read/search tool calls in parallel, track a plan on multi-file refactors, and hand noisy exploration to subagents with their own context window.</li>
 <li><strong>MCP and external tools.</strong> Plug in the MCP client from Journeyman Tutorials 3–4 so the agent can pull live docs, issues, or pull requests alongside local code.</li>
@@ -524,7 +521,7 @@ appendix_a = f"""<section id="appendix-a"><h2><span class="chnum">A</span><span>
 <p>This is the final file, <strong>{AGENT_LINES} lines</strong>. If you got lost along the way, replace your <code>agent.py</code> with this one. It's the same code as the chapter 8 file, and it's the version that was tested.</p>
 {code_block(AGENT_PY, "agent.py", "python", src="agent.py", mode="full", tag=("final", "full"), hint="complete, tested")}
 <p>Run it with <code>python agent.py</code> (or <code>python3 agent.py</code> on a Mac where <code>python</code> isn't found). Everything the agent writes lands in a <code>workspace/</code> folder next to wherever you ran the command.</p>
-{callout("tip", "Before you run the finished agent", """<p>Make sure you did the <a href="#setup-checklist">setup checklist</a> in Chapter 1 and that your prompt starts with <code>(.venv)</code>. If you opened a new terminal, activate the venv again and set <code>OPENAI_API_KEY</code> again. If you see <code>ModuleNotFoundError: No module named 'openai'</code>, see <a href="#ts-openai">the fix in Troubleshooting</a>.</p>""")}
+{callout("tip", "Before you run the finished agent", """<p>Make sure you did the <a href="#setup-checklist">setup checklist</a> in Chapter 1 and that your prompt starts with <code>(.venv)</code>. If you opened a new terminal, activate the venv again. For the local model, <code>llama-server</code> must still be on port 8080. For the cloud, set <code>OPENROUTER_API_KEY</code> again. If you see <code>ModuleNotFoundError: No module named 'openai'</code>, see <a href="#ts-openai">the fix in Troubleshooting</a>.</p>""")}
 </section>"""
 
 appendix_b = """<section id="appendix-b"><h2><span class="chnum">B</span><span>Files and how this was tested</span><a class="anchor" href="#appendix-b" aria-label="Link to this section">#</a></h2>
@@ -540,7 +537,7 @@ appendix_b = """<section id="appendix-b"><h2><span class="chnum">B</span><span>F
 <tr><td><code>test_agent_offline.py</code></td><td>the no-API-key test from Chapter 8</td></tr>
 <tr><td><code>tests/</code></td><td>the full test suite used to verify the tutorial: a fake OpenAI server that checks every request the agent sends is well-formed, and scripts that run each chapter&rsquo;s code against it</td></tr>
 </tbody></table>
-<p>The tests ran each chapter's file as a real program, with the real <code>openai</code> SDK, against a local fake server standing in for the API. That covered writing, reading and listing files, the write-run-fix loop, blocked path traversal (<code>../</code>, absolute paths and symlinks), the timeout, the y/N prompt (including that an empty answer means no), hiding the API key from child processes, error handling, history trimming, and a real <code>pip install</code>. The code was run on Python 3.13 with the current <code>openai</code> SDK; it uses nothing newer than Python 3.9 features, but it was not run on other Python versions. What it could not do is talk to the real OpenAI API, so the &ldquo;Example session&rdquo; transcripts show real log formatting but scripted model replies. Your model's wording and choices will differ.</p>
+<p>The tests ran each chapter's file as a real program, with the real <code>openai</code> client, against a local fake server standing in for llama-server. That covered writing, reading and listing files, the write-run-fix loop, blocked path traversal (<code>../</code>, absolute paths and symlinks), the timeout, the y/N prompt (including that an empty answer means no), hiding API keys from child processes, error handling, history trimming, and a real <code>pip install</code>. The code was run on Python 3.13 with the current <code>openai</code> package; it uses nothing newer than Python 3.9 features, but it was not run on other Python versions. The &ldquo;Example session&rdquo; transcripts show real log formatting but scripted model replies. Your model's wording and choices will differ.</p>
 </section>"""
 
 appendix_c = """<section id="appendix-c"><h2><span class="chnum">C</span><span>Troubleshooting</span><a class="anchor" href="#appendix-c" aria-label="Link to this section">#</a></h2>
@@ -563,14 +560,10 @@ ModuleNotFoundError: No module named 'openai'
 <h3 id="ts-key">Missing or invalid API key</h3>
 <p>You may see one of these:</p>
 <ul>
-<li><code>openai.OpenAIError: The api_key client option must be set ...</code> (raised when the program starts): the <code>OPENAI_API_KEY</code> variable isn't set in <em>this</em> terminal.</li>
-<li><code>openai.AuthenticationError: Error code: 401 - ... Incorrect API key provided</code> (raised when the first request is sent): the key is wrong, revoked, or has a typo, extra space or stray quotes.</li>
+<li><code>httpx.ConnectError</code> or <code>Connection refused</code> to port 8080: <code>llama-server</code> is not running, and <code>OPENROUTER_API_KEY</code> is not set.</li>
+<li><code>openai.AuthenticationError: Error code: 401</code>: the OpenRouter key is wrong, revoked, or has a typo.</li>
 </ul>
-<p><strong>Fix:</strong> Set the key again in the terminal you're using (see <a href="#setup-checklist">setup checklist step 6</a>), and check it for typos:</p>
-<div class="cmd-group"><div class="cmd-label">macOS / Linux</div><div class="code cmdrow" data-mode="free"><pre><code>export OPENAI_API_KEY=sk-...</code></pre><button class="copy" type="button" aria-label="Copy command: export OPENAI_API_KEY=sk-...">Copy</button></div><div class="code cmdrow" data-mode="free"><pre><code>echo $OPENAI_API_KEY</code></pre><button class="copy" type="button" aria-label="Copy command: echo $OPENAI_API_KEY">Copy</button></div></div>
-<div class="cmd-group"><div class="cmd-label">Windows (PowerShell)</div><div class="code cmdrow" data-mode="free"><pre><code>$env:OPENAI_API_KEY = <span class="s">"sk-..."</span></code></pre><button class="copy" type="button" aria-label="Copy command: $env:OPENAI_API_KEY = &quot;sk-...&quot;">Copy</button></div><div class="code cmdrow" data-mode="free"><pre><code>echo $env:OPENAI_API_KEY</code></pre><button class="copy" type="button" aria-label="Copy command: echo $env:OPENAI_API_KEY">Copy</button></div></div>
-<div class="cmd-group"><div class="cmd-label">Windows (Command Prompt)</div><div class="code cmdrow" data-mode="free"><pre><code>set OPENAI_API_KEY=sk-...</code></pre><button class="copy" type="button" aria-label="Copy command: set OPENAI_API_KEY=sk-...">Copy</button></div><div class="code cmdrow" data-mode="free"><pre><code>echo %OPENAI_API_KEY%</code></pre><button class="copy" type="button" aria-label="Copy command: echo %OPENAI_API_KEY%">Copy</button></div></div>
-<p>If the key still doesn't work, create a new one on the <a href="https://platform.openai.com/api-keys" rel="noopener">API keys page</a>. Note that a ChatGPT subscription doesn't include API credit.</p>
+<p><strong>Fix:</strong> For a cloud model, set <code>OPENROUTER_API_KEY</code> again in this terminal. For the local model, start <code>llama-server</code> on port 8080 and leave the key unset.</p>
 
 <h3 id="ts-python">python vs python3 on a Mac</h3>
 <p>macOS ships with <code>python3</code>, and the plain <code>python</code> command often doesn't exist, so you may see <code>zsh: command not found: python</code>. Use <code>python3</code> instead, or activate the venv: <strong>inside an active venv, <code>python</code> works too</strong>, because activation adds it. So if <code>python agent.py</code> fails with &ldquo;command not found&rdquo;, either run <code>python3 agent.py</code> or activate the venv first.</p>
@@ -586,8 +579,8 @@ ModuleNotFoundError: No module named 'openai'
 <table>
 <thead><tr><th>You see</th><th>Likely cause and fix</th></tr></thead>
 <tbody>
-<tr><td><code>RateLimitError</code> / &ldquo;insufficient_quota&rdquo;</td><td>Your API account has no credit. Add some on the billing page. A ChatGPT subscription doesn't cover API use.</td></tr>
-<tr><td><code>NotFoundError</code> / &ldquo;model does not exist&rdquo;</td><td>Your account can't use that model. Set <code>OPENAI_MODEL</code> to one you can.</td></tr>
+<tr><td><code>RateLimitError</code> / HTTP 429</td><td>The free OpenRouter model is busy, or the key is out of credit. Wait, or set <code>OPENROUTER_MODEL</code> to <code>qwen/qwen3.5-9b</code>.</td></tr>
+<tr><td><code>NotFoundError</code> / &ldquo;model does not exist&rdquo;</td><td>That slug is wrong. Set <code>OPENROUTER_MODEL</code>, or for a local server set <code>OPENAI_MODEL</code> to a name it serves.</td></tr>
 <tr><td><code>AttributeError: ... has no attribute 'is_relative_to'</code></td><td>Your Python is very old. This tutorial needs 3.9 at the absolute minimum; we recommend 3.11 or newer.</td></tr>
 <tr><td>PowerShell says running scripts is disabled</td><td>Run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once, then try activating again.</td></tr>
 <tr><td><code>[API error] Connection error.</code></td><td>No internet, a proxy or firewall problem, or a wrong <code>OPENAI_BASE_URL</code>.</td></tr>
@@ -640,7 +633,7 @@ agent> Done! squares.py prints 1, 4, 9, ... 100."""
 
 INTRO = f"""
 <header class="hero" id="top">
-<span class="eyebrow">Hands-on tutorial &middot; Python &middot; OpenAI API</span>
+<span class="eyebrow">Hands-on tutorial &middot; Python &middot; local or OpenRouter</span>
 <h1>Build Your Own Coding Agent in Python</h1>
 <p class="lede">In about {AGENT_LINES} lines of Python you'll build an AI assistant that writes programs to disk, runs them, reads its own errors, and fixes them. You'll write every line yourself, one small step at a time.</p>
 <ul class="meta"><li>10 short chapters</li><li>Copy &amp; paste friendly</li><li>Python 3.11+</li><li>One dependency: <code>openai</code></li></ul>
@@ -654,7 +647,7 @@ INTRO = f"""
 <h3 id="intro-need">What you need</h3>
 <ul>
 <li><strong>Python 3.11 or newer</strong> and a terminal (macOS, Linux, or Windows).</li>
-<li><strong>An OpenAI API key</strong> with a little credit on it. No key? You can still follow along and test the tools with the <a href="#ch8-offline">no-key test</a> in Chapter 8.</li>
+<li><strong>The model from the previous lessons.</strong> Leave <code>llama-server</code> on port 8080, or set <code>OPENROUTER_API_KEY</code> the way the <a href="/tutorials/openrouter/">OpenRouter lesson</a> did. You do not need an OpenAI account.</li>
 <li>Basic Python: functions, dictionaries, lists, and loops. You don't need any AI or machine-learning background.</li>
 </ul>
 <h3 id="intro-how">How to use this tutorial</h3>
@@ -677,7 +670,7 @@ PAGE = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Build Your Own Coding Agent in Python</title>
-<meta name="description" content="A hands-on tutorial: build a Python coding agent on the OpenAI API that writes files and runs them.">
+<meta name="description" content="A hands-on tutorial: build a Python coding agent that writes files and runs them, on local llama-server or OpenRouter.">
 <style>
 {CSS}
 </style>

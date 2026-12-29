@@ -19,6 +19,7 @@ def transcript(key, script, inputs, msgs, prompts=("you> ", "[y/N] ")):
     srv = FakeServer(lambda b, i: msgs[min(i, len(msgs) - 1)])
     d = tempfile.mkdtemp()
     env = {**os.environ, "OPENAI_API_KEY": "sk-fake", "OPENAI_BASE_URL": srv.url}
+    env.pop("OPENROUTER_API_KEY", None)
     p = subprocess.run([PY, str(script)], input="".join(x + "\n" for x in inputs),
                        capture_output=True, text=True, cwd=d, env=env, timeout=120)
     srv.close()
@@ -65,6 +66,7 @@ srv = FakeServer(lambda b, i: [
     reply("I added shout(), which returns the greeting in capital letters."),
 ][min(i, 3)])
 env = {**os.environ, "OPENAI_API_KEY": "sk-fake", "OPENAI_BASE_URL": srv.url}
+env.pop("OPENROUTER_API_KEY", None)
 p = subprocess.run([PY, str(C / "ch05_read_list.py")], input="Add a shout() function to greet.py\nexit\n",
                    capture_output=True, text=True, cwd=d5, env=env, timeout=60)
 srv.close()

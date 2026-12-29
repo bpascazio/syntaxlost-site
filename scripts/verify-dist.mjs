@@ -535,8 +535,9 @@ if (tutorials.includes('>Preview<') || tutorials.includes('>Preview</a>')) {
   if (!(plugAt >= 0 && openAt > plugAt)) {
     fail('tutorials index Journeyman order should put OpenRouter after plug-into-external-mcp-servers');
   }
-  if (!(agentAt >= 0 && reasonAt > agentAt && cacheAt > reasonAt && editAt > cacheAt)) {
-    fail('tutorials index Craftsman order should be coding-agent, reasoning, context, then smarter editing');
+  const skillsAt = tutorials.indexOf('Give the coding agent skills');
+  if (!(agentAt >= 0 && skillsAt > agentAt && reasonAt > skillsAt && cacheAt > reasonAt && editAt > cacheAt)) {
+    fail('tutorials index Craftsman order should be coding-agent, skills, reasoning, context, then smarter editing');
   }
   const reviewAt = tutorials.indexOf('How to build an AI code reviewer');
   const bookAt = tutorials.indexOf('Teach a model a book: fine-tune Qwen on Paradise Lost');
@@ -639,17 +640,29 @@ if (!tutorial6.includes('essay-copy.js')) fail('Journeyman Tutorial 5 missing co
 if (!tutorial.includes('Craftsman · 1')) fail('coding-agent page missing Craftsman Tutorial 1 label');
 if (!tutorial.includes('Craftsman · Tutorial 1')) fail('coding-agent brand missing Craftsman Tutorial 1');
 if (tutorial.includes('Master · 1')) fail('coding-agent page still labeled Master · 1');
-if (!tutorial.includes('Master · Tutorial 1')) fail('coding-agent page missing Master Tutorial 1 Next link');
+if (!tutorial.includes('Craftsman · Tutorial 2')) fail('coding-agent page missing Craftsman Tutorial 2 Next link');
 if (tutorial.includes('Journeyman · Tutorial 1')) fail('coding-agent page still labeled Journeyman Tutorial 1');
 if (tutorial.includes('Tutorial 5')) fail('coding-agent page still labeled Tutorial 5');
 if (tutorial.includes('Tutorial 4 · in Python')) fail('coding-agent page still labeled Tutorial 4');
-if (!tutorial.includes('/tutorials/test-prompts-with-promptfoo/')) {
-  fail('coding-agent page missing Craftsman Tutorial 2 Next link');
+if (!tutorial.includes('/tutorials/agent-skills/')) {
+  fail('coding-agent page missing the skills tutorial link');
 }
+if (!tutorial.includes('agentskills.io')) fail('coding-agent page missing the Agent Skills link');
+const skillsLesson = read('tutorials/agent-skills/index.html');
+if (!skillsLesson.includes('Craftsman · 2')) fail('skills lesson missing Craftsman Tutorial 2 badge');
+if (!skillsLesson.includes('Give the coding agent skills')) fail('skills lesson missing title');
+if (!skillsLesson.includes('https://agentskills.io/specification')) fail('skills lesson missing the Agent Skills spec');
+if (!skillsLesson.includes('activate_skill')) fail('skills lesson missing activate_skill');
+if (!skillsLesson.includes('.agents/skills/')) fail('skills lesson missing the skills folder');
+if (!skillsLesson.includes('/tutorials/coding-agent/')) fail('skills lesson missing the coding-agent link');
+if (!skillsLesson.includes('/tutorials/test-prompts-with-promptfoo/')) {
+  fail('skills lesson missing Master Tutorial 1 Next link');
+}
+if (!skillsLesson.includes('essay-copy.js')) fail('skills lesson missing copy script');
 if (!tutorial.includes('id="ch10-harness"')) {
   fail('coding-agent Chapter 10 missing harness subsection');
 }
-if (!tutorial.includes('From this 247-line agent to Claude Code')) {
+if (!tutorial.includes('From this 263-line agent to Claude Code')) {
   fail('coding-agent Chapter 10 missing Claude Code harness heading');
 }
 if (!tutorial.includes('What separates it from a production coding agent is the')) {
@@ -883,7 +896,7 @@ for (const id of ids) {
   if (!tutorial.includes(`id="${id}"`)) fail(`tutorial missing #${id}`);
 }
 const copies = tutorial.match(/class="copy"/g)?.length ?? 0;
-if (copies < 85) fail(`tutorial has ${copies} copy buttons`);
+if (copies < 79) fail(`tutorial has ${copies} copy buttons`);
 if (!tutorial.includes('/scripts/tutorial.js')) fail('tutorial copy script missing');
 if (!tutorial.includes('coding-agent-tutorial.zip')) fail('tutorial download missing');
 if (!tutorial.includes('Troubleshooting')) fail('troubleshooting appendix missing');

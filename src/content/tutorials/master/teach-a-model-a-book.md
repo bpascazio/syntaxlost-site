@@ -480,4 +480,4 @@ Optional next step: convert or quantize for [llama-server](/tutorials/llama-serv
 - **Q&A fine-tuning** is what moved most of our fixed questions — with hand-checked labels, not vibes.
 - **RAG** ([Craftsman search](/tutorials/search-a-codebase-by-meaning/)) and fine-tuning solve different problems; start with the cheaper one that fits the job.
 
-Next: take the same eval habit into [Master · Tutorial 1](/tutorials/test-prompts-with-promptfoo/) and turn these six questions into a pass/fail grid you re-run after every training change.
+Next: [Master · 6](/tutorials/evolve-your-agent-into-pi/) — take the Craftsman coding agent, point it at OpenRouter, and evolve it into the Pi harness. When you want a pass/fail grid for prompts like the six questions above, [Master · 1](/tutorials/test-prompts-with-promptfoo/) is still the eval bench.

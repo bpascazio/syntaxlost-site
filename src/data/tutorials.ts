@@ -50,7 +50,7 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'master',
     label: 'Master',
     description:
-      'Deep systems — prompt evals, search by meaning, structured output, an AI code reviewer, and teaching a model a book.',
+      'Deep systems — prompt evals, search, reviewers, fine-tuning, and evolving your coding agent into Pi on OpenRouter.',
   },
   {
     id: 'industrial-revolution',
@@ -319,6 +319,17 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'master',
     order: 6,
+    slug: 'evolve-your-agent-into-pi',
+    title: 'Evolve your coding agent into Pi on OpenRouter',
+    description:
+      'Point your 247-line Python coding agent at OpenRouter, install Pi, map every tool to the Pi harness, add AGENTS.md and a confirm-before-bash extension, then run the same task headless.',
+    href: '/tutorials/evolve-your-agent-into-pi/',
+    status: 'live',
+    meta: ['Master', 'Pi', 'OpenRouter', '~45\u00A0min'],
+  },
+  {
+    tier: 'master',
+    order: 7,
     slug: 'tracing-agents-and-real-world-coding-tests',
     title: 'Tracing agents and real-world coding tests',
     description:

@@ -77,6 +77,7 @@ const pages = [
   'tutorials/search-a-codebase-by-meaning/index.html',
   'tutorials/build-an-ai-code-reviewer/index.html',
   'tutorials/teach-a-model-a-book/index.html',
+  'tutorials/evolve-your-agent-into-pi/index.html',
   'tutorials/test-prompts-with-promptfoo/index.html',
   'first-principles/index.html',
   'about/index.html',
@@ -174,15 +175,17 @@ if (!home.includes('Test your prompts and LLM apps with promptfoo')) fail('home 
 if (!home.includes('/tutorials/test-prompts-with-promptfoo/')) fail('home missing Craftsman Tutorial 2 link');
 if (!home.includes('Search a codebase by meaning')) fail('home missing Craftsman Tutorial 3');
 if (!home.includes('/tutorials/search-a-codebase-by-meaning/')) fail('home missing Craftsman Tutorial 3 link');
-if (!home.includes('How to build an AI code reviewer')) fail('home missing Master Tutorial 1');
-if (!home.includes('/tutorials/build-an-ai-code-reviewer/')) fail('home missing Master Tutorial 1 link');
-if (!home.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')) fail('home missing Master Tutorial 2');
-if (!home.includes('/tutorials/teach-a-model-a-book/')) fail('home missing Master Tutorial 2 link');
-if (!home.includes('Structured outputs and guaranteed JSON')) fail('home missing Craftsman Tutorial 4');
-if (!home.includes('Reasoning models and thinking time')) fail('home missing Craftsman Tutorial 5');
-if (!home.includes('Managing context and prompt caching')) fail('home missing Craftsman Tutorial 6');
-if (!home.includes('Smarter code editing and navigation')) fail('home missing Master Tutorial 3');
-if (!home.includes('Tracing agents and real-world coding tests')) fail('home missing Master Tutorial 4');
+if (!home.includes('How to build an AI code reviewer')) fail('home missing Master code reviewer');
+if (!home.includes('/tutorials/build-an-ai-code-reviewer/')) fail('home missing Master code reviewer link');
+if (!home.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')) fail('home missing Master teach-a-book');
+if (!home.includes('/tutorials/teach-a-model-a-book/')) fail('home missing Master teach-a-book link');
+if (!home.includes('Evolve your coding agent into Pi on OpenRouter')) fail('home missing Master Pi tutorial');
+if (!home.includes('/tutorials/evolve-your-agent-into-pi/')) fail('home missing Master Pi tutorial link');
+if (!home.includes('Structured outputs and guaranteed JSON')) fail('home missing Master structured JSON');
+if (!home.includes('Reasoning models and thinking time')) fail('home missing Craftsman reasoning');
+if (!home.includes('Managing context and prompt caching')) fail('home missing Craftsman context');
+if (!home.includes('Smarter code editing and navigation')) fail('home missing Craftsman smarter editing');
+if (!home.includes('Tracing agents and real-world coding tests')) fail('home missing Master tracing');
 if (!home.includes('Sandboxing agents safely')) fail('home missing Industrial Revolution Tutorial 1');
 if (!home.includes('Running teams of coding agents')) fail('home missing Industrial Revolution Tutorial 2');
 if (home.includes('craft-preview-empty')) {
@@ -448,24 +451,27 @@ if (!tutorials.includes('Connect to a cloud model gateway')) fail('tutorials ind
 if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing Craftsman Tutorial 1');
 if (!tutorials.includes('Test your prompts and LLM apps with promptfoo')) fail('tutorials index missing Craftsman Tutorial 2');
 if (!tutorials.includes('Search a codebase by meaning')) fail('tutorials index missing Craftsman Tutorial 3');
-if (!tutorials.includes('How to build an AI code reviewer')) fail('tutorials index missing Master Tutorial 1');
+if (!tutorials.includes('How to build an AI code reviewer')) fail('tutorials index missing Master code reviewer');
 if (!tutorials.includes('Teach a model a book: fine-tune Qwen on Paradise Lost')) {
-  fail('tutorials index missing Master Tutorial 2');
+  fail('tutorials index missing Master teach-a-book');
+}
+if (!tutorials.includes('Evolve your coding agent into Pi on OpenRouter')) {
+  fail('tutorials index missing Master Pi tutorial');
 }
 if (!tutorials.includes('Structured outputs and guaranteed JSON')) {
-  fail('tutorials index missing Craftsman Tutorial 4');
+  fail('tutorials index missing Master structured JSON');
 }
 if (!tutorials.includes('Reasoning models and thinking time')) {
-  fail('tutorials index missing Craftsman Tutorial 5');
+  fail('tutorials index missing Craftsman reasoning');
 }
 if (!tutorials.includes('Managing context and prompt caching')) {
-  fail('tutorials index missing Craftsman Tutorial 6');
+  fail('tutorials index missing Craftsman context');
 }
 if (!tutorials.includes('Smarter code editing and navigation')) {
-  fail('tutorials index missing Master Tutorial 3');
+  fail('tutorials index missing Craftsman smarter editing');
 }
 if (!tutorials.includes('Tracing agents and real-world coding tests')) {
-  fail('tutorials index missing Master Tutorial 4');
+  fail('tutorials index missing Master tracing');
 }
 if (!tutorials.includes('Sandboxing agents safely')) {
   fail('tutorials index missing Industrial Revolution Tutorial 1');
@@ -485,23 +491,24 @@ if (!tutorials.includes('Journeyman · MCP')) fail('tutorials index missing Jour
 if (!tutorials.includes('Journeyman · MCP clients')) fail('tutorials index missing Journeyman Tutorial 4 badge');
 if (!tutorials.includes('Journeyman · Cloud gateway')) fail('tutorials index missing Journeyman Tutorial 5 badge');
 if (!tutorials.includes('Craftsman · 10 chapters')) fail('tutorials index missing Craftsman Tutorial 1 badge');
-if (!tutorials.includes('Master · promptfoo')) fail('tutorials index missing Master Tutorial 1 promptfoo badge');
-if (!tutorials.includes('Master · Embeddings')) fail('tutorials index missing Master Tutorial 2 search badge');
-if (!tutorials.includes('Master · JSON · Grammar')) fail('tutorials index missing Master Tutorial 3 JSON badge');
-if (!tutorials.includes('Craftsman · Reasoning')) fail('tutorials index missing Craftsman Tutorial 2 badge');
+if (!tutorials.includes('Master · promptfoo')) fail('tutorials index missing Master promptfoo badge');
+if (!tutorials.includes('Master · Embeddings')) fail('tutorials index missing Master search badge');
+if (!tutorials.includes('Master · JSON · Grammar')) fail('tutorials index missing Master JSON badge');
+if (!tutorials.includes('Craftsman · Reasoning')) fail('tutorials index missing Craftsman reasoning badge');
 if (!tutorials.includes('Craftsman · Context · Caching')) {
-  fail('tutorials index missing Craftsman Tutorial 6 badge');
+  fail('tutorials index missing Craftsman context badge');
 }
 if (tutorials.includes('Craftsman · Coming soon')) fail('tutorials index still marks Craftsman Tutorial 1 coming soon');
 if (tutorials.includes('Master · 10 chapters')) fail('tutorials index still marks coding-agent as Master');
 if (tutorials.includes('Craftsman · Cloud gateway')) {
   fail('tutorials index still marks OpenRouter as Craftsman');
 }
-if (!tutorials.includes('Master · Code review')) fail('tutorials index missing Master Tutorial 1 badge');
-if (!tutorials.includes('Master · Fine-tuning')) fail('tutorials index missing Master Tutorial 2 badge');
-if (!tutorials.includes('Craftsman · Diffs · LSP')) fail('tutorials index missing Craftsman Tutorial 4 badge');
+if (!tutorials.includes('Master · Code review')) fail('tutorials index missing Master code-review badge');
+if (!tutorials.includes('Master · Fine-tuning')) fail('tutorials index missing Master fine-tuning badge');
+if (!tutorials.includes('Master · Pi · OpenRouter')) fail('tutorials index missing Master Pi badge');
+if (!tutorials.includes('Craftsman · Diffs · LSP')) fail('tutorials index missing Craftsman smarter-editing badge');
 if (!tutorials.includes('Master · Tracing · Benchmarks')) {
-  fail('tutorials index missing Master Tutorial 4 badge');
+  fail('tutorials index missing Master tracing badge');
 }
 if (!tutorials.includes('Industrial Revolution')) fail('tutorials index missing Industrial Revolution label');
 if (!tutorials.includes('Industrial Revolution · Sandboxes')) {
@@ -541,9 +548,22 @@ if (tutorials.includes('>Preview<') || tutorials.includes('>Preview</a>')) {
   }
   const reviewAt = tutorials.indexOf('How to build an AI code reviewer');
   const bookAt = tutorials.indexOf('Teach a model a book: fine-tune Qwen on Paradise Lost');
+  const piAt = tutorials.indexOf('Evolve your coding agent into Pi on OpenRouter');
   const traceAt = tutorials.indexOf('Tracing agents and real-world coding tests');
-  if (!(promptAt > editAt && searchAt > promptAt && jsonAt > searchAt && reviewAt > jsonAt && bookAt > reviewAt && traceAt > bookAt)) {
-    fail('tutorials index Master order should be promptfoo, search, structured JSON, reviewer, teach-a-book, then tracing');
+  if (
+    !(
+      promptAt > editAt &&
+      searchAt > promptAt &&
+      jsonAt > searchAt &&
+      reviewAt > jsonAt &&
+      bookAt > reviewAt &&
+      piAt > bookAt &&
+      traceAt > piAt
+    )
+  ) {
+    fail(
+      'tutorials index Master order should be promptfoo, search, structured JSON, reviewer, teach-a-book, Pi, then tracing',
+    );
   }
   if (!(agentAt < reviewAt)) {
     fail('tutorials index should list coding-agent in Craftsman before Master reviewer');
@@ -876,6 +896,49 @@ if (!master2.includes('<table')) fail('Master Tutorial 2 missing before/after ta
 if (!master2.includes('prepare_book.py')) fail('Master Tutorial 2 missing prepare_book.py');
 if (!master2.includes('train_cpt.py')) fail('Master Tutorial 2 missing train_cpt.py');
 if (!master2.includes('train_sft.py')) fail('Master Tutorial 2 missing train_sft.py');
+if (!master2.includes('/tutorials/evolve-your-agent-into-pi/')) {
+  fail('Master teach-a-book missing Pi Next link');
+}
+if (!master2.includes('Master · 6')) {
+  fail('Master teach-a-book should point Next at Master · 6');
+}
+
+const masterPi = read('tutorials/evolve-your-agent-into-pi/index.html');
+if (!masterPi.includes('Master · 6')) fail('Master Pi tutorial missing tier badge');
+if (!masterPi.includes('Evolve your coding agent into Pi on OpenRouter')) {
+  fail('Master Pi tutorial missing title');
+}
+if (!masterPi.includes('@earendil-works/pi-coding-agent')) {
+  fail('Master Pi tutorial missing npm package name');
+}
+if (!masterPi.includes('1.12.0')) fail('Master Pi tutorial missing verified Pi version');
+if (!masterPi.includes('OPENROUTER_API_KEY')) fail('Master Pi tutorial missing OPENROUTER_API_KEY');
+if (!masterPi.includes('openrouter/qwen/qwen3.5-9b')) {
+  fail('Master Pi tutorial missing OpenRouter model id form');
+}
+if (!masterPi.includes('--tools') || !masterPi.includes('read,grep,find,ls')) {
+  fail('Master Pi tutorial missing read-only tools allowlist');
+}
+if (!masterPi.includes('confirm-bash.ts')) fail('Master Pi tutorial missing confirm-bash extension');
+if (!masterPi.includes('tool_call')) fail('Master Pi tutorial missing tool_call extension hook');
+if (!masterPi.includes('--no-session') || !masterPi.includes(' -p')) {
+  fail('Master Pi tutorial missing print-mode command');
+}
+if (!masterPi.includes('AGENTS.md')) fail('Master Pi tutorial missing AGENTS.md');
+if (!masterPi.includes('/tutorials/coding-agent/')) {
+  fail('Master Pi tutorial missing Craftsman coding-agent link');
+}
+if (!masterPi.includes('/tutorials/openrouter/')) {
+  fail('Master Pi tutorial missing Journeyman OpenRouter link');
+}
+if (!masterPi.includes('arxiv.org/abs/2612.05657')) {
+  fail('Master Pi tutorial missing HarnessTax primary source');
+}
+if (!masterPi.includes('Illustrative')) {
+  fail('Master Pi tutorial should label non-live sample output');
+}
+if (!masterPi.includes('essay-copy.js')) fail('Master Pi tutorial missing copy script');
+if (!masterPi.includes('<table')) fail('Master Pi tutorial missing mapping table');
 const ids = [
   'intro',
   'ch1',
@@ -962,6 +1025,7 @@ for (const page of [
   'tutorials/search-a-codebase-by-meaning/index.html',
   'tutorials/build-an-ai-code-reviewer/index.html',
   'tutorials/teach-a-model-a-book/index.html',
+  'tutorials/evolve-your-agent-into-pi/index.html',
   'tutorials/test-prompts-with-promptfoo/index.html',
   'first-principles/index.html',
   'about/index.html',

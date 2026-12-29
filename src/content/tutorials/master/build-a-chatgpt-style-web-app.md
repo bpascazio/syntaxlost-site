@@ -63,13 +63,17 @@ Put your key in this terminal session, with your real key in place of `sk-or-...
 export OPENROUTER_API_KEY="sk-or-..."
 ```
 
+Every file in this lesson shows its name above the code, next to a **Copy as command** button. Click it, paste into this terminal, and press Enter, and the file appears in `web-chat`, ready to run. Typing the code yourself works just as well, and it's the surest way to learn each line.
+
+> **Side note: what the command does.** It starts with `cat > chat_server.py <<'EOF'` and ends with a line that says `EOF`. Your shell writes every line in between into the file, exactly as shown. `>` starts the file fresh, and `>>` adds to its end, which is how parts 2 and 3 join part 1. The quotes around `'EOF'` tell the shell to leave the code alone, so characters like `$` and `!` arrive as written. Like any command from the web, it's worth a glance before you paste.
+
 ## 4. The server: `chat_server.py`
 
-Type the server in three parts, one after another, into a single file named `chat_server.py`.
+Type the server in three parts, one after another, into a single file named `chat_server.py`. With **Copy as command**, paste the parts in order: part 1 starts the file, and parts 2 and 3 add to the end of it. If a paste goes wrong, start again from part 1.
 
 **Part 1: the switch and the history.** The switch at the top is the same one you added in Journeyman 5. If `OPENROUTER_API_KEY` is set, the server calls OpenRouter. If not, it calls `llama-server` on your laptop. Below it are three small helpers for the `chats/` folder.
 
-```python
+```python file=chat_server.py
 import json, os, re, time, urllib.request, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -116,7 +120,7 @@ Each chat gets a random 32-character id, and its file is `chats/<id>.json`. `fin
 - It loops over `choices` instead of assuming there's always one. A cloud stream can end with a chunk that only reports token usage, and this skips it.
 - When OpenRouter reports an error in the middle of a stream, it raises it so you see it in the chat.
 
-```python
+```python file=chat_server.py append
 def stream_reply(messages):
     """Journeyman Tutorial 1's streaming call, plus the OpenRouter switch."""
     body = {"messages": messages, "stream": True, "temperature": 0.7}
@@ -155,7 +159,7 @@ def stream_reply(messages):
 | `POST /api/chats` | Starts a new, empty chat |
 | `POST /api/chats/<id>/messages` | Adds your message and streams the reply |
 
-```python
+```python file=chat_server.py append
 class Handler(BaseHTTPRequestHandler):
     def send_body(self, body, content_type):
         self.send_response(200)
@@ -234,7 +238,7 @@ The interesting part is sending a message. Follow it from the top:
 
 Save this next to `chat_server.py` as `index.html`. The top half is the look: a dark sidebar, your messages in bubbles on the right, and the assistant's replies on the left. The bottom half is a little JavaScript that talks to the server.
 
-```html
+```html file=index.html
 <!doctype html>
 <html lang="en">
 <head>

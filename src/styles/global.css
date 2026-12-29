@@ -1264,6 +1264,36 @@ html.js .essay .copy {
   border-color: var(--tip-bd);
 }
 
+.essay .code-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.95rem;
+  background: var(--code-head);
+  border-bottom: 1px solid var(--code-border);
+}
+
+.essay .code-file-name {
+  font: 600 0.8rem var(--mono);
+  color: var(--fg);
+}
+
+.essay .code-file-part {
+  font: 0.76rem var(--sans);
+  color: var(--muted);
+}
+
+.essay .code-file-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.essay .code-file .copy {
+  position: static;
+}
+
 .craft-tier {
   max-width: 46rem;
   margin: 2.4rem 0 0;

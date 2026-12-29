@@ -984,6 +984,15 @@ if (!masterWebChat.includes('/tutorials/evolve-your-agent-into-pi/') || !masterW
 }
 if (!masterWebChat.includes('essay-callout')) fail('Master web chat tutorial missing callout markup');
 if (!masterWebChat.includes('essay-copy.js')) fail('Master web chat tutorial missing copy script');
+if ((masterWebChat.match(/data-file="chat_server\.py"/g)?.length ?? 0) !== 3) {
+  fail('Master web chat tutorial should tag all three chat_server.py parts with data-file');
+}
+if ((masterWebChat.match(/data-append/g)?.length ?? 0) !== 2) {
+  fail('Master web chat tutorial should mark chat_server.py parts 2 and 3 as append');
+}
+if (!masterWebChat.includes('data-file="index.html"')) fail('Master web chat tutorial missing index.html file tag');
+if (!masterWebChat.includes('Copy as command')) fail('Master web chat tutorial missing Copy as command explanation');
+if (!read('scripts/essay-copy.js').includes('Copy as command')) fail('copy script missing Copy as command button');
 
 const masterRadar = read('tutorials/ai-news-radar-with-horizon/index.html');
 if (!masterRadar.includes('Master · 3')) fail('Master Horizon tutorial missing tier badge');

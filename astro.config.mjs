@@ -3,6 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { rehypeTutorialCallouts } from './src/lib/rehype-tutorial-callouts.ts';
 import { remarkMermaidBlocks } from './src/lib/remark-mermaid-blocks.ts';
 import { remarkToolNotes } from './src/lib/remark-tool-notes.ts';
+import { shikiFileBlocks } from './src/lib/shiki-file-blocks.ts';
 
 export default defineConfig({
   site: 'https://syntaxlost.com',
@@ -14,5 +15,8 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkToolNotes, remarkMermaidBlocks],
     rehypePlugins: [rehypeTutorialCallouts],
+    shikiConfig: {
+      transformers: [shikiFileBlocks()],
+    },
   },
 });

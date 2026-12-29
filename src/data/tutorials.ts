@@ -50,7 +50,7 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'master',
     label: 'Master',
     description:
-      'Deep systems — a web chat app on OpenRouter, evolving your coding agent into Pi, an LLM-as-judge news radar, then prompt evals, search, reviewers, and fine-tuning.',
+      'Deep systems — a web chat app on OpenRouter that gains MCP tools, evolving your coding agent into Pi, an LLM-as-judge news radar, then prompt evals, search, reviewers, and fine-tuning.',
   },
   {
     id: 'industrial-revolution',
@@ -275,6 +275,17 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'master',
     order: 2,
+    slug: 'give-your-web-chat-tools',
+    title: 'Give your web chat tools',
+    description:
+      'Plug hand-picked MCP servers into the web chat — your Journeyman calculator, clock, and fetch, Context7 for library docs, DeepWiki for GitHub repos, and optional Exa web search — and watch each tool call stream in.',
+    href: '/tutorials/give-your-web-chat-tools/',
+    status: 'live',
+    meta: ['Master', 'MCP tools', 'Web chat'],
+  },
+  {
+    tier: 'master',
+    order: 3,
     slug: 'evolve-your-agent-into-pi',
     title: 'Evolve your coding agent into Pi on OpenRouter',
     description:
@@ -285,7 +296,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 3,
+    order: 4,
     slug: 'ai-news-radar-with-horizon',
     title: 'Build an AI news radar: LLM-as-judge with Horizon',
     description:
@@ -296,7 +307,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 4,
+    order: 5,
     slug: 'test-prompts-with-promptfoo',
     title: 'Test your prompts and LLM apps with promptfoo',
     description:
@@ -307,7 +318,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 5,
+    order: 6,
     slug: 'search-a-codebase-by-meaning',
     title: 'Search a codebase by meaning',
     description:
@@ -318,7 +329,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 6,
+    order: 7,
     slug: 'structured-outputs-and-guaranteed-json',
     title: 'Structured outputs and guaranteed JSON',
     description:
@@ -329,7 +340,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 7,
+    order: 8,
     slug: 'build-an-ai-code-reviewer',
     title: 'How to build an AI code reviewer',
     description:
@@ -340,7 +351,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 8,
+    order: 9,
     slug: 'teach-a-model-a-book',
     title: 'Teach a model a book: fine-tune Qwen on Paradise Lost',
     description:
@@ -351,7 +362,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 9,
+    order: 10,
     slug: 'tracing-agents-and-real-world-coding-tests',
     title: 'Tracing agents and real-world coding tests',
     description:

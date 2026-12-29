@@ -466,7 +466,7 @@ Each of these ideas fits in an afternoon:
 - **Rename and delete.** Add a `DELETE /api/chats/<id>` route that calls `path.unlink()`, and a small button next to each chat.
 - **A model picker.** Put a dropdown on the page, send the model name along with each message, and save it in the chat file.
 - **A Stop button.** Pass an `AbortController` signal to `fetch` and cancel the stream when you click it.
-- **Tools.** Bring the tool loop from [Journeyman · Tutorial 2](/tutorials/give-it-tools/) into the server, so the web assistant can act as well as talk.
+- **Tools.** Bring the tool loop from [Journeyman · Tutorial 2](/tutorials/give-it-tools/) into the server, so the web assistant can act as well as talk. [Master · Tutorial 2](/tutorials/give-your-web-chat-tools/) does exactly that with MCP servers.
 - **Shorter history.** Every message resends the whole chat. Sending only the last 20 messages keeps long chats fast and cheap.
 
-Next: [Master · Tutorial 2](/tutorials/evolve-your-agent-into-pi/) — take the Craftsman coding agent onto OpenRouter and evolve it into the Pi harness.
+Next: [Master · Tutorial 2](/tutorials/give-your-web-chat-tools/) — give this web chat tools through MCP: a calculator, a clock, library docs, GitHub repo answers, and web search.

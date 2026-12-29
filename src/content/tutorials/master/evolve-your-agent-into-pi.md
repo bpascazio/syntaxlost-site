@@ -5,7 +5,7 @@ description: >-
   then install the Pi harness and map every piece — tools, AGENTS.md, a real
   permission extension, and headless print mode.
 pubDate: 2026-12-29
-order: 2
+order: 3
 ---
 
 **TL;DR:** Your [Craftsman · 1](/tutorials/coding-agent/) `agent.py` is already the core of a coding agent: a model, a tool loop, and a few tools. [Pi](https://pi.dev) is that same loop with a small, MIT-licensed harness around it — terminal UI, OpenRouter and dozens of other providers, `AGENTS.md`, extensions, and a print mode for scripts. In this lesson you point your Python agent at OpenRouter, install Pi **1.12.0**, run the same small task, port your system rules into `AGENTS.md`, load a real confirm-before-bash extension, and finish with a headless `-p` command.
@@ -248,6 +248,6 @@ From Pi's own README: powerful defaults, but **no** built-in sub-agents and **no
 
 **Trust and safety.** `bash` is a real shell as your user. Prefer `~/pi-lab`-style throwaway folders, read-only allowlists for review, the confirm extension for destructive patterns, and OS/container isolation for anything that touches secrets or production. Project `.pi/` config is trust-gated (`--approve` / `--no-approve`); context files like `AGENTS.md` are not a sandbox.
 
-**Next reading.** Pi docs index: [github.com/earendil-works/pi/tree/main/packages/coding-agent/docs](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/docs). OpenRouter setup you already know: [Journeyman · 5](/tutorials/openrouter/). Eval the prompts you care about with [Master · 4](/tutorials/test-prompts-with-promptfoo/). When you want a harness that reviews merge requests instead of chatting in a repo, continue to [Master · 7](/tutorials/build-an-ai-code-reviewer/).
+**Next reading.** Pi docs index: [github.com/earendil-works/pi/tree/main/packages/coding-agent/docs](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/docs). OpenRouter setup you already know: [Journeyman · 5](/tutorials/openrouter/). Eval the prompts you care about with [Master · 5](/tutorials/test-prompts-with-promptfoo/). When you want a harness that reviews merge requests instead of chatting in a repo, continue to [Master · 8](/tutorials/build-an-ai-code-reviewer/).
 
-Next: [Master · Tutorial 3](/tutorials/ai-news-radar-with-horizon/) — build an LLM-as-judge that ranks the news against your interests, then run it as a full radar with Horizon. Keep the throwaway-folder habit, and when you want a pass/fail grid for the prompts you give Pi, put them through [Master · 4](/tutorials/test-prompts-with-promptfoo/).
+Next: [Master · Tutorial 4](/tutorials/ai-news-radar-with-horizon/) — build an LLM-as-judge that ranks the news against your interests, then run it as a full radar with Horizon. Keep the throwaway-folder habit, and when you want a pass/fail grid for the prompts you give Pi, put them through [Master · 5](/tutorials/test-prompts-with-promptfoo/).

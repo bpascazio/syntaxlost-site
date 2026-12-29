@@ -5,7 +5,7 @@ description: >-
   care about, learn to judge the judge, then run Horizon, a self-hosted AI news radar, on
   DeepSeek V4.1 Flash 1214 or your own llama-server.
 pubDate: 2026-12-29
-order: 3
+order: 4
 ---
 
 **TL;DR:** An **LLM-as-judge** is a model that reads something, compares it with a rubric you wrote, and returns a score and a reason as JSON. Your code makes the decision. In this lesson you build one in about 60 lines of Python. It ranks today's [Hacker News](https://news.ycombinator.com/) front page against a plain Markdown list of what you care about. Then you test it the way you'd test any judge, and watch it invent reasons, overcorrect, and settle down once you show it labeled examples. Finally you install [Horizon](https://github.com/Thysrael/Horizon), an open-source news radar that runs the same idea as a full pipeline: more sources, comments and article text as evidence, a score threshold, deduplication, a written Markdown digest, an MCP server, and an agent skill.
@@ -283,7 +283,7 @@ Last test: we judged six stories five times each, at two temperatures.
 
 At 0.8, the OpenRouter story landed anywhere from 2 to 8, so whether it reached you was a coin toss. At 0, every run agreed. So keep judges at temperature 0.
 
-Look at Claymation at temperature 0, though: 9, five times out of five, with the first prompt. Consistent and wrong. Temperature 0 makes a judge repeatable. Only a set of stories with scores you agree with tells you it's right, and that's what [Master · Tutorial 4](/tutorials/test-prompts-with-promptfoo/) builds.
+Look at Claymation at temperature 0, though: 9, five times out of five, with the first prompt. Consistent and wrong. Temperature 0 makes a judge repeatable. Only a set of stories with scores you agree with tells you it's right, and that's what [Master · Tutorial 5](/tutorials/test-prompts-with-promptfoo/) builds.
 
 ## 5. Meet Horizon
 
@@ -584,4 +584,4 @@ Each of these ideas fits in an afternoon:
 - **A judge panel.** Score the same stories with two models and only keep what both rate 7 or more.
 - **Delivery.** Horizon can send digests by email or webhook. The config docs in `docs/configuration.md` cover both.
 
-Next: [Master · Tutorial 4](/tutorials/test-prompts-with-promptfoo/) — turn your labeled examples into a pass/fail test suite, so every change to the judge gets checked against stories you've already scored.
+Next: [Master · Tutorial 5](/tutorials/test-prompts-with-promptfoo/) — turn your labeled examples into a pass/fail test suite, so every change to the judge gets checked against stories you've already scored.

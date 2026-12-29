@@ -1,10 +1,10 @@
 ---
-title: Agent-Assisted Coding in 2027
-description: A friendly look at where coding agents landed in 2026, and the simple setup I'd start 2027 with — Pi, OpenRouter, an AGENTS.md file, a couple of MCP servers, and a local model for quiet days.
+title: Agent-Assisted Development in 2027
+description: A friendly look at where coding agents landed in 2026, and the simple, low-cost setup I'd start 2027 with — Pi, DeepSeek V4.1 Flash on OpenRouter, an AGENTS.md file, a couple of MCP servers, and a local model for quiet days.
 pubDate: 2026-12-29
 ---
 
-Coding agents grew up this year. At the start of 2026 they felt like clever demos. By December, a lot of us were handing them real work: read the repo, run the tests, make the change, open a pull request, and wait for a review. With 2027 a few days away, here's what I think changed, and the setup I'd hand a friend who wants to start the new year well. My pick is Pi, a small open-source agent harness, and I'll walk you through why.
+Coding agents grew up this year. At the start of 2026 they felt like clever demos. By December, a lot of us were handing them real work: read the repo, run the tests, make the change, open a pull request, and wait for a review. With 2027 a few days away, here's what I think changed, and the setup I'd hand a friend who wants to start the new year well. My picks are Pi, a small open-source agent harness, and DeepSeek V4.1 Flash, a model that costs a tiny fraction of the big names. I'll walk you through why.
 
 <img
   class="woodcut-small"
@@ -61,6 +61,22 @@ Size is a big part of the story. Pi ships just four tools (read, write, edit, an
 
 If I had to sum up 2026 in one line, it would be this: **a small agent harness and a good model go further than a big prompt with the same model.**
 
+## The bigger saving: your model
+
+The harness is one part of the bill. The model is the bigger part, and here the gap is enormous. These are OpenRouter's prices on December 29, 2026:
+
+| Model | Input, per million tokens | Output, per million tokens | Context |
+|---|---|---|---|
+| `deepseek/deepseek-v4.1-flash-1214` | $0.015 | $0.06 | about 1M tokens |
+| `qwen/qwen3-coder-next` | $0.12 | $0.80 | about 262K tokens |
+| `anthropic/claude-sonnet-5.6` | $2 | $10 | about 1M tokens |
+
+Claude Sonnet 5.6 costs about **133 times** as much as DeepSeek V4.1 Flash to read and about **167 times** as much to write. Both can hold roughly a million tokens of context.
+
+Agents read far more than they write, because every step sends the conversation so far back to the model. So picture one busy day where an agent reads 10 million tokens and writes 1 million. On DeepSeek V4.1 Flash, that day costs about **21 cents**. On Claude Sonnet 5.6, it costs about **$30**. Prompt caching lowers both bills, and the gap stays just as wide.
+
+The harness tax was worth 2 to 5 times. The model choice is worth more than a hundred. That's why DeepSeek V4.1 Flash is the model I'd make everyone's default. It's open-weight, it reads a whole codebase's worth of context, and it lets you run an agent all day for pocket change. When a task truly needs a bigger model, switching is one setting in Pi, so you pay frontier prices only for the rare jobs that call for them.
+
 ## Why Pi is my pick
 
 [Pi](https://pi.dev/) began as Mario Zechner's open-source coding agent. In April 2026 he [joined Earendil](https://www.mariozechner.at/posts/2026-04-08-ive-sold-out/) and brought Pi along, and Earendil [announced it](https://earendil.com/posts/announcing-pi-and-lefos/) the same day. The code now lives at [`earendil-works/pi`](https://github.com/earendil-works/pi), its home is still [pi.dev](https://pi.dev/), and the core is still MIT-licensed.
@@ -95,15 +111,7 @@ pi --version
 
 These steps match the [Pi README](https://github.com/earendil-works/pi) and [pi.dev/download](https://pi.dev/download).
 
-**2. The gateway: OpenRouter.** One key, every model. I keep a strong closed model for everyday coding and a cheap open one for big batches of work. These names and prices come from OpenRouter's model list on December 29, 2026:
-
-| What it's for | Model | Price per million tokens, in / out |
-|---|---|---|
-| Everyday coding | `anthropic/claude-sonnet-5.6` | about $2 / $10 |
-| Strong and cheap, open weights | `deepseek/deepseek-v4.1-flash-1214` | about $0.015 / $0.06 |
-| Made for coding, open weights | `qwen/qwen3-coder-next` | about $0.12 / $0.80 |
-
-Set `OPENROUTER_API_KEY` and choose a model such as `openrouter/anthropic/claude-sonnet-5.6`. [Journeyman · 5](/tutorials/openrouter/) walks you through it.
+**2. The model: DeepSeek V4.1 Flash on OpenRouter.** OpenRouter gives you one key for every model, and DeepSeek V4.1 Flash is the one to make your default. Set `OPENROUTER_API_KEY` and choose `openrouter/deepseek/deepseek-v4.1-flash-1214` as Pi's model. Keep Qwen3 Coder Next or Claude Sonnet 5.6 in your back pocket for the occasional hard problem. [Journeyman · 5](/tutorials/openrouter/) walks you through the setup, and a low credit limit on your key keeps any surprises small.
 
 **3. House rules: `AGENTS.md`.** Put your build steps, test commands, code style, and anything the agent should stay away from in one file at the root of the repo. Big monorepos can add one per package.
 
@@ -111,7 +119,7 @@ Set `OPENROUTER_API_KEY` and choose a model such as `openrouter/anthropic/claude
 
 **5. One or two MCP servers.** [Context7](https://context7.com/), which serves up-to-date library docs, is a great first one ([Journeyman · 4](/tutorials/plug-into-external-mcp-servers/)). Start small and add more as you need them.
 
-**6. A local model for quiet days.** Keep `llama-server` and a Qwen model on your laptop for private or offline work ([Apprentice · 6](/tutorials/llama-server/)). It speaks the same API, so switching is just a different address.
+**6. A local model for quiet days.** Keep `llama-server` and a Qwen model on a machine of your own for private or offline work ([Apprentice · 6](/tutorials/llama-server/)). Mine runs on the machine I once built to run a flight simulator, so old hardware gets a second life. It speaks the same API, so switching is just a different address.
 
 **7. A safe place to work.** Give agents a git worktree or a container, and use throwaway folders for experiments. The agent's `bash` tool runs as you, with your permissions, so give it the same care you'd give your own terminal.
 
@@ -119,6 +127,6 @@ If you'd like to build this yourself, start with the Python coding agent in [Cra
 
 ## Looking ahead
 
-In 2026 the agent harness became as interesting as the model inside it. MCP and `AGENTS.md` made agents portable. Open models and OpenRouter made the model easy to swap. HarnessTax put numbers on something many of us had felt: a lean harness saves real money.
+In 2026 the agent harness became as interesting as the model inside it. MCP and `AGENTS.md` made agents portable. Open models and OpenRouter made the model easy to swap. HarnessTax put numbers on something many of us had felt: a lean harness saves real money, and a cheap, capable open model saves far more.
 
-So my plan for 2027 is happily simple: Pi, OpenRouter, an `AGENTS.md`, a couple of MCP servers, and a local Qwen for quiet days. That's plenty to do great work. Everything beyond it is a matter of taste, and I can't wait to see what you build on top of it.
+So my plan for 2027 is happily simple: Pi, DeepSeek V4.1 Flash on OpenRouter, an `AGENTS.md`, a couple of MCP servers, and a local Qwen for quiet days, running on the machine I once built to run a flight simulator. That's plenty to do great work. Everything beyond it is a matter of taste, and I can't wait to see what you build on top of it.

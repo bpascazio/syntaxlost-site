@@ -9,7 +9,8 @@ export default defineConfig({
   site: 'https://syntaxlost.com',
   trailingSlash: 'always',
   redirects: {
-    '/articles/agent-assisted-coding-in-2026/': '/articles/agent-assisted-coding-in-2027/',
+    '/articles/agent-assisted-coding-in-2026/': '/articles/agent-assisted-development-in-2027/',
+    '/articles/agent-assisted-coding-in-2027/': '/articles/agent-assisted-development-in-2027/',
   },
   integrations: [sitemap()],
   markdown: {

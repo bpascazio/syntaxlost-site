@@ -203,8 +203,8 @@ if (home.includes('/tutorials/structured-outputs-and-guaranteed-json/')) {
 if (home.includes('/tutorials/sandboxing-agents-safely/')) {
   fail('home should not link coming-soon Industrial Revolution Tutorial 1');
 }
-if (!home.includes('Agent-Assisted Coding in 2027')) fail('home missing agent-coding-2027 post');
-if (!home.includes('/articles/agent-assisted-coding-in-2027/')) fail('home missing agent-coding-2027 post link');
+if (!home.includes('Agent-Assisted Development in 2027')) fail('home missing agent-coding-2027 post');
+if (!home.includes('/articles/agent-assisted-development-in-2027/')) fail('home missing agent-coding-2027 post link');
 if (!home.includes('AI Is Convergence')) fail('home missing AI is convergence post');
 if (!home.includes('/articles/ai-is-convergence/')) fail('home missing AI is convergence post link');
 if (!home.includes("When AI Can&#39;t Open the App")) fail('home missing native apps post');
@@ -323,7 +323,7 @@ if (!fs.existsSync(path.join(dist, 'images/about-bob-woodcut.jpg'))) {
 
 if (!feed.includes('Anything Goes in AI')) fail('RSS missing Anything Goes in AI');
 if (!feed.includes('Why Did I Create Syntax Lost?')) fail('RSS missing the welcome post');
-if (!feed.includes('Agent-Assisted Coding in 2027')) fail('RSS missing agent-coding-2027 post');
+if (!feed.includes('Agent-Assisted Development in 2027')) fail('RSS missing agent-coding-2027 post');
 if (!feed.includes('AI Is Convergence')) fail('RSS missing AI is convergence post');
 if (!feed.includes("When AI Can&apos;t Open the App") && !feed.includes("When AI Can't Open the App")) {
   fail('RSS missing native apps post');
@@ -335,7 +335,7 @@ if (!feed.includes('<rss')) fail('RSS is not a feed');
 
 /* —— Articles index: posts present; lede flexible —— */
 assertNonEmpty('articles index lede', elementText(articles, 'p', 'lede'));
-if (!articles.includes('Agent-Assisted Coding in 2027')) fail('articles index missing agent-coding-2027 post');
+if (!articles.includes('Agent-Assisted Development in 2027')) fail('articles index missing agent-coding-2027 post');
 if (!articles.includes('AI Is Convergence')) fail('articles index missing AI is convergence post');
 if (!articles.includes("When AI Can&#39;t Open the App")) fail('articles index missing native apps post');
 if (!articles.includes('The AI Factory Engineer')) fail('articles index missing AI factory engineer post');
@@ -344,7 +344,7 @@ if (!articles.includes('Harness or Runtime?')) fail('articles index missing harn
 if (!articles.includes('Anything Goes in AI')) fail('articles index missing Anything Goes in AI');
 if (!articles.includes('Why Did I Create Syntax Lost?')) fail('articles index missing welcome post');
 {
-  const agentCodingAt = articles.indexOf('Agent-Assisted Coding in 2027');
+  const agentCodingAt = articles.indexOf('Agent-Assisted Development in 2027');
   const convergenceAt = articles.indexOf('AI Is Convergence');
   const nativeAppsAt = articles.indexOf("When AI Can&#39;t Open the App");
   const factoryAt = articles.indexOf('The AI Factory Engineer');
@@ -433,11 +433,11 @@ if (!fs.existsSync(path.join(dist, 'images/ai-native-apps-woodcut.jpg'))) {
   if (!sitemap.includes('https://syntaxlost.com/articles/when-ai-cant-open-the-app/')) {
     fail('sitemap missing native apps post');
   }
-  if (!sitemap.includes('https://syntaxlost.com/articles/agent-assisted-coding-in-2027/')) {
+  if (!sitemap.includes('https://syntaxlost.com/articles/agent-assisted-development-in-2027/')) {
     fail('sitemap missing agent-coding-2027 post');
   }
 }
-const agentCodingPost = read('articles/agent-assisted-coding-in-2027/index.html');
+const agentCodingPost = read('articles/agent-assisted-development-in-2027/index.html');
 if (!agentCodingPost.includes('agent-coding-2027-woodcut.jpg')) fail('agent-coding-2027 post missing woodcut');
 if (
   !agentCodingPost.includes("craftsman's workbench") &&
@@ -457,8 +457,8 @@ if (!agentCodingPost.includes('@earendil-works/pi-coding-agent')) {
 if (!agentCodingPost.includes('anthropic/claude-sonnet-5.6')) {
   fail('agent-coding-2027 post missing Claude Sonnet slug');
 }
-if (!agentCodingPost.includes('deepseek/deepseek-v4.1-flash-1214')) {
-  fail('agent-coding-2027 post missing DeepSeek slug');
+if (!agentCodingPost.includes('openrouter/deepseek/deepseek-v4.1-flash-1214')) {
+  fail('agent-coding-2027 post should recommend DeepSeek as the default Pi model');
 }
 if (!agentCodingPost.includes('/tutorials/evolve-your-agent-into-pi/')) {
   fail('agent-coding-2027 post missing Pi Master tutorial link');
@@ -470,8 +470,10 @@ if (!fs.existsSync(path.join(dist, 'images/agent-coding-2027-woodcut.jpg'))) {
   fail('missing agent-coding-2027-woodcut.jpg');
 }
 if (!agentCodingPost.includes('class="woodcut-small"')) fail('agent-coding-2027 post woodcut should use the small size');
-if (!read('articles/agent-assisted-coding-in-2026/index.html').includes('/articles/agent-assisted-coding-in-2027/')) {
-  fail('old agent-coding-2026 URL should redirect to the 2027 post');
+for (const oldSlug of ['agent-assisted-coding-in-2026', 'agent-assisted-coding-in-2027']) {
+  if (!read(`articles/${oldSlug}/index.html`).includes('/articles/agent-assisted-development-in-2027/')) {
+    fail(`old ${oldSlug} URL should redirect to the agent-assisted development post`);
+  }
 }
 
 /* —— Tutorials index: tiers/titles; intro lede flexible —— */

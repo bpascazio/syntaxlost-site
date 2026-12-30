@@ -209,8 +209,8 @@ if (home.includes('/tutorials/sandboxing-agents-safely/')) {
 }
 if (!home.includes('Agent-Assisted Development in 2027')) fail('home missing agent-coding-2027 post');
 if (!home.includes('/articles/agent-assisted-development-in-2027/')) fail('home missing agent-coding-2027 post link');
-if (!home.includes('AI Is Convergence')) fail('home missing AI is convergence post');
-if (!home.includes('/articles/ai-is-convergence/')) fail('home missing AI is convergence post link');
+if (!home.includes('The Killer App Is Code')) fail('home missing killer app post');
+if (!home.includes('/articles/the-killer-app-is-code/')) fail('home missing killer app post link');
 if (!home.includes('Your Mac Is Not a GPU Server')) fail('home missing Mac GPU server post');
 if (!home.includes('/articles/your-mac-is-not-a-gpu-server/')) fail('home missing Mac GPU server post link');
 if (!home.includes('>Thesis</a>')) fail('home missing Thesis hero button');
@@ -448,6 +448,9 @@ if (!fs.existsSync(path.join(dist, 'images/ai-native-apps-woodcut.jpg'))) {
   if (!sitemap.includes('https://syntaxlost.com/articles/your-mac-is-not-a-gpu-server/')) {
     fail('sitemap missing Mac GPU server post');
   }
+  if (!sitemap.includes('https://syntaxlost.com/articles/the-killer-app-is-code/')) {
+    fail('sitemap missing killer app post');
+  }
 }
 const agentCodingPost = read('articles/agent-assisted-development-in-2027/index.html');
 if (!agentCodingPost.includes('agent-coding-2027-woodcut.jpg')) fail('agent-coding-2027 post missing woodcut');
@@ -506,6 +509,21 @@ if (!macGpuPost.includes('class="woodcut-small"')) fail('Mac GPU server post woo
 if (!fs.existsSync(path.join(dist, 'images/mac-gpu-server-woodcut.jpg'))) {
   fail('missing mac-gpu-server-woodcut.jpg');
 }
+const killerAppPost = read('articles/the-killer-app-is-code/index.html');
+for (const href of [
+  '/tutorials/improve-your-web-chat/',
+  '/tutorials/coding-agent/',
+  'https://openrouter.ai/state-of-ai/2026',
+  'https://www.anthropic.com/research/impact-software-development',
+  'https://www.anthropic.com/research/anthropic-economic-index-september-2025-report',
+  'https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/',
+]) {
+  if (!killerAppPost.includes(href)) fail(`killer app post missing link ${href}`);
+}
+for (const needle of ['4.2%', '86,200', '5,714', '4.5 points']) {
+  if (!killerAppPost.includes(needle)) fail(`killer app post missing ${needle}`);
+}
+if (!killerAppPost.includes('<table')) fail('killer app post missing coding share table');
 
 /* —— Tutorials index: tiers/titles; intro lede flexible —— */
 assertNonEmpty('tutorials index lede', elementText(tutorials, 'p', 'lede'));

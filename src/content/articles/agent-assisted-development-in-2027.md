@@ -115,7 +115,7 @@ These steps match the [Pi README](https://github.com/earendil-works/pi) and [pi.
 
 **3. House rules: `AGENTS.md`.** Put your build steps, test commands, code style, and anything the agent should stay away from in one file at the root of the repo. Big monorepos can add one per package.
 
-**4. A safety extension.** Start with one that asks before running risky shell commands. The [Master Pi lesson](/tutorials/evolve-your-agent-into-pi/) builds exactly that. Add skills once you notice yourself repeating the same instructions.
+**4. A safety extension.** Start with one that asks before running risky shell commands. The [Craftsman Pi lesson](/tutorials/evolve-your-agent-into-pi/) builds exactly that. Add skills once you notice yourself repeating the same instructions.
 
 **5. One or two MCP servers.** [Context7](https://context7.com/), which serves up-to-date library docs, is a great first one ([Journeyman · 4](/tutorials/plug-into-external-mcp-servers/)). Start small and add more as you need them.
 

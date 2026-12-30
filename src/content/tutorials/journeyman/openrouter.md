@@ -1,6 +1,6 @@
 ---
 title: Connect to a cloud model gateway (OpenRouter)
-description: Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your coding agent.
+description: Call free, cheap, and frontier models through OpenRouter with one API key, then give your assistant a switch — local llama-server by default, a cloud model when the key is set, with tools and MCP working the same either way.
 pubDate: 2026-12-28
 order: 5
 ---
@@ -17,7 +17,7 @@ The small local Qwen is a great teacher. You can open its weights, watch every t
 
 You could sign up with OpenAI, Anthropic, Google, DeepSeek, and Alibaba one by one, learn five SDKs, and pay five bills. A **model gateway** gives you a single door instead: one address, one API key, one list of models, the cost of every request, and an automatic fallback when a provider is down.
 
-OpenRouter is that gateway for this lesson. It uses the same chat-completions format as `llama-server`, so your agent harness barely changes.
+OpenRouter is that gateway for this lesson. It uses the same chat-completions format as `llama-server`, so your assistant barely changes.
 
 ## 2. Get a key and keep it safe
 

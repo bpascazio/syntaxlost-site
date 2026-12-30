@@ -480,4 +480,4 @@ Optional next step: convert or quantize for [llama-server](/tutorials/llama-serv
 - **Q&A fine-tuning** is what moved most of our fixed questions — with hand-checked labels, not vibes.
 - **RAG** ([Craftsman search](/tutorials/search-a-codebase-by-meaning/)) and fine-tuning solve different problems; start with the cheaper one that fits the job.
 
-Next: tracing agents (Master · 10) is still on the press. Until then, [Master · 3](/tutorials/evolve-your-agent-into-pi/) takes the Craftsman coding agent, points it at OpenRouter, and evolves it into the Pi harness. When you want a pass/fail grid for prompts like the six questions above, [Master · 5](/tutorials/test-prompts-with-promptfoo/) is still the eval bench.
+Next: tracing agents (Master · 10) is still on the press. Until then, [Craftsman · 3](/tutorials/evolve-your-agent-into-pi/) takes the Craftsman coding agent, points it at OpenRouter, and evolves it into the Pi harness. When you want a pass/fail grid for prompts like the six questions above, [Master · 5](/tutorials/test-prompts-with-promptfoo/) is still the eval bench.

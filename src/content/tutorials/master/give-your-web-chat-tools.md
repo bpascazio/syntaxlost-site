@@ -1,5 +1,5 @@
 ---
-title: Give your web chat tools
+title: Give your web chat tools via MCP
 description: >-
   Plug MCP servers into the Master 1 web chat: your Journeyman calculator, clock, and
   fetch, Context7 for library docs, DeepWiki for any GitHub repo, and optional Exa web
@@ -608,7 +608,7 @@ The first terminal, running `mcp_server.py`, logs a line for every call to the l
 
 ## 8. Keep it safe
 
-**Start with tools that only read.** Every tool in this lesson looks something up. Before you add one that changes things, such as GitHub with a token, a filesystem server, or email, add a confirm step: the server sends a `confirm` event, and the page asks you before the tool runs. Pi, in the next lesson, has the same idea built in for shell commands.
+**Start with tools that only read.** Every tool in this lesson looks something up. Before you add one that changes things, such as GitHub with a token, a filesystem server, or email, add a confirm step: the server sends a `confirm` event, and the page asks you before the tool runs. Pi, in [Craftsman · Tutorial 3](/tutorials/evolve-your-agent-into-pi/), has the same idea built in for shell commands.
 
 **Treat tool results as data.** `fetch_url` and Exa bring in text from other people's pages, and a page can contain instructions aimed at your model. The system prompt, the six-round limit, and the visible `Using ...` lines are your defenses, and you see every call the model makes.
 
@@ -642,4 +642,4 @@ Each of these ideas fits in an afternoon:
 - **A confirm button** for tools that change things, as described in section 8.
 - **Tools on demand.** Past about 30 tools, give the model a single `search_tools` tool and add a tool's full description only when it asks. That's the pattern the MCP project recommends for big catalogs, and it's how Docker's MCP Gateway lets an agent pull servers from its catalog of 300+.
 
-Next: [Master · Tutorial 3](/tutorials/evolve-your-agent-into-pi/) — take the Craftsman coding agent onto OpenRouter and evolve it into the Pi harness, which brings its own tools and asks before it runs a command.
+Next: [Master · Tutorial 3](/tutorials/improve-your-web-chat/) — render replies as Markdown, delete chats with an ×, see the context size, tokens, and time after every exchange, and switch between light and dark mode.

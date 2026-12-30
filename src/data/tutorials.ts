@@ -44,13 +44,14 @@ export const tutorialTiers: TutorialTier[] = [
   {
     id: 'craftsman',
     label: 'Craftsman',
-    description: 'Advanced craft — a coding agent, skills, then reasoning, context, and sharper code edits.',
+    description:
+      'Advanced craft — a coding agent, skills, evolving it into Pi on OpenRouter, then reasoning, context, and sharper code edits.',
   },
   {
     id: 'master',
     label: 'Master',
     description:
-      'Deep systems — a web chat app on OpenRouter that gains MCP tools, evolving your coding agent into Pi, an LLM-as-judge news radar, then prompt evals, search, reviewers, and fine-tuning.',
+      'Deep systems — a web chat app on OpenRouter that gains MCP tools and a polished interface, then an LLM-as-judge news radar, prompt evals, search, reviewers, and fine-tuning.',
   },
   {
     id: 'industrial-revolution',
@@ -153,7 +154,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     tier: 'journeyman',
     order: 2,
     slug: 'give-it-tools',
-    title: 'Give it tools',
+    title: 'Give the assistant some tools',
     description:
       'Add function calling to the same assistant: the model requests a tool, your code runs it, and the result goes back into the conversation — calculator, time, web fetch, and a tool loop.',
     href: '/tutorials/give-it-tools/',
@@ -188,7 +189,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     slug: 'openrouter',
     title: 'Connect to a cloud model gateway (OpenRouter)',
     description:
-      'Swap base_url, api_key, and model to call frontier and open models through OpenRouter with one API key — compare quality, speed, and cost, and plug different cloud models into your coding agent.',
+      'Call free, cheap, and frontier models through OpenRouter with one API key, then give your assistant a switch — local llama-server by default, a cloud model when the key is set, with tools and MCP working the same either way.',
     href: '/tutorials/openrouter/',
     status: 'live',
     meta: ['Journeyman', 'Cloud gateway', '~25\u00A0min'],
@@ -231,6 +232,17 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'craftsman',
     order: 3,
+    slug: 'evolve-your-agent-into-pi',
+    title: 'Evolve your coding agent into Pi on OpenRouter',
+    description:
+      'Point your 247-line Python coding agent at OpenRouter, install Pi, map every tool to the Pi harness, add AGENTS.md and a confirm-before-bash extension, then run the same task headless.',
+    href: '/tutorials/evolve-your-agent-into-pi/',
+    status: 'live',
+    meta: ['Craftsman', 'Pi', 'OpenRouter', '~45\u00A0min'],
+  },
+  {
+    tier: 'craftsman',
+    order: 4,
     slug: 'reasoning-models-and-thinking-time',
     title: 'Reasoning models and thinking time',
     description:
@@ -241,7 +253,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'craftsman',
-    order: 4,
+    order: 5,
     slug: 'managing-context-and-prompt-caching',
     title: 'Managing context and prompt caching',
     description:
@@ -252,7 +264,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'craftsman',
-    order: 5,
+    order: 6,
     slug: 'smarter-code-editing-and-navigation',
     title: 'Smarter code editing and navigation',
     description:
@@ -276,7 +288,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     tier: 'master',
     order: 2,
     slug: 'give-your-web-chat-tools',
-    title: 'Give your web chat tools',
+    title: 'Give your web chat tools via MCP',
     description:
       'Plug hand-picked MCP servers into the web chat — your Journeyman calculator, clock, and fetch, Context7 for library docs, DeepWiki for GitHub repos, and optional Exa web search — and watch each tool call stream in.',
     href: '/tutorials/give-your-web-chat-tools/',
@@ -286,13 +298,13 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'master',
     order: 3,
-    slug: 'evolve-your-agent-into-pi',
-    title: 'Evolve your coding agent into Pi on OpenRouter',
+    slug: 'improve-your-web-chat',
+    title: 'Improve your web chat: Markdown, delete, token stats, and dark mode',
     description:
-      'Point your 247-line Python coding agent at OpenRouter, install Pi, map every tool to the Pi harness, add AGENTS.md and a confirm-before-bash extension, then run the same task headless.',
-    href: '/tutorials/evolve-your-agent-into-pi/',
+      'Render the model’s Markdown safely, delete chats with an ×, show the context size, tokens read and written, and time after every exchange, and switch between light and dark mode in the Syntax Lost style.',
+    href: '/tutorials/improve-your-web-chat/',
     status: 'live',
-    meta: ['Master', 'Pi', 'OpenRouter', '~45\u00A0min'],
+    meta: ['Master', 'Web chat', 'Markdown'],
   },
   {
     tier: 'master',

@@ -1,5 +1,5 @@
 ---
-title: Give it tools
+title: Give the assistant some tools
 description: Add function calling to the same assistant — the model requests a tool, your code runs it, and the result goes back into the conversation, with a calculator, the current time, a web fetch, and a tool loop.
 pubDate: 2026-12-27
 order: 2

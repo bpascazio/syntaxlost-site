@@ -368,4 +368,4 @@ Still outside this file:
 
 The format definition is the [Agent Skills specification](https://agentskills.io/specification). The loading steps follow [How to add skills support to your agent](https://agentskills.io/client-implementation/adding-skills-support).
 
-Next: [Master · Tutorial 1](/tutorials/build-a-chatgpt-style-web-app/) — turn the Journeyman assistant into a web chat app with saved chats, on OpenRouter. Reasoning models are the next Craftsman bench, still on the press.
+Next: [Craftsman · Tutorial 3](/tutorials/evolve-your-agent-into-pi/) — point this coding agent at OpenRouter and evolve it into the Pi harness, which brings its own tools and asks before it runs a command.

@@ -211,8 +211,8 @@ if (!home.includes('Agent-Assisted Development in 2027')) fail('home missing age
 if (!home.includes('/articles/agent-assisted-development-in-2027/')) fail('home missing agent-coding-2027 post link');
 if (!home.includes('AI Is Convergence')) fail('home missing AI is convergence post');
 if (!home.includes('/articles/ai-is-convergence/')) fail('home missing AI is convergence post link');
-if (!home.includes("When AI Can&#39;t Open the App")) fail('home missing native apps post');
-if (!home.includes('/articles/when-ai-cant-open-the-app/')) fail('home missing native apps post link');
+if (!home.includes('Your Mac Is Not a GPU Server')) fail('home missing Mac GPU server post');
+if (!home.includes('/articles/your-mac-is-not-a-gpu-server/')) fail('home missing Mac GPU server post link');
 if (!home.includes('>Thesis</a>')) fail('home missing Thesis hero button');
 if (!home.includes('href="/about/"')) fail('home missing About hero/footer link');
 if (!home.includes('First Principles')) fail('home first principles teaser missing');
@@ -339,6 +339,7 @@ if (!feed.includes('<rss')) fail('RSS is not a feed');
 
 /* —— Articles index: posts present; lede flexible —— */
 assertNonEmpty('articles index lede', elementText(articles, 'p', 'lede'));
+if (!articles.includes('Your Mac Is Not a GPU Server')) fail('articles index missing Mac GPU server post');
 if (!articles.includes('Agent-Assisted Development in 2027')) fail('articles index missing agent-coding-2027 post');
 if (!articles.includes('AI Is Convergence')) fail('articles index missing AI is convergence post');
 if (!articles.includes("When AI Can&#39;t Open the App")) fail('articles index missing native apps post');
@@ -348,6 +349,7 @@ if (!articles.includes('Harness or Runtime?')) fail('articles index missing harn
 if (!articles.includes('Anything Goes in AI')) fail('articles index missing Anything Goes in AI');
 if (!articles.includes('Why Did I Create Syntax Lost?')) fail('articles index missing welcome post');
 {
+  const macGpuAt = articles.indexOf('Your Mac Is Not a GPU Server');
   const agentCodingAt = articles.indexOf('Agent-Assisted Development in 2027');
   const convergenceAt = articles.indexOf('AI Is Convergence');
   const nativeAppsAt = articles.indexOf("When AI Can&#39;t Open the App");
@@ -362,6 +364,9 @@ if (!articles.includes('Why Did I Create Syntax Lost?')) fail('articles index mi
   }
   if (factoryAt < 0 || engineersAt < 0 || harnessAt < 0) {
     fail('articles index missing same-day Dec 27 posts');
+  }
+  if (!(macGpuAt >= 0 && macGpuAt < agentCodingAt)) {
+    fail('articles index should list the Dec 30 Mac GPU server post before the Dec 29 agent-coding post');
   }
   if (!(agentCodingAt < convergenceAt && convergenceAt < nativeAppsAt && nativeAppsAt < factoryAt)) {
     fail('articles index should list agent-coding, then Dec 28 posts, then Dec 27 posts');
@@ -440,6 +445,9 @@ if (!fs.existsSync(path.join(dist, 'images/ai-native-apps-woodcut.jpg'))) {
   if (!sitemap.includes('https://syntaxlost.com/articles/agent-assisted-development-in-2027/')) {
     fail('sitemap missing agent-coding-2027 post');
   }
+  if (!sitemap.includes('https://syntaxlost.com/articles/your-mac-is-not-a-gpu-server/')) {
+    fail('sitemap missing Mac GPU server post');
+  }
 }
 const agentCodingPost = read('articles/agent-assisted-development-in-2027/index.html');
 if (!agentCodingPost.includes('agent-coding-2027-woodcut.jpg')) fail('agent-coding-2027 post missing woodcut');
@@ -478,6 +486,25 @@ for (const oldSlug of ['agent-assisted-coding-in-2026', 'agent-assisted-coding-i
   if (!read(`articles/${oldSlug}/index.html`).includes('/articles/agent-assisted-development-in-2027/')) {
     fail(`old ${oldSlug} URL should redirect to the agent-assisted development post`);
   }
+}
+const macGpuPost = read('articles/your-mac-is-not-a-gpu-server/index.html');
+for (const href of [
+  '/tutorials/python-api/',
+  '/tutorials/llama-server/',
+  'https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md',
+  'https://machinelearning.apple.com/research/exploring-llms-mlx-m5',
+  'https://github.com/knotkeep/mac-inference-bench',
+]) {
+  if (!macGpuPost.includes(href)) fail(`Mac GPU server post missing link ${href}`);
+}
+if (!macGpuPost.includes('--sleep-idle-seconds 300')) {
+  fail('Mac GPU server post missing laptop-friendly llama-server command');
+}
+if (!macGpuPost.includes('mac-gpu-server-woodcut.jpg')) fail('Mac GPU server post missing woodcut');
+if (!macGpuPost.includes('crowded by an oversized steam engine')) fail('Mac GPU server post missing woodcut alt');
+if (!macGpuPost.includes('class="woodcut-small"')) fail('Mac GPU server post woodcut should use the small size');
+if (!fs.existsSync(path.join(dist, 'images/mac-gpu-server-woodcut.jpg'))) {
+  fail('missing mac-gpu-server-woodcut.jpg');
 }
 
 /* —— Tutorials index: tiers/titles; intro lede flexible —— */
@@ -694,6 +721,15 @@ if (!tutorial3.includes('Apprentice · 6')) fail('llama-server page missing Appr
 if (!tutorial3.includes('llama-server')) fail('Apprentice Tutorial 3 missing llama-server content');
 if (!tutorial3.includes('Q4_K_M')) fail('Apprentice Tutorial 3 missing quantization guidance');
 if (!tutorial3.includes('Qwen3.5-4B')) fail('Apprentice Tutorial 3 missing local model picks');
+if (!/Qwen3\.5-4B-GGUF:Q4_K_M\s+--port\s+8080\s+-c\s+16384/.test(decode(tutorial3))) {
+  fail('Apprentice Tutorial 6 bigger-model commands should pin the context with -c');
+}
+if (/on a Mac['’]s CPU/.test(decode(tutorial3))) {
+  fail('Apprentice Tutorial 6 should not say llama-server ran on the CPU');
+}
+if (!tutorial3.includes('/articles/your-mac-is-not-a-gpu-server/')) {
+  fail('Apprentice Tutorial 6 missing link to the Mac GPU server article');
+}
 if (!tutorial3.includes('localhost:8080')) fail('Apprentice Tutorial 3 missing browser UI note');
 if (!tutorial3.includes('/tutorials/chat-with-memory/')) fail('Apprentice Tutorial 3 missing Tutorial 4 Next link');
 if (!tutorial3.includes('essay-copy.js')) fail('Apprentice Tutorial 3 missing copy script');

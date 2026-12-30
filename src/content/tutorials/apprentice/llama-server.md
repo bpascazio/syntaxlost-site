@@ -50,7 +50,7 @@ curl -s -w '\nTook %{time_total} seconds\n' http://localhost:8080/v1/chat/comple
 Took 0.403892 seconds
 ```
 
-That reply, 62 tokens, took about 0.4 seconds on a Mac's CPU. `llama-server` also measures itself: every reply ends with a `timings` section. For the same haiku as before, it showed `"predicted_per_second": 145.3`, its writing speed, almost five times the Python server's 31 tokens per second, and `"prompt_per_second": 1051.0`, how fast it read the prompt.
+That reply, 62 tokens, took about 0.4 seconds. On a Mac, `llama-server` runs the model on the GPU, while our Python server used only the CPU. `llama-server` also measures itself: every reply ends with a `timings` section. For the same haiku as before, it showed `"predicted_per_second": 145.3`, its writing speed, almost five times the Python server's 31 tokens per second, and `"prompt_per_second": 1051.0`, how fast it read the prompt.
 
 `llama-server` also ships with a built-in browser chat UI. With the server running, open [http://localhost:8080](http://localhost:8080) in your browser and you can chat without writing any more code.
 
@@ -84,26 +84,26 @@ Three practical rules:
 
 ### Concrete commands
 
-Same port, same API — only the `-hf` tag changes. Start the tiny starter (what you already ran above):
+Same port, same API — only the `-hf` tag changes, plus a `-c` for the bigger models. Start the tiny starter (what you already ran above):
 
 ```bash
 llama-server -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080
 ```
 
-For an everyday 8–16 GB laptop, step up to Qwen3.5-4B:
+For an everyday 8–16 GB laptop, step up to Qwen3.5-4B. From here on, add `-c 16384`, or more for longer conversations, because without it `llama-server` sets aside memory for the model's whole context window before you send anything, about 11.5 GB for Qwen3.5-4B on a 24 GB Mac instead of 3.8 GB, all taken from the memory your apps use. [Your Mac Is Not a GPU Server](/articles/your-mac-is-not-a-gpu-server/) explains why.
 
 ```bash
-llama-server -hf bartowski/Qwen_Qwen3.5-4B-GGUF:Q4_K_M --port 8080
+llama-server -hf bartowski/Qwen_Qwen3.5-4B-GGUF:Q4_K_M --port 8080 -c 16384
 ```
 
 For a 32 GB Mac or 24 GB GPU, try the dense coding pick or the MoE coder:
 
 ```bash
-llama-server -hf bartowski/Qwen3.8-27B-GGUF:Q4_K_M --port 8080
+llama-server -hf bartowski/Qwen3.8-27B-GGUF:Q4_K_M --port 8080 -c 16384
 ```
 
 ```bash
-llama-server -hf unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:Q4_K_M --port 8080
+llama-server -hf unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:Q4_K_M --port 8080 -c 16384
 ```
 
 Because the HTTP API on `http://localhost:8080` stays identical, every script in [Apprentice Tutorial 7](/tutorials/chat-with-memory/) and the Journeyman assistant series works unchanged with any of these models. You swap the server command, not the Python.

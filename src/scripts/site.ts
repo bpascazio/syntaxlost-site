@@ -196,6 +196,38 @@ document.querySelector('.tools-toggle')?.addEventListener('click', () => {
 
 syncTools(toolsOn() ? 'on' : 'off');
 
+const osKey = 'syntaxlost-os';
+type OsId = 'mac' | 'windows' | 'linux';
+
+function currentOs(): OsId {
+  const value = root.dataset.os;
+  return value === 'windows' || value === 'linux' ? value : 'mac';
+}
+
+function syncOs(os: OsId) {
+  root.dataset.os = os;
+  document.querySelectorAll<HTMLButtonElement>('.os-toggle button[data-os]').forEach((button) => {
+    const on = button.dataset.os === os;
+    button.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+document.querySelector('.os-toggle')?.addEventListener('click', (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLButtonElement) || !target.dataset.os) return;
+  const next = target.dataset.os;
+  if (next !== 'mac' && next !== 'windows' && next !== 'linux') return;
+  try {
+    localStorage.setItem(osKey, next);
+  } catch {
+    /* Storage can be blocked. The choice still applies for this page view. */
+  }
+  syncOs(next);
+  requestAnimationFrame(setHeaderHeight);
+});
+
+syncOs(currentOs());
+
 document.addEventListener(
   'pointerdown',
   (event) => {

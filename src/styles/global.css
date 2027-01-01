@@ -294,6 +294,49 @@ p {
   color: var(--accent);
 }
 
+.os-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 0.45rem;
+  padding: 0.38rem 0.55rem;
+}
+
+.os-toggle button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.os-toggle span {
+  color: var(--muted);
+}
+
+.os-toggle:hover,
+.os-toggle button:hover,
+.os-toggle button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.os-toggle button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .tool-note {
   display: inline;
   padding: 0;
@@ -1134,6 +1177,40 @@ a.term-card:hover,
   border-radius: 0.3rem;
 }
 
+/* OS blocks: html[data-os] is set in the head. With no data-os, show every
+   block and its label. Linux sees a mac-only block unless that group also
+   has a linux block. Prefer authoring shared Unix steps as :::os{mac linux}. */
+.os-label {
+  display: none;
+  margin: 0 0 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html:not([data-os]) .os-label {
+  display: block;
+}
+
+html:not([data-os]) .os-block {
+  margin: 0.85rem 0;
+  padding: 0.7rem 0.85rem 0.15rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+}
+
+html[data-os='mac'] .os-block:not([data-os~='mac']),
+html[data-os='windows'] .os-block:not([data-os~='windows']),
+html[data-os='linux'] .os-block:not([data-os~='linux']):not([data-os~='mac']) {
+  display: none;
+}
+
+html[data-os='linux'] .os-group:has(.os-block[data-os~='linux']) .os-block[data-os~='mac']:not([data-os~='linux']) {
+  display: none;
+}
+
 .essay pre {
   overflow-x: auto;
   padding: 0.95rem 1rem;
@@ -1721,7 +1798,8 @@ html.js .essay .copy {
   }
 
   .theme-toggle,
-  .tools-toggle {
+  .tools-toggle,
+  .os-toggle {
     margin-left: 0;
     font-size: 0.72rem;
     letter-spacing: 0.05em;

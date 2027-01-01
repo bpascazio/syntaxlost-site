@@ -22,22 +22,39 @@ Everything here is meant to be typed yourself. If you'd rather work through it w
 
 ## 1. Set up a folder
 
-On a Mac, open [Terminal]{tool:terminal} to type the commands below. On Windows, open PowerShell.
+:::os{mac}
+On a Mac, open [Terminal]{tool:terminal} to type the commands below.
+:::
+
+:::os{linux}
+On Linux, open a terminal to type the commands below.
+:::
+
+:::os{windows}
+On Windows, open PowerShell.
+:::
 
 > **You need Python 3.11 or newer.** A Mac already has Python, but it is version 3.9, and that is too old — the current `transformers` Python library won’t install on it. The commands below will not work with it.
 >
+> :::os{mac}
 > On a Mac, install a newer Python in Terminal:
 >
 > `brew install python@3.12`
 >
 > That install is named `python3.12`. Use that name in the commands below. `python3` is still the old 3.9 until you turn on the virtual environment in the next step. After that, `python` means the new one.
+> :::
 >
+> :::os{linux}
 > On Linux, run `python3 --version`. If it says 3.11 or newer, type `python3` wherever this tutorial says `python3.12`.
+> :::
 >
-> On Windows, install Python with `winget install Python.Python.3.12` (or the installer from [python.org](https://www.python.org/downloads/)). Close PowerShell and open a **new** window before continuing — the old window does not see the new Python. Check it with `py -3.12 --version`. If you see `Python was not found; run without arguments to install from the Microsoft Store`, that is Windows’ App execution alias placeholder; ignore it once real Python is installed.
+> :::os{windows}
+> On Windows, paste the install block below (or use the installer from [python.org](https://www.python.org/downloads/)). Then close PowerShell and open a **new** window — the old window does not see the new Python. Check it with `py -3.12 --version`. If you see `py is not recognized` or `Python was not found; run without arguments to install from the Microsoft Store`, that is often the old window, or Windows’ App execution alias placeholder; ignore the Store message once real Python is installed in a new window.
+> :::
 >
 > *Last updated January 1, 2027, when the current `transformers` was 5.27.1. Version requirements change, so check [pypi.org/project/transformers](https://pypi.org/project/transformers) if this step fails.*
 
+:::os{mac}
 ```bash
 mkdir syntax-lost
 cd syntax-lost
@@ -46,31 +63,55 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install huggingface_hub torch transformers
 ```
+:::
 
-**On Windows (PowerShell):**
-
-```powershell
+:::os{linux}
+```bash
 mkdir syntax-lost
 cd syntax-lost
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install huggingface_hub torch transformers
+```
+:::
+
+:::os{windows}
+Paste this, then close PowerShell and open a new window:
+
+```powershell
+winget install Python.Python.3.12
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force
+```
+
+`RemoteSigned` applies to your user only; downloaded scripts still need a signature.
+
+In the new window, paste:
+
+```powershell
+mkdir syntax-lost; cd syntax-lost
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install huggingface_hub torch transformers
 ```
 
-If activation says running scripts is disabled, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, answer `Y`, and activate again. The prompt then starts with `(.venv)`. On Windows, upgrade pip with `python -m pip`, not a bare `pip install --upgrade pip`.
-
-If `py` is still not recognized, create the venv with the full path, then continue from the activate line:
-
-```powershell
-& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv
-```
+If `py` is still not recognized, create the venv with `& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv`, then continue from the activate line.
+:::
 
 A virtual environment (`.venv`) is a private folder of Python libraries for this project, so nothing gets installed into your system Python. `pip install --upgrade pip` updates pip itself first, because the copy that comes with a new virtual environment can be out of date.
 
 ### What the pip command does
 
-**pip** is Python's package installer. It downloads packages from the Python Package Index ([pypi.org](https://pypi.org)), works out what else each package depends on, and installs everything into the active virtual environment, under `.venv/lib/python3.x/site-packages` on a Mac or Linux, or `.venv\Lib\site-packages` on Windows.
+**pip** is Python's package installer. It downloads packages from the Python Package Index ([pypi.org](https://pypi.org)), works out what else each package depends on, and installs everything into the active virtual environment.
+
+:::os{mac linux}
+That folder is `.venv/lib/python3.x/site-packages`.
+:::
+
+:::os{windows}
+That folder is `.venv\Lib\site-packages`.
+:::
 
 Taking the command apart:
 
@@ -141,7 +182,7 @@ pip only downloads versions that work with your Python. On Python 3.12 that is t
 hf download Qwen/Qwen2.5-0.5B-Instruct --local-dir ./Qwen2.5-0.5B-Instruct
 ```
 
-The same `hf download` command works in PowerShell.
+The same `hf download` command works on Mac, Linux, and Windows.
 
 
 
@@ -151,7 +192,15 @@ The download took about 8 seconds on a fast connection. You'll see a warning tha
 
 
 
-> Note: `--local-dir` puts the files in a folder you choose. Without it, `hf` stores them in its cache under `~/.cache/huggingface` instead. On Windows that cache is `C:\Users\<you>\.cache\huggingface`.
+> Note: `--local-dir` puts the files in a folder you choose. Without it, `hf` stores them in its cache instead.
+>
+> :::os{mac linux}
+> That cache is `~/.cache/huggingface`.
+> :::
+>
+> :::os{windows}
+> That cache is `C:\Users\<you>\.cache\huggingface`.
+> :::
 
 
 
@@ -159,11 +208,17 @@ You get a folder, not an archive, so there's nothing to unzip:
 
 
 
+:::os{mac linux}
 ```bash
 ls -l Qwen2.5-0.5B-Instruct
 ```
+:::
 
-**On Windows (PowerShell):** `ls Qwen2.5-0.5B-Instruct` (no `-l`).
+:::os{windows}
+```powershell
+ls Qwen2.5-0.5B-Instruct
+```
+:::
 
 ```
 -rw-r--r-- 1 box box 1519 .gitattributes
@@ -200,11 +255,17 @@ Three kinds of files matter:
 
 
 
+:::os{mac linux}
 ```bash
 cat Qwen2.5-0.5B-Instruct/config.json
 ```
+:::
 
-**On Windows (PowerShell):** `cat Qwen2.5-0.5B-Instruct\config.json`
+:::os{windows}
+```powershell
+cat Qwen2.5-0.5B-Instruct\config.json
+```
+:::
 
 
 

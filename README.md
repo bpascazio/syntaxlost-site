@@ -28,6 +28,24 @@ The build writes the site to `dist/` and checks that every page, the tutorial ch
 
 The first visit follows the operating system. The Dark / Light control in the header saves a choice in `localStorage` under `syntaxlost-theme`.
 
+## Operating system
+
+The header has a **macOS | Windows | Linux** control next to Tools. The first visit guesses from `navigator.userAgentData` or `userAgent`. A click saves `syntaxlost-os` and sets `<html data-os="mac|windows|linux">` before paint.
+
+OS-specific Markdown uses fences. Content outside a fence shows for everyone.
+
+```markdown
+:::os{windows}
+Windows steps.
+:::
+
+:::os{mac linux}
+Shared Mac and Linux steps.
+:::
+```
+
+Prefer `:::os{mac linux}` when the same commands work on both. A block labeled only `mac` is also shown to Linux readers unless that same run of OS blocks also has a linux block. Without JavaScript, every OS block is shown with a small label.
+
 ## Add a dispatch
 
 Create a Markdown file in `src/content/articles/`. The filename is the URL slug. `src/content/articles/steering-wheel.md` becomes `/articles/steering-wheel/`.

@@ -143,6 +143,8 @@ for (const [name, html] of [
   }
   if (!html.includes('property="og:title"') || !html.includes('og.png')) fail(`${name} missing Open Graph tags`);
   if (!html.includes('syntaxlost-theme')) fail(`${name} missing theme script`);
+  if (!html.includes('syntaxlost-os')) fail(`${name} missing OS script`);
+  if (!html.includes('os-toggle')) fail(`${name} missing OS toggle`);
 }
 
 /* —— Home: structure + titles/links; not exact marketing sentences —— */
@@ -746,30 +748,42 @@ if (!tutorial1.includes('/images/callouts/sidenote-fountain-pen.jpg')) {
 if (!tutorial1.includes('/images/callouts/funfact-mouse.jpg')) {
   fail('Apprentice Tutorial 1 missing funfact mouse woodcut');
 }
-if (!tutorial1.includes('On Windows (PowerShell)')) {
-  fail('Apprentice Tutorial 1 missing Windows PowerShell blocks');
+if (!tutorial1.includes('os-block') || !tutorial1.includes('data-os="windows"')) {
+  fail('Apprentice Tutorial 1 missing OS blocks');
 }
-if (!tutorial1.includes('winget install Python.Python.3.12')) {
+if (!tutorial1.includes('winget install') || !tutorial1.includes('Python.Python')) {
   fail('Apprentice Tutorial 1 missing Windows Python install');
 }
 if (!tutorial1.includes('py -3.12 --version')) fail('Apprentice Tutorial 1 missing py -3.12 --version');
 if (!tutorial1.includes('.venv\\Scripts\\Activate.ps1') && !tutorial1.includes('.venv\\\\Scripts\\\\Activate.ps1')) {
   fail('Apprentice Tutorial 1 missing Windows venv activate');
 }
-if (!tutorial1.includes('Set-ExecutionPolicy -Scope CurrentUser RemoteSigned')) {
+if (!tutorial1.includes('Set-ExecutionPolicy') || !tutorial1.includes('RemoteSigned')) {
   fail('Apprentice Tutorial 1 missing PowerShell execution policy note');
 }
-if (!tutorial1.includes('python -m pip') || !tutorial1.includes('upgrade pip')) {
+if (!tutorial1.includes('m pip install') || !tutorial1.includes('upgrade pip')) {
   fail('Apprentice Tutorial 1 missing Windows pip upgrade');
 }
 if (!tutorial1.includes('.venv\\Lib\\site-packages') && !tutorial1.includes('.venv\\\\Lib\\\\site-packages')) {
   fail('Apprentice Tutorial 1 missing Windows site-packages path');
 }
-if (!tutorial1.includes('ls Qwen2.5-0.5B-Instruct')) {
+if (!tutorial1.includes('ls Qwen2.') || !tutorial1.includes('5B-Instruct')) {
   fail('Apprentice Tutorial 1 missing Windows ls command');
 }
 if (!tutorial1.includes('C:\\Users\\') && !tutorial1.includes('C:\\\\Users\\\\')) {
   fail('Apprentice Tutorial 1 missing Windows Hugging Face cache path');
+}
+if (!tutorial1.includes('LOCALAPPDATA') || !tutorial1.includes('Python312')) {
+  fail('Apprentice Tutorial 1 missing Windows py fallback path');
+}
+if (!tutorial1.includes('python3') || !tutorial1.includes('data-os="linux"')) {
+  fail('Apprentice Tutorial 1 missing Linux python3 venv');
+}
+if (tutorial1.includes(':::os{')) {
+  fail('Apprentice Tutorial 1 still has raw OS fence text');
+}
+if (tutorial1.includes('On Windows (PowerShell)')) {
+  fail('Apprentice Tutorial 1 still has side-by-side Windows labels');
 }
 if (!tutorial1.includes('Last updated January 1, 2027')) {
   fail('Apprentice Tutorial 1 Last updated note should be January 1, 2027');

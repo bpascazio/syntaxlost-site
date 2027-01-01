@@ -79,6 +79,16 @@ const toolJson = JSON.stringify(toolNotes).replace(/</g, '\\u003c');
           var tools = localStorage.getItem('syntaxlost-tools');
           if (tools !== 'on' && tools !== 'off') tools = 'on';
           document.documentElement.setAttribute('data-tools', tools);
+          var os = localStorage.getItem('syntaxlost-os');
+          if (os !== 'mac' && os !== 'windows' && os !== 'linux') {
+            var uaData = navigator.userAgentData;
+            var hint = ((uaData && uaData.platform) || navigator.userAgent || '').toLowerCase();
+            if (hint.indexOf('win') !== -1) os = 'windows';
+            else if (hint.indexOf('linux') !== -1 || hint.indexOf('android') !== -1 || hint.indexOf('x11') !== -1)
+              os = 'linux';
+            else os = 'mac';
+          }
+          document.documentElement.setAttribute('data-os', os);
         } catch (e) {}
       })();
     </script>

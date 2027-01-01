@@ -116,8 +116,11 @@ Paste this, then close PowerShell and open a new window:
 
 ```powershell
 winget install Python.Python.3.12
+winget install Microsoft.VCRedist.2015+.x64
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force
 ```
+
+PyTorch on Windows needs Microsoft's Visual C++ runtime; without it you get `DLL load failed while importing _C`.
 
 `RemoteSigned` applies to your user only; downloaded scripts still need a signature.
 

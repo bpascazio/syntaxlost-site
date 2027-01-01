@@ -34,19 +34,26 @@ llama-server -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080
 
 :::os{windows}
 
-Paste this, then close PowerShell and open a new window so `llama-server` is on your PATH:
+Paste this. The second line reloads PATH so `llama-server` works in this window:
 
 ```powershell
-winget install llama.cpp
+winget install --id ggml.llamacpp --exact --source winget
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
 ```
 
-`winget` installs the llama.cpp package (`ggml.llamacpp`). That package is the Vulkan build, which can use a GPU when Windows has a Vulkan driver, and still runs on the CPU. It also installs Microsoft's Visual C++ runtime if that runtime is missing. After the new window is open, paste:
+The other IDs are builds for specific NVIDIA (CUDA), AMD (ROCm) or Intel (SYCL) GPUs; the standard one works on any PC. That package is the Vulkan build, which can use a GPU when Windows has a Vulkan driver, and still runs on the CPU. It also installs Microsoft's Visual C++ runtime if that runtime is missing. Then paste:
 
 ```powershell
 llama-server -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080
 ```
 
-CUDA builds exist on the [llama.cpp releases page](https://github.com/ggml-org/llama.cpp/releases) if you want an NVIDIA-specific install later. The commands below use `llama-server` from PATH.
+If `llama-server` is still not found, paste this instead:
+
+```powershell
+& "$env:LOCALAPPDATA\Microsoft\WinGet\Links\llama-server.exe" -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q8_0 --port 8080
+```
+
+CUDA builds exist on the [llama.cpp releases page](https://github.com/ggml-org/llama.cpp/releases) if you want an NVIDIA-specific install later.
 
 :::
 
@@ -60,7 +67,7 @@ What those commands do:
 
 :::os{windows}
 
-- **`winget install llama.cpp`** installs `llama-server.exe` and puts it on PATH. Open a new PowerShell window after the install, then run `llama-server`.
+- **`winget install --id ggml.llamacpp --exact --source winget`** installs `llama-server.exe`. The PATH reload makes it available in this window.
 
 :::
 

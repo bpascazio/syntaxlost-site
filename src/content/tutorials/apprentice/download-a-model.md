@@ -72,13 +72,13 @@ On Windows, open PowerShell.
 >
 > Windows has no real Python built in; typing `python` opens a Microsoft Store shortcut. You need Python 3.11 or newer for the current `transformers`; the winget command installs 3.12.
 >
-> Paste the install block below (or use the installer from [python.org](https://www.python.org/downloads/)). Then close PowerShell and open a **new** window — the old window does not see the new Python. Check it with `py -3.12 --version`:
+> Paste the install block below (or use the installer from [python.org](https://www.python.org/downloads/)). The install block reloads PATH, so you can stay in this window. Check it with `py -3.12 --version`:
 >
 > ```powershell
 > py -3.12 --version
 > ```
 >
-> If you see `py is not recognized` or `Python was not found; run without arguments to install from the Microsoft Store`, that is often the old window, or Windows’ App execution alias placeholder; ignore the Store message once real Python is installed in a new window.
+> If you see `py is not recognized` or `Python was not found; run without arguments to install from the Microsoft Store`, close PowerShell and open a **new** window. Ignore the Store message once real Python is installed.
 >
 > :::
 >
@@ -112,19 +112,20 @@ pip install huggingface_hub torch transformers
 
 :::os{windows}
 
-Paste this, then close PowerShell and open a new window:
+Paste this. The last line reloads PATH so `py` works in this window:
 
 ```powershell
-winget install Python.Python.3.12
-winget install Microsoft.VCRedist.2015+.x64
+winget install --id Python.Python.3.12 --exact --source winget
+winget install --id Microsoft.VCRedist.2015+.x64 --exact --source winget
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
 ```
 
 PyTorch on Windows needs Microsoft's Visual C++ runtime; without it you get `DLL load failed while importing _C`.
 
 `RemoteSigned` applies to your user only; downloaded scripts still need a signature.
 
-In the new window, paste:
+Then paste:
 
 ```powershell
 mkdir syntax-lost; cd syntax-lost
@@ -134,7 +135,7 @@ python -m pip install --upgrade pip
 pip install huggingface_hub torch transformers
 ```
 
-If `py` is still not recognized, create the venv with this, then continue from the activate line:
+If `py` is still not recognized, close PowerShell and open a new window, or create the venv with this, then continue from the activate line:
 
 ```powershell
 & "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv

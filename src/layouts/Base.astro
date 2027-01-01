@@ -25,20 +25,35 @@ interface Props {
 }
 
 const { title, description, ogType = 'website', pubDate, fullBleed = false, mainClass } = Astro.props;
-const fullTitle = title === 'Syntax Lost' ? title : `${title} · Syntax Lost`;
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const fullTitle = isHome
+  ? 'Syntax Lost (SyntaxLost) | A little AI coding therapy.'
+  : title === 'Syntax Lost'
+    ? title
+    : `${title} · Syntax Lost`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og.png', Astro.site);
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': ogType === 'article' ? 'BlogPosting' : 'WebSite',
-  name: ogType === 'article' ? undefined : 'Syntax Lost',
-  headline: ogType === 'article' ? title : 'Syntax Lost',
-  url: canonical.href,
-  description,
-  inLanguage: 'en',
-  datePublished: pubDate?.toISOString(),
-  author: { '@type': 'Person', name: 'Bob Pascazio' },
-};
+const jsonLd = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Syntax Lost',
+      alternateName: ['SyntaxLost', 'syntaxlost.com'],
+      url: 'https://syntaxlost.com/',
+      description,
+      inLanguage: 'en',
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': ogType === 'article' ? 'BlogPosting' : 'WebSite',
+      name: ogType === 'article' ? undefined : 'Syntax Lost',
+      headline: ogType === 'article' ? title : 'Syntax Lost',
+      url: canonical.href,
+      description,
+      inLanguage: 'en',
+      datePublished: pubDate?.toISOString(),
+      author: { '@type': 'Person', name: 'Bob Pascazio' },
+    };
 const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 const toolJson = JSON.stringify(toolNotes).replace(/</g, '\\u003c');
 ---

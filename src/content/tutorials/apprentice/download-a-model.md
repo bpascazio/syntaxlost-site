@@ -22,7 +22,7 @@ Everything here is meant to be typed yourself. If you'd rather work through it w
 
 ## 1. Set up a folder
 
-On a Mac, open [Terminal]{tool:terminal} to type the commands below.
+On a Mac, open [Terminal]{tool:terminal} to type the commands below. On Windows, open PowerShell.
 
 > **You need Python 3.11 or newer.** A Mac already has Python, but it is version 3.9, and that is too old — the current `transformers` Python library won’t install on it. The commands below will not work with it.
 >
@@ -34,7 +34,9 @@ On a Mac, open [Terminal]{tool:terminal} to type the commands below.
 >
 > On Linux, run `python3 --version`. If it says 3.11 or newer, type `python3` wherever this tutorial says `python3.12`.
 >
-> *Last updated December 24, 2026, when the current `transformers` was 5.27.1. Version requirements change, so check [pypi.org/project/transformers](https://pypi.org/project/transformers) if this step fails.*
+> On Windows, install Python with `winget install Python.Python.3.12` (or the installer from [python.org](https://www.python.org/downloads/)), then open a **new** PowerShell window. Check it with `py -3.12 --version`.
+>
+> *Last updated January 1, 2027, when the current `transformers` was 5.27.1. Version requirements change, so check [pypi.org/project/transformers](https://pypi.org/project/transformers) if this step fails.*
 
 ```bash
 mkdir syntax-lost
@@ -45,11 +47,24 @@ pip install --upgrade pip
 pip install huggingface_hub torch transformers
 ```
 
+**On Windows (PowerShell):**
+
+```powershell
+mkdir syntax-lost
+cd syntax-lost
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install huggingface_hub torch transformers
+```
+
+If activation says running scripts is disabled, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, answer `Y`, and activate again. The prompt then starts with `(.venv)`. On Windows, upgrade pip with `python -m pip`, not a bare `pip install --upgrade pip`.
+
 A virtual environment (`.venv`) is a private folder of Python libraries for this project, so nothing gets installed into your system Python. `pip install --upgrade pip` updates pip itself first, because the copy that comes with a new virtual environment can be out of date.
 
 ### What the pip command does
 
-**pip** is Python's package installer. It downloads packages from the Python Package Index ([pypi.org](https://pypi.org)), works out what else each package depends on, and installs everything into the active virtual environment, under `.venv/lib/python3.x/site-packages`.
+**pip** is Python's package installer. It downloads packages from the Python Package Index ([pypi.org](https://pypi.org)), works out what else each package depends on, and installs everything into the active virtual environment, under `.venv/lib/python3.x/site-packages` on a Mac or Linux, or `.venv\Lib\site-packages` on Windows.
 
 Taking the command apart:
 
@@ -120,6 +135,8 @@ pip only downloads versions that work with your Python. On Python 3.12 that is t
 hf download Qwen/Qwen2.5-0.5B-Instruct --local-dir ./Qwen2.5-0.5B-Instruct
 ```
 
+The same `hf download` command works in PowerShell.
+
 
 
 The download took about 8 seconds on a fast connection. You'll see a warning that you're sending unauthenticated requests to the HF Hub. That's fine; this model is public.
@@ -128,7 +145,7 @@ The download took about 8 seconds on a fast connection. You'll see a warning tha
 
 
 
-> Note: `--local-dir` puts the files in a folder you choose. Without it, `hf` stores them in its cache under `~/.cache/huggingface` instead.
+> Note: `--local-dir` puts the files in a folder you choose. Without it, `hf` stores them in its cache under `~/.cache/huggingface` instead. On Windows that cache is `C:\Users\<you>\.cache\huggingface`.
 
 
 
@@ -139,6 +156,8 @@ You get a folder, not an archive, so there's nothing to unzip:
 ```bash
 ls -l Qwen2.5-0.5B-Instruct
 ```
+
+**On Windows (PowerShell):** `ls Qwen2.5-0.5B-Instruct` (no `-l`).
 
 ```
 -rw-r--r-- 1 box box 1519 .gitattributes
@@ -178,6 +197,8 @@ Three kinds of files matter:
 ```bash
 cat Qwen2.5-0.5B-Instruct/config.json
 ```
+
+**On Windows (PowerShell):** `cat Qwen2.5-0.5B-Instruct\config.json`
 
 
 

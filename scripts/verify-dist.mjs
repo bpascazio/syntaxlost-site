@@ -148,6 +148,19 @@ for (const [name, html] of [
 /* —— Home: structure + titles/links; not exact marketing sentences —— */
 assertNonEmpty('home tagline', elementText(home, 'p', 'tagline'));
 assertNonEmpty('home lede', elementText(home, 'p', 'lede'));
+if (!home.includes('<title>Syntax Lost (SyntaxLost) | A little AI coding therapy.</title>')) {
+  fail('home missing SyntaxLost title');
+}
+if (!home.includes('property="og:site_name"') || !home.includes('content="Syntax Lost"')) {
+  fail('home missing og:site_name');
+}
+if (!home.includes('"alternateName"') || !home.includes('SyntaxLost') || !home.includes('syntaxlost.com')) {
+  fail('home missing WebSite JSON-LD alternateName');
+}
+if (!home.includes('rel="canonical"') || !home.includes('https://syntaxlost.com/')) {
+  fail('home missing canonical URL');
+}
+if (!home.includes('syntaxlost.com')) fail('home footer missing syntaxlost.com');
 if (!home.includes('home-printing-press-woodcut.jpg')) fail('home missing printing press woodcut');
 if (!fs.existsSync(path.join(dist, 'images/home-printing-press-woodcut.jpg'))) {
   fail('missing home-printing-press-woodcut.jpg');
@@ -438,6 +451,15 @@ if (!fs.existsSync(path.join(dist, 'images/ai-native-apps-woodcut.jpg'))) {
   fail('missing ai-native-apps-woodcut.jpg');
 }
 {
+  const robots = read('robots.txt');
+  if (!robots.includes('Allow: /')) fail('robots.txt should allow crawling');
+  if (!robots.includes('Sitemap: https://syntaxlost.com/sitemap-index.xml')) {
+    fail('robots.txt missing sitemap URL');
+  }
+  const sitemapIndex = read('sitemap-index.xml');
+  if (!sitemapIndex.includes('https://syntaxlost.com/sitemap-0.xml')) {
+    fail('sitemap-index missing sitemap-0.xml');
+  }
   const sitemap = read('sitemap-0.xml');
   if (!sitemap.includes('https://syntaxlost.com/articles/when-ai-cant-open-the-app/')) {
     fail('sitemap missing native apps post');
@@ -723,6 +745,34 @@ if (!tutorial1.includes('/images/callouts/sidenote-fountain-pen.jpg')) {
 }
 if (!tutorial1.includes('/images/callouts/funfact-mouse.jpg')) {
   fail('Apprentice Tutorial 1 missing funfact mouse woodcut');
+}
+if (!tutorial1.includes('On Windows (PowerShell)')) {
+  fail('Apprentice Tutorial 1 missing Windows PowerShell blocks');
+}
+if (!tutorial1.includes('winget install Python.Python.3.12')) {
+  fail('Apprentice Tutorial 1 missing Windows Python install');
+}
+if (!tutorial1.includes('py -3.12 --version')) fail('Apprentice Tutorial 1 missing py -3.12 --version');
+if (!tutorial1.includes('.venv\\Scripts\\Activate.ps1') && !tutorial1.includes('.venv\\\\Scripts\\\\Activate.ps1')) {
+  fail('Apprentice Tutorial 1 missing Windows venv activate');
+}
+if (!tutorial1.includes('Set-ExecutionPolicy -Scope CurrentUser RemoteSigned')) {
+  fail('Apprentice Tutorial 1 missing PowerShell execution policy note');
+}
+if (!tutorial1.includes('python -m pip') || !tutorial1.includes('upgrade pip')) {
+  fail('Apprentice Tutorial 1 missing Windows pip upgrade');
+}
+if (!tutorial1.includes('.venv\\Lib\\site-packages') && !tutorial1.includes('.venv\\\\Lib\\\\site-packages')) {
+  fail('Apprentice Tutorial 1 missing Windows site-packages path');
+}
+if (!tutorial1.includes('ls Qwen2.5-0.5B-Instruct')) {
+  fail('Apprentice Tutorial 1 missing Windows ls command');
+}
+if (!tutorial1.includes('C:\\Users\\') && !tutorial1.includes('C:\\\\Users\\\\')) {
+  fail('Apprentice Tutorial 1 missing Windows Hugging Face cache path');
+}
+if (!tutorial1.includes('Last updated January 1, 2027')) {
+  fail('Apprentice Tutorial 1 Last updated note should be January 1, 2027');
 }
 if (!tutorial1.includes('Jensen Huang')) fail('Apprentice Tutorial 1 missing Jensen Huang fix');
 if (tutorial1.includes('Jason Huang')) fail('Apprentice Tutorial 1 still has Jason Huang typo');

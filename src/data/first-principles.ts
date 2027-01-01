@@ -96,6 +96,15 @@ export const firstPrinciples: Principle[] = [
     definition: 'Running a trained model to produce an output, as opposed to training it.',
   },
   {
+    term: 'Hallucination',
+    slug: 'hallucination',
+    definition:
+      'When a model gives a confident, fluent answer that is simply wrong, because it guesses instead of saying it does not know.',
+    deepDive: {
+      body: 'A model writes the most likely next Token, not the true one. When it knows the answer, those are usually the same. When it does not, it still writes something that sounds right. Nothing inside it checks facts. Big, expensive models do this too, and open weights are not worse by nature: on Artificial Analysis\'s <a href="https://artificialanalysis.ai">AA-Omniscience test</a> (December 31, 2026), which measures how often a model makes up an answer when it should have said "I don\'t know," Grok 5 did so 6% of the time, Claude Opus 5.6 31%, and both OpenAI\'s GPT-6.3 Astra and DeepSeek V4.1 Flash 64%. The fix is the same for every model: give it the facts through Tool use, such as search or a documentation lookup, and check what matters.',
+    },
+  },
+  {
     term: 'Prompt',
     slug: 'prompt',
     definition: 'The input text and instructions you give a model to steer its output.',

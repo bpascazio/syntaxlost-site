@@ -111,13 +111,11 @@ curl -s -w '\nTook %{time_total} seconds\n' http://localhost:8080/v1/chat/comple
 
 :::os{windows}
 
-Leave that PowerShell window running the server. Open a second PowerShell window and paste this. Windows PowerShell 5.1 treats `curl` as an alias for `Invoke-WebRequest`, so the command uses `curl.exe`. The JSON sits in a single-quoted here-string, so the quotes stay as written:
+Leave that PowerShell window running the server. Open a second PowerShell window and paste this. Windows PowerShell mangles JSON quotes passed to `curl.exe`, so we use PowerShell's own `Invoke-RestMethod`:
 
 ```powershell
-$body = @'
-{"messages": [{"role": "user", "content": "What is a token in a language model? Answer in one sentence."}], "temperature": 0}
-'@
-curl.exe -s http://localhost:8080/v1/chat/completions -H "Content-Type: application/json" -d $body
+$body = ConvertTo-Json -Depth 5 -InputObject @{ messages = @(@{ role = "user"; content = "What is a token in a language model? Answer in one sentence." }); temperature = 0 }
+Invoke-RestMethod -Uri http://localhost:8080/v1/chat/completions -Method Post -ContentType "application/json" -Body $body | ConvertTo-Json -Depth 10
 ```
 
 :::

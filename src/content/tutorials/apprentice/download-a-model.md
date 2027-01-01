@@ -16,7 +16,9 @@ The model is **Qwen2.5-0.5B-Instruct** from Hugging Face. It's free to use ([Apa
 
 > **Side note: why millions of models?** The famous ones you use in apps, like Claude, ChatGPT and Gemini, aren’t on Hugging Face at all, because their weights are kept private. Most of them are open models and copies of them. A few companies release big base models, such as Meta’s Llama, Alibaba’s Qwen and Mistral, and then thousands of people upload their own versions: tuned for a language or a task, shrunk to run on smaller computers, or just experiments. Quite a few are tailored specifically for coding—trained heavily on source code to write, edit, and autocomplete programs. And many aren’t designed for chat at all, but for other jobs like generating images, transcribing speech, or translating between languages.
 
-Everything here is meant to be typed yourself. If you'd rather work through it with a coding agent, that's fine too. In a later tutorial I will describe how to create your own custom coding agent so maybe hold out for that fun and bootstrap your experience.
+Everything here is meant to be typed, or copied and pasted into the terminal, by you. If you'd rather work through it with a coding agent, that's fine too. In a later tutorial I will describe how to create your own custom coding agent so maybe hold out for that fun and bootstrap your experience.
+
+> **Side note: Copy to Command.** We have a Copy to Command feature: every command block has a Copy button, and script blocks create the file for you when pasted straight into the terminal, so you don't need to open a code editor.
 
 ---
 

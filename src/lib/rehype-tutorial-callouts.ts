@@ -99,7 +99,12 @@ export function rehypeTutorialCallouts() {
 
       const thumb =
         kind === 'sidenote'
-          ? SIDE_NOTE_THUMBS[sideNoteIndex++ % SIDE_NOTE_THUMBS.length]
+          ? /copy to command/i.test(label)
+            ? {
+                src: '/images/callouts/sidenote-copy-to-command.jpg',
+                alt: 'Woodcut of hands pasting a scroll into an old terminal',
+              }
+            : SIDE_NOTE_THUMBS[sideNoteIndex++ % SIDE_NOTE_THUMBS.length]
           : funFactThumb(label, textOf(node));
 
       const bodyChildren = node.children ?? [];

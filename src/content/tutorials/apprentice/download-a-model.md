@@ -46,7 +46,20 @@ On Windows, open PowerShell.
 >
 > A Mac already has Python, but it is version 3.9, and that is too old — the current `transformers` Python library won’t install on it. The commands below will not work with it.
 >
-> On a Mac, install a newer Python in Terminal:
+> Install Homebrew first if `brew --version` does not work. [Homebrew]{tool:homebrew} asks for your Mac password and may install Xcode Command Line Tools, which takes a few minutes.
+>
+> ```bash
+> /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+> ```
+>
+> On an Apple Silicon Mac, put `brew` on PATH for this and later Terminal windows:
+>
+> ```bash
+> echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+> eval "$(/opt/homebrew/bin/brew shellenv)"
+> ```
+>
+> Then install a newer Python in Terminal:
 >
 > ```bash
 > brew install python@3.12

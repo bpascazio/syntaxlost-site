@@ -29,6 +29,13 @@ export const toolNotes: ToolNote[] = [
     image: '/images/tools/terminal.jpg',
     imageAlt: 'Woodcut of a terminal window with a typed command',
   },
+  {
+    id: 'homebrew',
+    title: 'Homebrew',
+    body: 'The package manager this tutorial uses on a Mac. The brew command installs programs such as Python. A fresh Mac often does not have it yet.',
+    image: '/images/tools/homebrew.jpg',
+    imageAlt: 'Woodcut of a beer mug beside a brewing kettle',
+  },
 ];
 
 export function toolNote(id: string): ToolNote | undefined {

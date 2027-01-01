@@ -23,38 +23,55 @@ Everything here is meant to be typed yourself. If you'd rather work through it w
 ## 1. Set up a folder
 
 :::os{mac}
+
 On a Mac, open [Terminal]{tool:terminal} to type the commands below.
+
 :::
 
 :::os{linux}
+
 On Linux, open a terminal to type the commands below.
+
 :::
 
 :::os{windows}
+
 On Windows, open PowerShell.
+
 :::
 
-> **You need Python 3.11 or newer.** A Mac already has Python, but it is version 3.9, and that is too old — the current `transformers` Python library won’t install on it. The commands below will not work with it.
+> **You need Python 3.11 or newer.** The current `transformers` Python library won’t install on older versions. The commands below will not work with them.
 >
 > :::os{mac}
+>
+> A Mac already has Python, but it is version 3.9, and that is too old — the current `transformers` Python library won’t install on it. The commands below will not work with it.
+>
 > On a Mac, install a newer Python in Terminal:
 >
 > `brew install python@3.12`
 >
 > That install is named `python3.12`. Use that name in the commands below. `python3` is still the old 3.9 until you turn on the virtual environment in the next step. After that, `python` means the new one.
+>
 > :::
 >
 > :::os{linux}
-> On Linux, run `python3 --version`. If it says 3.11 or newer, type `python3` wherever this tutorial says `python3.12`.
+>
+> Linux system Python is the `python3` command. Run `python3 --version`. If it says 3.11 or newer, type `python3` wherever this tutorial says `python3.12`. If it is older, install a newer Python from your distribution, then use that.
+>
 > :::
 >
 > :::os{windows}
-> On Windows, paste the install block below (or use the installer from [python.org](https://www.python.org/downloads/)). Then close PowerShell and open a **new** window — the old window does not see the new Python. Check it with `py -3.12 --version`. If you see `py is not recognized` or `Python was not found; run without arguments to install from the Microsoft Store`, that is often the old window, or Windows’ App execution alias placeholder; ignore the Store message once real Python is installed in a new window.
+>
+> Windows has no real Python built in; typing `python` opens a Microsoft Store shortcut. You need Python 3.11 or newer for the current `transformers`; the winget command installs 3.12.
+>
+> Paste the install block below (or use the installer from [python.org](https://www.python.org/downloads/)). Then close PowerShell and open a **new** window — the old window does not see the new Python. Check it with `py -3.12 --version`. If you see `py is not recognized` or `Python was not found; run without arguments to install from the Microsoft Store`, that is often the old window, or Windows’ App execution alias placeholder; ignore the Store message once real Python is installed in a new window.
+>
 > :::
 >
 > *Last updated January 1, 2027, when the current `transformers` was 5.27.1. Version requirements change, so check [pypi.org/project/transformers](https://pypi.org/project/transformers) if this step fails.*
 
 :::os{mac}
+
 ```bash
 mkdir syntax-lost
 cd syntax-lost
@@ -63,9 +80,11 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install huggingface_hub torch transformers
 ```
+
 :::
 
 :::os{linux}
+
 ```bash
 mkdir syntax-lost
 cd syntax-lost
@@ -74,9 +93,11 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install huggingface_hub torch transformers
 ```
+
 :::
 
 :::os{windows}
+
 Paste this, then close PowerShell and open a new window:
 
 ```powershell
@@ -97,6 +118,7 @@ pip install huggingface_hub torch transformers
 ```
 
 If `py` is still not recognized, create the venv with `& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv`, then continue from the activate line.
+
 :::
 
 A virtual environment (`.venv`) is a private folder of Python libraries for this project, so nothing gets installed into your system Python. `pip install --upgrade pip` updates pip itself first, because the copy that comes with a new virtual environment can be out of date.
@@ -106,11 +128,15 @@ A virtual environment (`.venv`) is a private folder of Python libraries for this
 **pip** is Python's package installer. It downloads packages from the Python Package Index ([pypi.org](https://pypi.org)), works out what else each package depends on, and installs everything into the active virtual environment.
 
 :::os{mac linux}
+
 That folder is `.venv/lib/python3.x/site-packages`.
+
 :::
 
 :::os{windows}
+
 That folder is `.venv\Lib\site-packages`.
+
 :::
 
 Taking the command apart:
@@ -128,7 +154,11 @@ In short, `huggingface_hub` fetches the files, `transformers` knows how to wire 
 
 ### What gets downloaded: wheel files
 
-You asked for three packages, but pip installs 40, because each one needs others to work. Here's the real install on a Mac with Python 3.12, trimmed (`...` marks the cuts):
+You asked for three packages, but pip installs 40, because each one needs others to work.
+
+:::os{mac}
+
+Here's the real install on a Mac with Python 3.12, trimmed (`...` marks the cuts):
 
 ```
 $ pip install huggingface_hub torch transformers
@@ -154,13 +184,104 @@ Downloading transformers-5.27.1-py3-none-any.whl (14.0 MB)
 Successfully installed MarkupSafe-3.0.4 annotated-doc-0.0.7 ... huggingface_hub-2.8.0 ... numpy-2.5.5 ... tokenizers-0.23.3 ... torch-2.16.0 tqdm-4.70.2 transformers-5.27.1 ...
 ```
 
+:::
+
+:::os{linux}
+
+Here's the same install on Linux with Python 3.12, trimmed (`...` marks the cuts). Wheel names below are the 64-bit x86 builds:
+
+```
+$ pip install huggingface_hub torch transformers
+Collecting torch
+  Downloading torch-2.16.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (29 kB)
+Collecting transformers
+  Downloading transformers-5.27.1-py3-none-any.whl.metadata (27 kB)
+Collecting huggingface_hub
+  Downloading huggingface_hub-2.8.0-py3-none-any.whl.metadata (16 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+...
+Collecting numpy>=1.17 (from transformers)
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting tokenizers<0.24.0,>=0.23.1 (from transformers)
+  Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
+...
+Downloading torch-2.16.0-cp312-cp312-manylinux_2_28_x86_64.whl (547.2 MB)
+Downloading transformers-5.27.1-py3-none-any.whl (14.0 MB)
+...
+Successfully installed ... huggingface_hub-2.8.0 ... numpy-2.5.5 ... tokenizers-0.23.3 ... torch-2.16.0 ... transformers-5.27.1 ...
+```
+
+:::
+
+:::os{windows}
+
+Here's the same install in PowerShell with Python 3.12, trimmed (`...` marks the cuts):
+
+```
+(.venv) PS C:\Users\you\syntax-lost> pip install huggingface_hub torch transformers
+Collecting torch
+  Downloading torch-2.16.0-cp312-cp312-win_amd64.whl.metadata (29 kB)
+Collecting transformers
+  Downloading transformers-5.27.1-py3-none-any.whl.metadata (27 kB)
+Collecting huggingface_hub
+  Downloading huggingface_hub-2.8.0-py3-none-any.whl.metadata (16 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+...
+Collecting numpy>=1.17 (from transformers)
+  Downloading numpy-2.5.5-cp312-cp312-win_amd64.whl.metadata (6.6 kB)
+Collecting tokenizers<0.24.0,>=0.23.1 (from transformers)
+  Downloading tokenizers-0.23.3-cp310-abi3-win_amd64.whl.metadata (10.1 kB)
+...
+Downloading torch-2.16.0-cp312-cp312-win_amd64.whl (132.2 MB)
+Downloading transformers-5.27.1-py3-none-any.whl (14.0 MB)
+...
+Successfully installed ... huggingface_hub-2.8.0 ... numpy-2.5.5 ... tokenizers-0.23.3 ... torch-2.16.0 ... transformers-5.27.1 ...
+```
+
+:::
+
 Things to notice:
 
 - **pip plans before it downloads.** The `.metadata` lines are small files, a few kB each, that say what every package depends on. pip reads those first, works out a set of versions that fit together, and only then downloads the real packages.
 - **`(from ...)` says why a package is there.** `numpy` and `tokenizers` came in because `transformers` needs them, and `click` because `huggingface_hub` does. That's how 3 packages became 40.
+
+:::os{mac}
+
 - **`torch` is most of the wait.** At 125 MB it took about 7 minutes on this connection.
 
-Each `.whl` file is a **wheel**: a zip archive of a Python library. A library is code that other Python code imports (`import torch`), not a program you run on its own, though some also add commands, like `hf`. "Ready-built" means any compiling has already been done for your kind of machine, so pip just unzips it into `site-packages` with no build step. Inside is the library's folder (Python files, plus compiled machine code for packages like `torch`) and a small `.dist-info` folder listing its version and dependencies. You can look for yourself with `unzip -l`. The file name says what the wheel is built for:
+:::
+
+:::os{linux}
+
+- **`torch` is most of the download.** The 64-bit x86 wheel on PyPI is 547.2 MB.
+
+:::
+
+:::os{windows}
+
+- **`torch` is most of the download.** The Windows wheel on PyPI is 132.2 MB.
+
+:::
+
+Each `.whl` file is a **wheel**: a zip archive of a Python library. A library is code that other Python code imports (`import torch`), not a program you run on its own, though some also add commands, like `hf`. "Ready-built" means any compiling has already been done for your kind of machine, so pip just unzips it into `site-packages` with no build step. Inside is the library's folder (Python files, plus compiled machine code for packages like `torch`) and a small `.dist-info` folder listing its version and dependencies.
+
+:::os{mac linux}
+
+You can look for yourself with `unzip -l`.
+
+:::
+
+:::os{windows}
+
+You can look for yourself with `tar -tf file.whl` in PowerShell.
+
+:::
+
+The file name says what the wheel is built for:
+
+:::os{mac}
 
 | Wheel | Name | Version | Python | Compiled code | Platform |
 |---|---|---|---|---|---|
@@ -168,9 +289,65 @@ Each `.whl` file is a **wheel**: a zip archive of a Python library. A library is
 | `torch-2.16.0-cp312-cp312-macosx_14_0_arm64.whl` | torch | 2.16.0 | CPython 3.12 only | yes | macOS 14+ on Apple Silicon |
 | `tokenizers-0.23.3-cp310-abi3-macosx_11_0_arm64.whl` | tokenizers | 0.23.3 | CPython 3.10 or newer | yes, one build for all of them (`abi3`) | macOS 11+ on Apple Silicon |
 
+:::
+
+:::os{linux}
+
+| Wheel | Name | Version | Python | Compiled code | Platform |
+|---|---|---|---|---|---|
+| `huggingface_hub-2.8.0-py3-none-any.whl` | huggingface_hub | 2.8.0 | any Python 3 | none | any OS |
+| `torch-2.16.0-cp312-cp312-manylinux_2_28_x86_64.whl` | torch | 2.16.0 | CPython 3.12 only | yes | Linux on 64-bit x86 |
+| `tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | tokenizers | 0.23.3 | CPython 3.10 or newer | yes, one build for all of them (`abi3`) | Linux on 64-bit x86 |
+
+:::
+
+:::os{windows}
+
+| Wheel | Name | Version | Python | Compiled code | Platform |
+|---|---|---|---|---|---|
+| `huggingface_hub-2.8.0-py3-none-any.whl` | huggingface_hub | 2.8.0 | any Python 3 | none | any OS |
+| `torch-2.16.0-cp312-cp312-win_amd64.whl` | torch | 2.16.0 | CPython 3.12 only | yes | Windows on 64-bit x86 |
+| `tokenizers-0.23.3-cp310-abi3-win_amd64.whl` | tokenizers | 0.23.3 | CPython 3.10 or newer | yes, one build for all of them (`abi3`) | Windows on 64-bit x86 |
+
+:::
+
+:::os{mac}
+
 `huggingface_hub` is plain Python, so one small wheel works on any computer. `torch` is mostly compiled math code, so it is large (125 MB) and there is a different wheel for each Python version and each kind of computer. `tokenizers` is compiled too, but one wheel works for Python 3.10 and every newer version.
 
-pip only downloads versions that work with your Python. On Python 3.12 that is the current set: `huggingface_hub` 2.8.0, `torch` 2.16.0, and `transformers` 5.27.1. On the Mac's built-in Python 3.9, pip can only find older versions. Those do not fit together, so the install gets stuck.
+:::
+
+:::os{linux}
+
+`huggingface_hub` is plain Python, so one small wheel works on any computer. `torch` is mostly compiled math code, so it is large (547.2 MB for the 64-bit x86 wheel) and there is a different wheel for each Python version and each kind of computer. `tokenizers` is compiled too, but one wheel works for Python 3.10 and every newer version.
+
+:::
+
+:::os{windows}
+
+`huggingface_hub` is plain Python, so one small wheel works on any computer. `torch` is mostly compiled math code, so it is large (132.2 MB) and there is a different wheel for each Python version and each kind of computer. `tokenizers` is compiled too, but one wheel works for Python 3.10 and every newer version.
+
+:::
+
+pip only downloads versions that work with your Python. On Python 3.12 that is the current set: `huggingface_hub` 2.8.0, `torch` 2.16.0, and `transformers` 5.27.1.
+
+:::os{mac}
+
+On the Mac's built-in Python 3.9, pip can only find older versions. Those do not fit together, so the install gets stuck.
+
+:::
+
+:::os{linux}
+
+If Linux system Python is 3.10 or older, pip can only find older versions. Those do not fit together, so the install gets stuck. Use Python 3.11 or newer.
+
+:::
+
+:::os{windows}
+
+If you run an older Python (3.10 or below), pip can only find older versions that do not fit together. Use the 3.12 from winget.
+
+:::
 
 
 
@@ -182,7 +359,23 @@ pip only downloads versions that work with your Python. On Python 3.12 that is t
 hf download Qwen/Qwen2.5-0.5B-Instruct --local-dir ./Qwen2.5-0.5B-Instruct
 ```
 
+:::os{mac}
+
 The same `hf download` command works on Mac, Linux, and Windows.
+
+:::
+
+:::os{linux}
+
+The same `hf download` command works in a Linux terminal.
+
+:::
+
+:::os{windows}
+
+The same `hf download` command works in PowerShell.
+
+:::
 
 
 
@@ -195,11 +388,15 @@ The download took about 8 seconds on a fast connection. You'll see a warning tha
 > Note: `--local-dir` puts the files in a folder you choose. Without it, `hf` stores them in its cache instead.
 >
 > :::os{mac linux}
+>
 > That cache is `~/.cache/huggingface`.
+>
 > :::
 >
 > :::os{windows}
+>
 > That cache is `C:\Users\<you>\.cache\huggingface`.
+>
 > :::
 
 
@@ -209,16 +406,22 @@ You get a folder, not an archive, so there's nothing to unzip:
 
 
 :::os{mac linux}
+
 ```bash
 ls -l Qwen2.5-0.5B-Instruct
 ```
+
 :::
 
 :::os{windows}
+
 ```powershell
 ls Qwen2.5-0.5B-Instruct
 ```
+
 :::
+
+:::os{mac linux}
 
 ```
 -rw-r--r-- 1 box box 1519 .gitattributes
@@ -232,6 +435,27 @@ ls Qwen2.5-0.5B-Instruct
 -rw-r--r-- 1 box box 7305 tokenizer_config.json
 -rw-r--r-- 1 box box 2776833 vocab.json
 ```
+
+:::
+
+:::os{windows}
+
+```
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----          1/1/2027  12:00 AM           1519 .gitattributes
+-a----          1/1/2027  12:00 AM          11343 LICENSE
+-a----          1/1/2027  12:00 AM           4917 README.md
+-a----          1/1/2027  12:00 AM            659 config.json
+-a----          1/1/2027  12:00 AM            242 generation_config.json
+-a----          1/1/2027  12:00 AM        1671839 merges.txt
+-a----          1/1/2027  12:00 AM      988097824 model.safetensors
+-a----          1/1/2027  12:00 AM        7031645 tokenizer.json
+-a----          1/1/2027  12:00 AM           7305 tokenizer_config.json
+-a----          1/1/2027  12:00 AM        2776833 vocab.json
+```
+
+:::
 
 
 
@@ -256,15 +480,19 @@ Three kinds of files matter:
 
 
 :::os{mac linux}
+
 ```bash
 cat Qwen2.5-0.5B-Instruct/config.json
 ```
+
 :::
 
 :::os{windows}
+
 ```powershell
 cat Qwen2.5-0.5B-Instruct\config.json
 ```
+
 :::
 
 

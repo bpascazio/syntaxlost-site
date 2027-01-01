@@ -779,6 +779,15 @@ if (!tutorial1.includes('LOCALAPPDATA') || !tutorial1.includes('Python312')) {
 if (!tutorial1.includes('python3') || !tutorial1.includes('data-os="linux"')) {
   fail('Apprentice Tutorial 1 missing Linux python3 venv');
 }
+if (!tutorial1.includes('win_amd64') || !tutorial1.includes('tar -tf')) {
+  fail('Apprentice Tutorial 1 missing Windows wheel names or tar listing tip');
+}
+if (!tutorial1.includes('manylinux_2_28_x86_64')) {
+  fail('Apprentice Tutorial 1 missing Linux manylinux wheel names');
+}
+if (!tutorial1.includes('Microsoft Store shortcut')) {
+  fail('Apprentice Tutorial 1 missing Windows Python callout');
+}
 if (tutorial1.includes(':::os{')) {
   fail('Apprentice Tutorial 1 still has raw OS fence text');
 }

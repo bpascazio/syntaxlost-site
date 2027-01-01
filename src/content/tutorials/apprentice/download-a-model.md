@@ -34,7 +34,7 @@ On a Mac, open [Terminal]{tool:terminal} to type the commands below. On Windows,
 >
 > On Linux, run `python3 --version`. If it says 3.11 or newer, type `python3` wherever this tutorial says `python3.12`.
 >
-> On Windows, install Python with `winget install Python.Python.3.12` (or the installer from [python.org](https://www.python.org/downloads/)), then open a **new** PowerShell window. Check it with `py -3.12 --version`.
+> On Windows, install Python with `winget install Python.Python.3.12` (or the installer from [python.org](https://www.python.org/downloads/)). Close PowerShell and open a **new** window before continuing — the old window does not see the new Python. Check it with `py -3.12 --version`. If you see `Python was not found; run without arguments to install from the Microsoft Store`, that is Windows’ App execution alias placeholder; ignore it once real Python is installed.
 >
 > *Last updated January 1, 2027, when the current `transformers` was 5.27.1. Version requirements change, so check [pypi.org/project/transformers](https://pypi.org/project/transformers) if this step fails.*
 
@@ -59,6 +59,12 @@ pip install huggingface_hub torch transformers
 ```
 
 If activation says running scripts is disabled, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, answer `Y`, and activate again. The prompt then starts with `(.venv)`. On Windows, upgrade pip with `python -m pip`, not a bare `pip install --upgrade pip`.
+
+If `py` is still not recognized, create the venv with the full path, then continue from the activate line:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv
+```
 
 A virtual environment (`.venv`) is a private folder of Python libraries for this project, so nothing gets installed into your system Python. `pip install --upgrade pip` updates pip itself first, because the copy that comes with a new virtual environment can be out of date.
 

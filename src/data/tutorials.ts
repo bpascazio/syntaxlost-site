@@ -5,6 +5,7 @@ export type TutorialTierId =
   | 'journeyman'
   | 'craftsman'
   | 'master'
+  | 'bazaar'
   | 'industrial-revolution';
 
 export type TutorialTier = {
@@ -51,7 +52,12 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'master',
     label: 'Master',
     description:
-      'Deep systems — a web chat app on OpenRouter that gains MCP tools and a polished interface, then an LLM-as-judge news radar, prompt evals, search, reviewers, and fine-tuning.',
+      'Deep systems — an LLM-as-judge news radar, prompt evals, search by meaning, guaranteed JSON, code reviewers, fine-tuning, and tracing.',
+  },
+  {
+    id: 'bazaar',
+    label: 'The Bazaar',
+    description: 'Build a variety of powerful and fascinating tech on top of the learnings.',
   },
   {
     id: 'industrial-revolution',
@@ -276,39 +282,6 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'master',
     order: 1,
-    slug: 'build-a-chatgpt-style-web-app',
-    title: 'Build a ChatGPT-style web app',
-    description:
-      'Grow the Journeyman assistant into a web chat app — a familiar chat page, a New chat button, saved chat history, and streaming replies from DeepSeek V4.1 Flash 1214 on OpenRouter.',
-    href: '/tutorials/build-a-chatgpt-style-web-app/',
-    status: 'live',
-    meta: ['Master', 'Web chat', 'OpenRouter'],
-  },
-  {
-    tier: 'master',
-    order: 2,
-    slug: 'give-your-web-chat-tools',
-    title: 'Give your web chat tools via MCP',
-    description:
-      'Plug hand-picked MCP servers into the web chat — your Journeyman calculator, clock, and fetch, Context7 for library docs, DeepWiki for GitHub repos, and optional Exa web search — and watch each tool call stream in.',
-    href: '/tutorials/give-your-web-chat-tools/',
-    status: 'live',
-    meta: ['Master', 'MCP tools', 'Web chat'],
-  },
-  {
-    tier: 'master',
-    order: 3,
-    slug: 'improve-your-web-chat',
-    title: 'Improve your web chat: Markdown, delete, token stats, and dark mode',
-    description:
-      'Render the model’s Markdown safely, delete chats with an ×, show the context size, tokens read and written, and time after every exchange, and switch between light and dark mode in the Syntax Lost style.',
-    href: '/tutorials/improve-your-web-chat/',
-    status: 'live',
-    meta: ['Master', 'Web chat', 'Markdown'],
-  },
-  {
-    tier: 'master',
-    order: 4,
     slug: 'ai-news-radar-with-horizon',
     title: 'Build an AI news radar: LLM-as-judge with Horizon',
     description:
@@ -319,7 +292,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 5,
+    order: 2,
     slug: 'test-prompts-with-promptfoo',
     title: 'Test your prompts and LLM apps with promptfoo',
     description:
@@ -330,7 +303,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 6,
+    order: 3,
     slug: 'search-a-codebase-by-meaning',
     title: 'Search a codebase by meaning',
     description:
@@ -341,7 +314,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 7,
+    order: 4,
     slug: 'structured-outputs-and-guaranteed-json',
     title: 'Structured outputs and guaranteed JSON',
     description:
@@ -352,7 +325,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 8,
+    order: 5,
     slug: 'build-an-ai-code-reviewer',
     title: 'How to build an AI code reviewer',
     description:
@@ -363,7 +336,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 9,
+    order: 6,
     slug: 'teach-a-model-a-book',
     title: 'Teach a model a book: fine-tune Qwen on Paradise Lost',
     description:
@@ -374,7 +347,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'master',
-    order: 10,
+    order: 7,
     slug: 'tracing-agents-and-real-world-coding-tests',
     title: 'Tracing agents and real-world coding tests',
     description:
@@ -382,6 +355,50 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     href: '/tutorials/tracing-agents-and-real-world-coding-tests/',
     status: 'coming-soon',
     meta: ['Master', 'Tracing', 'Benchmarks'],
+  },
+  {
+    tier: 'bazaar',
+    order: 1,
+    slug: 'build-a-chatgpt-style-web-app',
+    title: 'Build a ChatGPT-style web app',
+    description:
+      'Grow the Journeyman assistant into a web chat app — a familiar chat page, a New chat button, saved chat history, and streaming replies from DeepSeek V4.1 Flash 1214 on OpenRouter.',
+    href: '/tutorials/build-a-chatgpt-style-web-app/',
+    status: 'live',
+    meta: ['The Bazaar', 'Web chat', 'OpenRouter'],
+  },
+  {
+    tier: 'bazaar',
+    order: 2,
+    slug: 'give-your-web-chat-tools',
+    title: 'Give your web chat tools via MCP',
+    description:
+      'Plug hand-picked MCP servers into the web chat — your Journeyman calculator, clock, and fetch, Context7 for library docs, DeepWiki for GitHub repos, and optional Exa web search — and watch each tool call stream in.',
+    href: '/tutorials/give-your-web-chat-tools/',
+    status: 'live',
+    meta: ['The Bazaar', 'MCP tools', 'Web chat'],
+  },
+  {
+    tier: 'bazaar',
+    order: 3,
+    slug: 'improve-your-web-chat',
+    title: 'Improve your web chat: Markdown, copy, delete, token stats, and dark mode',
+    description:
+      'Render the model’s Markdown safely, copy any reply as Markdown, delete chats with an ×, show the context size, tokens read and written, and time after every exchange, and switch between light and dark mode in the Syntax Lost style.',
+    href: '/tutorials/improve-your-web-chat/',
+    status: 'live',
+    meta: ['The Bazaar', 'Web chat', 'Markdown'],
+  },
+  {
+    tier: 'bazaar',
+    order: 4,
+    slug: 'give-your-web-chat-a-second-brain',
+    title: 'Give your web chat a second brain (Obsidian + MCPVault)',
+    description:
+      'Connect the web chat to your Obsidian notes through MCPVault — answers from your own notes with clickable [[citations]], writes only to AI/ and Inbox/ behind an Allow/Deny box, a Remember button, and a nightly job that files the day’s inbox into topic notes.',
+    href: '/tutorials/give-your-web-chat-a-second-brain/',
+    status: 'live',
+    meta: ['The Bazaar', 'Obsidian', 'MCP tools'],
   },
   {
     tier: 'industrial-revolution',

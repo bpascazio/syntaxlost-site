@@ -462,11 +462,11 @@ You took the three pieces from Journeyman 1 (system prompt, history, streaming) 
 
 Each of these ideas fits in an afternoon:
 
-- **Formatted replies.** Models answer in Markdown. Render it with a library like [marked](https://marked.js.org/), and clean the output with [DOMPurify](https://github.com/cure53/DOMPurify) before it goes on the page. [Master · Tutorial 3](/tutorials/improve-your-web-chat/) does this.
-- **Rename and delete.** Add a `DELETE /api/chats/<id>` route that calls `path.unlink()`, and a small button next to each chat. Master 3 adds the delete half.
+- **Formatted replies.** Models answer in Markdown. Render it with a library like [marked](https://marked.js.org/), and clean the output with [DOMPurify](https://github.com/cure53/DOMPurify) before it goes on the page. [The Bazaar · Tutorial 3](/tutorials/improve-your-web-chat/) does this.
+- **Rename and delete.** Add a `DELETE /api/chats/<id>` route that calls `path.unlink()`, and a small button next to each chat. Bazaar 3 adds the delete half.
 - **A model picker.** Put a dropdown on the page, send the model name along with each message, and save it in the chat file.
 - **A Stop button.** Pass an `AbortController` signal to `fetch` and cancel the stream when you click it.
-- **Tools.** Bring the tool loop from [Journeyman · Tutorial 2](/tutorials/give-it-tools/) into the server, so the web assistant can act as well as talk. [Master · Tutorial 2](/tutorials/give-your-web-chat-tools/) does exactly that with MCP servers.
+- **Tools.** Bring the tool loop from [Journeyman · Tutorial 2](/tutorials/give-it-tools/) into the server, so the web assistant can act as well as talk. [The Bazaar · Tutorial 2](/tutorials/give-your-web-chat-tools/) does exactly that with MCP servers.
 - **Shorter history.** Every message resends the whole chat. Sending only the last 20 messages keeps long chats fast and cheap.
 
-Next: [Master · Tutorial 2](/tutorials/give-your-web-chat-tools/) — give this web chat tools through MCP: a calculator, a clock, library docs, GitHub repo answers, and web search.
+Next: [The Bazaar · Tutorial 2](/tutorials/give-your-web-chat-tools/) — give this web chat tools through MCP: a calculator, a clock, library docs, GitHub repo answers, and web search.

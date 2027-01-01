@@ -1,18 +1,18 @@
 ---
 title: Give your web chat tools via MCP
 description: >-
-  Plug MCP servers into the Master 1 web chat: your Journeyman calculator, clock, and
+  Plug MCP servers into the Bazaar 1 web chat: your Journeyman calculator, clock, and
   fetch, Context7 for library docs, DeepWiki for any GitHub repo, and optional Exa web
   search. DeepSeek decides when to use them, and the page shows every call.
 pubDate: 2026-12-29
 order: 2
 ---
 
-**TL;DR:** The web chat from [Master · Tutorial 1](/tutorials/build-a-chatgpt-style-web-app/) talks well, but it only knows what the model learned in training. It can't tell the time, check a sum, read a web page, or look up this month's docs. In this lesson it gets **tools** through MCP: the calculator, clock, and fetch server you built in [Journeyman · Tutorial 3](/tutorials/build-an-mcp-server/), **Context7** for library docs, **DeepWiki** for questions about any public GitHub repo, and, with a free key, **Exa** for web search. A new file, `tools.py`, keeps a connection open to each server. The chat server runs the tool loop from [Journeyman · Tutorial 2](/tutorials/give-it-tools/), and the page shows each tool call as it happens.
+**TL;DR:** The web chat from [The Bazaar · Tutorial 1](/tutorials/build-a-chatgpt-style-web-app/) talks well, but it only knows what the model learned in training. It can't tell the time, check a sum, read a web page, or look up this month's docs. In this lesson it gets **tools** through MCP: the calculator, clock, and fetch server you built in [Journeyman · Tutorial 3](/tutorials/build-an-mcp-server/), **Context7** for library docs, **DeepWiki** for questions about any public GitHub repo, and, with a free key, **Exa** for web search. A new file, `tools.py`, keeps a connection open to each server. The chat server runs the tool loop from [Journeyman · Tutorial 2](/tutorials/give-it-tools/), and the page shows each tool call as it happens.
 
 You'll need:
 
-- The working `web-chat` folder from [Master · Tutorial 1](/tutorials/build-a-chatgpt-style-web-app/), and your OpenRouter key.
+- The working `web-chat` folder from [The Bazaar · Tutorial 1](/tutorials/build-a-chatgpt-style-web-app/), and your OpenRouter key.
 - The `syntax-lost` virtual environment with the MCP SDK from [Journeyman · Tutorial 3](/tutorials/build-an-mcp-server/). The SDK needs Python 3.10 or newer.
 - `mcp_server.py` from the same lesson, for the calculator, clock, and fetch. The app also runs without it, with five tools instead of eight.
 - Optional: a free [Exa](https://dashboard.exa.ai/) API key for web search.
@@ -52,7 +52,7 @@ source .venv/bin/activate
 python mcp_server.py
 ```
 
-If the Master 1 chat server is still running, stop it with Ctrl+C, because the new version uses the same port. Then, in a second terminal, turn on the same environment, make sure the MCP SDK is there, go to the web chat folder, and set your key:
+If the Bazaar 1 chat server is still running, stop it with Ctrl+C, because the new version uses the same port. Then, in a second terminal, turn on the same environment, make sure the MCP SDK is there, go to the web chat folder, and set your key:
 
 ```bash
 cd syntax-lost
@@ -68,7 +68,7 @@ For web search, create a free key in the [Exa dashboard](https://dashboard.exa.a
 export EXA_API_KEY="your-exa-key"
 ```
 
-You'll create one new file and replace two. As in Master 1, every file block has a **Copy as command** button: click it, paste into this second terminal inside `web-chat`, and press Enter.
+You'll create one new file and replace two. As in Bazaar 1, every file block has a **Copy as command** button: click it, paste into this second terminal inside `web-chat`, and press Enter.
 
 ## 4. The tool hub: `tools.py`
 
@@ -197,7 +197,7 @@ The servers connect at the same time, so the `connected` lines come out in a dif
 
 ## 5. The server: `chat_server.py`
 
-Replace `chat_server.py` with this version, in three parts again. Most of it matches Master 1. The notes after each part point out what's new.
+Replace `chat_server.py` with this version, in three parts again. Most of it matches Bazaar 1. The notes after each part point out what's new.
 
 **Part 1: setup.**
 
@@ -403,7 +403,7 @@ The page now needs to tell text apart from tool calls, so the server sends small
 {"text": "456."}
 ```
 
-The chat file still saves only the finished answer, the rule from Master 1. Tool calls and their results live for one turn. On a follow-up question, the model calls the tool again when it needs fresh information, and every chat you saved in Master 1 opens as before.
+The chat file still saves only the finished answer, the rule from Bazaar 1. Tool calls and their results live for one turn. On a follow-up question, the model calls the tool again when it needs fresh information, and every chat you saved in Bazaar 1 opens as before.
 
 `TOOLS = Tools(SERVERS)` at the bottom connects to the servers before the web server starts.
 
@@ -564,7 +564,7 @@ newChat();
 </html>
 ```
 
-Three things changed from Master 1:
+Three things changed from Bazaar 1:
 
 - **One style line** for `.tool`, small grey monospace text.
 - **`showTool`** puts a `Using calculate {...}` line above the reply, so you see each call as the model makes it.
@@ -629,7 +629,7 @@ The first terminal, running `mcp_server.py`, logs a line for every call to the l
 
 ## 9. What you built, and where to take it
 
-You gave the Master 1 app hands:
+You gave the Bazaar 1 app hands:
 
 1. A tool hub, `tools.py`, that keeps one MCP connection per server open on a background event loop and turns every tool into the format the model reads.
 2. A tool loop in the chat server, the one from Journeyman 2, now streaming.
@@ -642,4 +642,4 @@ Each of these ideas fits in an afternoon:
 - **A confirm button** for tools that change things, as described in section 8.
 - **Tools on demand.** Past about 30 tools, give the model a single `search_tools` tool and add a tool's full description only when it asks. That's the pattern the MCP project recommends for big catalogs, and it's how Docker's MCP Gateway lets an agent pull servers from its catalog of 300+.
 
-Next: [Master · Tutorial 3](/tutorials/improve-your-web-chat/) — render replies as Markdown, delete chats with an ×, see the context size, tokens, and time after every exchange, and switch between light and dark mode.
+Next: [The Bazaar · Tutorial 3](/tutorials/improve-your-web-chat/) — render replies as Markdown, copy them with one click, delete chats with an ×, see the context size, tokens, and time after every exchange, and switch between light and dark mode.

@@ -48,7 +48,9 @@ On Windows, open PowerShell.
 >
 > On a Mac, install a newer Python in Terminal:
 >
-> `brew install python@3.12`
+> ```bash
+> brew install python@3.12
+> ```
 >
 > That install is named `python3.12`. Use that name in the commands below. `python3` is still the old 3.9 until you turn on the virtual environment in the next step. After that, `python` means the new one.
 >
@@ -56,7 +58,13 @@ On Windows, open PowerShell.
 >
 > :::os{linux}
 >
-> Linux system Python is the `python3` command. Run `python3 --version`. If it says 3.11 or newer, type `python3` wherever this tutorial says `python3.12`. If it is older, install a newer Python from your distribution, then use that.
+> Linux system Python is the `python3` command. Run:
+>
+> ```bash
+> python3 --version
+> ```
+>
+> If it says 3.11 or newer, type `python3` wherever this tutorial says `python3.12`. If it is older, install a newer Python from your distribution, then use that.
 >
 > :::
 >
@@ -64,7 +72,13 @@ On Windows, open PowerShell.
 >
 > Windows has no real Python built in; typing `python` opens a Microsoft Store shortcut. You need Python 3.11 or newer for the current `transformers`; the winget command installs 3.12.
 >
-> Paste the install block below (or use the installer from [python.org](https://www.python.org/downloads/)). Then close PowerShell and open a **new** window — the old window does not see the new Python. Check it with `py -3.12 --version`. If you see `py is not recognized` or `Python was not found; run without arguments to install from the Microsoft Store`, that is often the old window, or Windows’ App execution alias placeholder; ignore the Store message once real Python is installed in a new window.
+> Paste the install block below (or use the installer from [python.org](https://www.python.org/downloads/)). Then close PowerShell and open a **new** window — the old window does not see the new Python. Check it with `py -3.12 --version`:
+>
+> ```powershell
+> py -3.12 --version
+> ```
+>
+> If you see `py is not recognized` or `Python was not found; run without arguments to install from the Microsoft Store`, that is often the old window, or Windows’ App execution alias placeholder; ignore the Store message once real Python is installed in a new window.
 >
 > :::
 >
@@ -117,7 +131,11 @@ python -m pip install --upgrade pip
 pip install huggingface_hub torch transformers
 ```
 
-If `py` is still not recognized, create the venv with `& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv`, then continue from the activate line.
+If `py` is still not recognized, create the venv with this, then continue from the activate line:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv
+```
 
 :::
 
@@ -269,13 +287,21 @@ Each `.whl` file is a **wheel**: a zip archive of a Python library. A library is
 
 :::os{mac linux}
 
-You can look for yourself with `unzip -l`.
+You can look for yourself with `unzip -l`. Put the wheel file name in place of `file.whl`:
+
+```bash
+unzip -l file.whl
+```
 
 :::
 
 :::os{windows}
 
-You can look for yourself with `tar -tf file.whl` in PowerShell.
+You can look for yourself with `tar -tf file.whl` in PowerShell. Put the wheel file name in place of `file.whl`:
+
+```powershell
+tar -tf file.whl
+```
 
 :::
 

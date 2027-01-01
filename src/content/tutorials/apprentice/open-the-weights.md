@@ -11,7 +11,7 @@ You'll need the same `syntax-lost` folder, with `.venv` active.
 
 :::os{windows}
 
-You're in PowerShell in `C:\Users\<you>\syntax-lost`. If `.venv` is not active, run `.venv\Scripts\Activate.ps1`. To save a script, copy the code block, run `notepad` with the file name, paste, save, and close Notepad. If Notepad asks to create the file, choose Yes. `python` means the venv Python.
+You're in PowerShell in `C:\Users\<you>\syntax-lost`. If `.venv` is not active, run `.venv\Scripts\Activate.ps1`. Copy each paste block, paste it into PowerShell, and press Enter. It writes the file and runs it. `python` means the venv Python.
 
 :::
 
@@ -23,9 +23,12 @@ These are the weights you hear about in the news. When a company "releases the w
 
 The weights are just numbers, about 494 million of them here, arranged into tables. Printing the numbers themselves wouldn't tell you much, so we'll read the file's table of contents instead. It lists every table with its name, which says where it sits in the model, and its size in rows and columns.
 
-All of this model's weights are in that one file, `model.safetensors`. The other files hold settings and the tokenizer, not weights. Bigger models split their weights across several `.safetensors` files, and some older models use PyTorch `.bin` files instead. That's where the "safe" in the name comes from. A `.bin` file is saved in a Python format called pickle, which can include instructions to run any code, so a booby-trapped model could install malware the moment you load it, before you've even used it. A `.safetensors` file can't do that, because it holds no instructions at all: just a table of contents, written as JSON, followed by the raw numbers. That's also why plain Python can read it without any AI libraries. Save this as `inspect_weights.py`:
+All of this model's weights are in that one file, `model.safetensors`. The other files hold settings and the tokenizer, not weights. Bigger models split their weights across several `.safetensors` files, and some older models use PyTorch `.bin` files instead. That's where the "safe" in the name comes from. A `.bin` file is saved in a Python format called pickle, which can include instructions to run any code, so a booby-trapped model could install malware the moment you load it, before you've even used it. A `.safetensors` file can't do that, because it holds no instructions at all: just a table of contents, written as JSON, followed by the raw numbers. That's also why plain Python can read it without any AI libraries. Paste this to create `inspect_weights.py` and run it:
 
-```python
+:::os{mac linux}
+
+```bash
+cat > inspect_weights.py << 'EOF'
 import json, struct, math
 
 f = open("Qwen2.5-0.5B-Instruct/model.safetensors", "rb")
@@ -47,13 +50,7 @@ print(f"header length: {n} bytes")
 print(f"metadata: {header.get('__metadata__')}")
 print(f"tensors: {count}")
 print(f"parameters stored: {total:,}")
-```
-
-
-
-:::os{mac linux}
-
-```bash
+EOF
 python inspect_weights.py
 ```
 
@@ -62,6 +59,29 @@ python inspect_weights.py
 :::os{windows}
 
 ```powershell
+@'
+import json, struct, math
+
+f = open("Qwen2.5-0.5B-Instruct/model.safetensors", "rb")
+n = struct.unpack("<Q", f.read(8))[0]  # header length, 8-byte little-endian int
+header = json.loads(f.read(n))
+
+count = 0
+total = 0
+for name, t in header.items():
+    if name == "__metadata__":
+        continue
+    params = math.prod(t["shape"])
+    count += 1
+    total += params
+    print(f'{name:45} {t["dtype"]:5} {str(t["shape"])}')
+
+print()
+print(f"header length: {n} bytes")
+print(f"metadata: {header.get('__metadata__')}")
+print(f"tensors: {count}")
+print(f"parameters stored: {total:,}")
+'@ | Set-Content -Encoding utf8 inspect_weights.py
 python inspect_weights.py
 ```
 
@@ -130,11 +150,12 @@ Now let's run the model ourselves and watch it write, one token at a time. The s
 
 Here's how it starts. In round 1 the text is just your question, and the top-scoring token is `A`. In round 2 the text is your question plus `A`, and the top token is ` syntax`. In round 3 it's ` error`. Each round builds on everything before it, and that's how a whole answer appears.
 
-Save this as `token_loop.py`:
+Paste this to create `token_loop.py` and run it:
 
+:::os{mac linux}
 
-
-```python
+```bash
+cat > token_loop.py << 'EOF'
 import time, torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
@@ -159,9 +180,45 @@ with torch.no_grad():
 
 print("\n" + tok.decode(ids[0], skip_special_tokens=True))
 print(f"generated in {time.time()-start:.1f}s")
+EOF
+python token_loop.py
 ```
 
+:::
 
+:::os{windows}
+
+```powershell
+@'
+import time, torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+name = "Qwen2.5-0.5B-Instruct"
+tok = AutoTokenizer.from_pretrained(name)
+model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32)
+
+text = tok.apply_chat_template(
+    [{"role": "user", "content": "What is a syntax error? Answer in one sentence."}],
+    tokenize=False, add_generation_prompt=True)
+ids = tok(text, return_tensors="pt").input_ids
+print("prompt tokens:", ids.shape[1])
+
+start = time.time()
+with torch.no_grad():
+    for step in range(60):
+        logits = model(ids).logits[0, -1]               # give every token a score
+        nxt = torch.argmax(logits)                      # take the top-scoring token
+        if nxt.item() == tok.eos_token_id: break        # stop if it means "I'm done"
+        ids = torch.cat([ids, nxt.view(1, 1)], dim=1)   # add it to the text for the next round
+        print(f"{step+1:3} {nxt.item():6} {tok.decode([nxt])!r}")
+
+print("\n" + tok.decode(ids[0], skip_special_tokens=True))
+print(f"generated in {time.time()-start:.1f}s")
+'@ | Set-Content -Encoding utf8 token_loop.py
+python token_loop.py
+```
+
+:::
 
 That loop is **inference**. It's how every chatbot writes its answers: one token at a time.
 
@@ -170,10 +227,6 @@ That loop is **inference**. It's how every chatbot writes its answers: one token
 :::os{mac linux}
 
 Real output on a Mac (the start and end of the 37 lines):
-
-```bash
-python token_loop.py
-```
 
 ```
 prompt tokens: 40
@@ -201,10 +254,6 @@ generated in 3.6s
 :::
 
 :::os{windows}
-
-```powershell
-python token_loop.py
-```
 
 The model writes the same tokens on every OS. Here is the start and end of the 37 lines:
 

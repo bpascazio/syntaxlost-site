@@ -106,23 +106,20 @@ So "Syntax" becomes the number 33890. A space in front or a capital letter makes
 
 That's the whole job. When you type "Syntax Lost", the tokenizer cuts it into `Syntax` and `ĠLost`, and the model receives just two numbers: `[33890, 27252]`. On the way out it runs in reverse: the model picks 33890, and the tokenizer looks it up and gets "Syntax". The script below tries it on a few examples. Watch what happens to `Syntax` when it comes after a space.
 
-> **Running the scripts.** Save each one in your `syntax-lost` folder, check that your prompt starts with `(.venv)`, and run it with `python`. After each script we show what your command line will look like and the output you should see.
->
-> :::os{mac linux}
->
-> The `$` stands for your prompt, so don't type it.
->
-> :::
+> **Running the scripts.** Copy the paste block, paste it into your shell, and press Enter. It writes the file in your `syntax-lost` folder and runs it. Check that your prompt starts with `(.venv)`. After each script we show the output you should see. Don't type a prompt character.
 >
 > :::os{windows}
 >
-> Work in PowerShell in `C:\Users\<you>\syntax-lost`, with `.venv` activated (`.venv\Scripts\Activate.ps1`). The prompt looks like `(.venv) PS C:\Users\<you>\syntax-lost>`. Don't type the prompt. To save a script, copy the code block, run `notepad` with the file name (for the script below, `notepad show_tokens.py`), paste, save, and close Notepad. If Notepad asks to create the file, choose Yes. In PowerShell, `python` means the venv Python.
+> Work in PowerShell in `C:\Users\<you>\syntax-lost`, with `.venv` activated (`.venv\Scripts\Activate.ps1`). In PowerShell, `python` means the venv Python.
 >
 > :::
 
-Save this as `show_tokens.py` to see the tokenizer at work:
+Paste this to create `show_tokens.py` and run it, so you can see the tokenizer at work:
 
-```python
+:::os{mac linux}
+
+```bash
+cat > show_tokens.py << 'EOF'
 from transformers import AutoTokenizer
 
 tok = AutoTokenizer.from_pretrained("Qwen2.5-0.5B-Instruct")
@@ -130,11 +127,7 @@ tok = AutoTokenizer.from_pretrained("Qwen2.5-0.5B-Instruct")
 for s in ["Hello, Syntax Lost!", "Programming is fun again"]:
     ids = tok.encode(s)
     print(repr(s), ids, [tok.decode([i]) for i in ids])
-```
-
-:::os{mac linux}
-
-```bash
+EOF
 python show_tokens.py
 ```
 
@@ -143,6 +136,15 @@ python show_tokens.py
 :::os{windows}
 
 ```powershell
+@'
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained("Qwen2.5-0.5B-Instruct")
+
+for s in ["Hello, Syntax Lost!", "Programming is fun again"]:
+    ids = tok.encode(s)
+    print(repr(s), ids, [tok.decode([i]) for i in ids])
+'@ | Set-Content -Encoding utf8 show_tokens.py
 python show_tokens.py
 ```
 

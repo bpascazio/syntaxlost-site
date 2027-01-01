@@ -9,6 +9,12 @@ order: 3
 
 You'll need the same `syntax-lost` folder, with `.venv` active.
 
+:::os{windows}
+
+You're in PowerShell in `C:\Users\<you>\syntax-lost`. If `.venv` is not active, run `.venv\Scripts\Activate.ps1`. To save a script, copy the code block, run `notepad` with the file name, paste, save, and close Notepad. If Notepad asks to create the file, choose Yes. `python` means the venv Python.
+
+:::
+
 ---
 
 ## 1. Open the weights with plain Python
@@ -45,9 +51,21 @@ print(f"parameters stored: {total:,}")
 
 
 
+:::os{mac linux}
+
 ```bash
 python inspect_weights.py
 ```
+
+:::
+
+:::os{windows}
+
+```powershell
+python inspect_weights.py
+```
+
+:::
 
 ```
 model.embed_tokens.weight                     BF16  [151936, 896]
@@ -149,6 +167,8 @@ That loop is **inference**. It's how every chatbot writes its answers: one token
 
 
 
+:::os{mac linux}
+
 Real output on a Mac (the start and end of the 37 lines):
 
 ```bash
@@ -178,6 +198,40 @@ A syntax error occurs when a programming language interpreter encounters a part 
 generated in 3.6s
 ```
 
+:::
+
+:::os{windows}
+
+```powershell
+python token_loop.py
+```
+
+The model writes the same tokens on every OS. Here is the start and end of the 37 lines:
+
+```
+prompt tokens: 40
+  1     32 'A'
+  2  19482 ' syntax'
+  3   1465 ' error'
+  4  13666 ' occurs'
+  5    979 ' when'
+...
+ 33  15114 ' incorrect'
+ 34    476 ' or'
+ 35  32143 ' incomplete'
+ 36   7600 ' instruction'
+ 37     13 '.'
+
+system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+user
+What is a syntax error? Answer in one sentence.
+assistant
+A syntax error occurs when a programming language interpreter encounters a part of the code that is not properly formatted or follows the rules of the programming language, resulting in an incorrect or incomplete instruction.
+```
+
+:::
+
 **What the last part of the output is.** After the loop, the last `print` line turns all the tokens back into text, so you see the whole conversation at once. To the model, a conversation is just one long piece of text with labels in it: `system` marks the hidden instructions, `user` marks your question, and `assistant` marks where the answer goes. The model doesn't really "reply". It just continues the text after `assistant`. (The special markers `<|im_start|>` and `<|im_end|>` from the template above are hidden here, so only the labels show.)
 
 Things worth noticing:
@@ -185,6 +239,17 @@ Things worth noticing:
 - **It knew when to stop.** After 37 tokens the model picked `<|im_end|>`, its "I'm done" token, so the loop ended by itself, and it kept to one sentence.
 - **You've seen token 2 before.** ` syntax`, with its space, is 19482, the same number as in the table in [Tutorial 2](/tutorials/tokens/).
 - **It's a decent answer from a small model.** The wording is a little clumsy, but it explains the cause correctly: code that isn't formatted properly or doesn't follow the language's rules. Don't count on that every time, though. Small models can give confident, fluent answers that are simply wrong, which is called a **hallucination**, so it's worth checking what they say.
+
+:::os{mac linux}
+
 - **It's slow on purpose.** 37 tokens took 3.6 seconds on this Mac's CPU, because the loop re-reads the whole text at every step. That keeps the code simple, but real servers save the earlier work instead of redoing it.
+
+:::
+
+:::os{windows}
+
+- **It's slow on purpose.** The loop re-reads the whole text at every step. That keeps the code simple, but real servers save the earlier work instead of redoing it.
+
+:::
 
 Next: [Tutorial 4](/tutorials/a-simple-chat/) wraps that loop in a chat you can type into.

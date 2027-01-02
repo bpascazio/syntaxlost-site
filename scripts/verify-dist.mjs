@@ -955,6 +955,12 @@ if (!journeyman2.includes('tool_calls')) fail('Journeyman Tutorial 2 missing too
 if (!journeyman2.includes('MAX_STEPS')) fail('Journeyman Tutorial 2 missing MAX_STEPS');
 if (!journeyman2.includes('/tutorials/build-an-mcp-server/')) fail('Journeyman Tutorial 2 missing Next link');
 if (!journeyman2.includes('essay-copy.js')) fail('Journeyman Tutorial 2 missing copy script');
+if (!journeyman2.includes('data-file="assistant.py"')) {
+  fail('Journeyman Tutorial 2 missing data-file tag on assistant.py block');
+}
+if (!journeyman2.includes('Copy as command')) {
+  fail('Journeyman Tutorial 2 missing Copy as command explanation');
+}
 
 const journeyman3 = read('tutorials/build-an-mcp-server/index.html');
 if (!journeyman3.includes('Journeyman · 3')) fail('Journeyman Tutorial 3 missing tier badge');

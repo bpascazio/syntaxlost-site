@@ -81,9 +81,9 @@ That is the same `messages` list as Tutorial 1, with two extra turns in the midd
 
 ## 5. Put the loop in `assistant.py`
 
-Replace `assistant.py` with this full file. It keeps Tutorial 1's system prompt and history, adds the three tools, and runs tools until the model answers or hits `MAX_STEPS`:
+Replace `assistant.py` with this full file. It keeps Tutorial 1's system prompt and history, adds the three tools, and runs tools until the model answers or hits `MAX_STEPS`. The file name sits above the code next to a **Copy as command** button: click it, paste into your terminal, and press Enter, and the file appears. Typing the code yourself works just as well, and it's the surest way to learn each line.
 
-```python
+```python file=assistant.py
 import ast, datetime, json, operator, urllib.request
 
 URL = "http://localhost:8080/v1/chat/completions"   # llama-server from Apprentice Tutorial 6

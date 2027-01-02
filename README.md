@@ -24,6 +24,23 @@ npm run preview
 
 The build writes the site to `dist/` and checks that every page, the tutorial chapters, the copy-button script, the RSS feed, and the downloadable code are present.
 
+## Run with Docker
+
+Alternatively, you can run this project using Docker:
+
+```bash
+docker compose up
+```
+
+Or build and run the Docker image directly:
+
+```bash
+docker build -t syntaxlost .
+docker run -p 4321:4321 syntaxlost
+```
+
+Open http://localhost:4321 to view the site.
+
 ## Light and dark
 
 The first visit follows the operating system. The Dark / Light control in the header saves a choice in `localStorage` under `syntaxlost-theme`.

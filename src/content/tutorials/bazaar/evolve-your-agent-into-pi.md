@@ -248,6 +248,8 @@ From Pi's own README: powerful defaults, but **no** built-in sub-agents and **no
 
 **Trust and safety.** `bash` is a real shell as your user. Prefer `~/pi-lab`-style throwaway folders, read-only allowlists for review, the confirm extension for destructive patterns, and OS/container isolation for anything that touches secrets or production. Project `.pi/` config is trust-gated (`--approve` / `--no-approve`); context files like `AGENTS.md` are not a sandbox.
 
-**Next reading.** Pi docs index: [github.com/earendil-works/pi/tree/main/packages/coding-agent/docs](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/docs). OpenRouter setup you already know: [Journeyman · 5](/tutorials/openrouter/). Eval the prompts you care about with [The Bazaar · 2](/tutorials/test-prompts-with-promptfoo/). When you want a harness that reviews merge requests instead of chatting in a repo, continue to [The Bazaar · 5](/tutorials/build-an-ai-code-reviewer/).
+**Next reading.** Pi docs index: [github.com/earendil-works/pi/tree/main/packages/coding-agent/docs](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/docs). OpenRouter setup you already know: [Journeyman · 5](/tutorials/openrouter/). Eval the prompts you care about with [The Bazaar · 3](/tutorials/test-prompts-with-promptfoo/). When you want a harness that reviews merge requests instead of chatting in a repo, continue to [The Bazaar · 6](/tutorials/build-an-ai-code-reviewer/).
 
-Next: the [Industrial Revolution](/tutorials/#tier-industrial-revolution), sandboxed agents and teams of them, is still on the press. Keep the throwaway-folder habit, and when you want a pass/fail grid for the prompts you give Pi, put them through [The Bazaar · 2](/tutorials/test-prompts-with-promptfoo/).
+Keep the throwaway-folder habit, and when you want a pass/fail grid for the prompts you give Pi, put them through [The Bazaar · 3](/tutorials/test-prompts-with-promptfoo/).
+
+Next: the [Industrial Revolution](/tutorials/#tier-industrial-revolution), sandboxed agents and teams of them, is still on the press.

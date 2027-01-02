@@ -683,4 +683,4 @@ Each of these ideas fits in an afternoon:
 - **Rename a chat.** Double-click a title to edit it, and add a `PATCH /api/chats/<id>` route that saves the new title.
 - **Undo instead of asking.** Move deleted chats to a `trash/` folder and show an **Undo** link for a few seconds, instead of asking first.
 
-Next: [Master · Tutorial 2](/tutorials/give-your-web-chat-a-second-brain/) — connect the chat to your Obsidian notes, so it answers from what you wrote, links its sources, and files new thoughts for you.
+Next: [Master · Tutorial 2](/tutorials/agent-skills/) teaches the coding agent skills. When you want more from this chat, [The Bazaar · Tutorial 1](/tutorials/give-your-web-chat-a-second-brain/) connects it to your Obsidian notes, so it answers from what you wrote, links its sources, and files new thoughts for you.

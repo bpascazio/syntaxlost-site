@@ -283,7 +283,7 @@ Last test: we judged six stories five times each, at two temperatures.
 
 At 0.8, the OpenRouter story landed anywhere from 2 to 8, so whether it reached you was a coin toss. At 0, every run agreed. So keep judges at temperature 0.
 
-Look at Claymation at temperature 0, though: 9, five times out of five, with the first prompt. Consistent and wrong. Temperature 0 makes a judge repeatable. Only a set of stories with scores you agree with tells you it's right, and that's what [The Bazaar · Tutorial 2](/tutorials/test-prompts-with-promptfoo/) builds.
+Look at Claymation at temperature 0, though: 9, five times out of five, with the first prompt. Consistent and wrong. Temperature 0 makes a judge repeatable. Only a set of stories with scores you agree with tells you it's right, and that's what [The Bazaar · Tutorial 3](/tutorials/test-prompts-with-promptfoo/) builds.
 
 ## 5. Meet Horizon
 
@@ -533,7 +533,7 @@ Horizon also runs as an **MCP server**, the protocol you built in [Journeyman ·
 
 It talks over stdio and exposes each pipeline stage as its own tool: `hz_fetch_items`, `hz_score_items`, `hz_filter_items`, `hz_enrich_items`, `hz_generate_summary`, and `hz_run_pipeline` to do it all at once, plus tools to list and read past runs. That means you can ask an assistant to "fetch the last 12 hours and score them with my-radar", look at the scores, change the threshold, and filter again without refetching. Each MCP run saves its stages under `data/mcp-runs/<run_id>/`, including `scored_items.json` with every score and reason. That file is a ready-made start for the judge's test set.
 
-Horizon also ships as an **agent skill**, in the same `SKILL.md` format you used in [Master · Tutorial 3](/tutorials/agent-skills/). With Node.js 22.20 or newer:
+Horizon also ships as an **agent skill**, in the same `SKILL.md` format you used in [Master · Tutorial 2](/tutorials/agent-skills/). With Node.js 22.20 or newer:
 
 ```bash
 npx skills add Thysrael/Horizon --skill horizon -g
@@ -584,4 +584,4 @@ Each of these ideas fits in an afternoon:
 - **A judge panel.** Score the same stories with two models and only keep what both rate 7 or more.
 - **Delivery.** Horizon can send digests by email or webhook. The config docs in `docs/configuration.md` cover both.
 
-Next: [The Bazaar · Tutorial 2](/tutorials/test-prompts-with-promptfoo/) — turn your labeled examples into a pass/fail test suite, so every change to the judge gets checked against stories you've already scored.
+Next: [The Bazaar · Tutorial 3](/tutorials/test-prompts-with-promptfoo/) — turn your labeled examples into a pass/fail test suite, so every change to the judge gets checked against stories you've already scored.

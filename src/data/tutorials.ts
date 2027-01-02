@@ -52,7 +52,7 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'master',
     label: 'Master',
     description:
-      'A polished web chat with a second brain, and a coding agent that gains skills.',
+      'A polished web chat, and a coding agent that gains skills.',
   },
   {
     id: 'bazaar',
@@ -293,17 +293,6 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'master',
     order: 2,
-    slug: 'give-your-web-chat-a-second-brain',
-    title: 'Give your web chat a second brain (Obsidian + MCPVault)',
-    description:
-      'Connect the web chat to your Obsidian notes through MCPVault — answers from your own notes with clickable [[citations]], writes only to AI/ and Inbox/ behind an Allow/Deny box, a Remember button, and a nightly job that files the day’s inbox into topic notes.',
-    href: '/tutorials/give-your-web-chat-a-second-brain/',
-    status: 'live',
-    meta: ['Master', 'Obsidian', 'MCP tools'],
-  },
-  {
-    tier: 'master',
-    order: 3,
     slug: 'agent-skills',
     title: 'Give the coding agent skills',
     description:
@@ -315,6 +304,17 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'bazaar',
     order: 1,
+    slug: 'give-your-web-chat-a-second-brain',
+    title: 'Give your web chat a second brain (Obsidian + MCPVault)',
+    description:
+      'Connect the web chat to your Obsidian notes through MCPVault — answers from your own notes with clickable [[citations]], writes only to AI/ and Inbox/ behind an Allow/Deny box, a Remember button, and a nightly job that files the day’s inbox into topic notes.',
+    href: '/tutorials/give-your-web-chat-a-second-brain/',
+    status: 'live',
+    meta: ['The Bazaar', 'Obsidian', 'MCP tools'],
+  },
+  {
+    tier: 'bazaar',
+    order: 2,
     slug: 'ai-news-radar-with-horizon',
     title: 'Build an AI news radar: LLM-as-judge with Horizon',
     description:
@@ -325,7 +325,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'bazaar',
-    order: 2,
+    order: 3,
     slug: 'test-prompts-with-promptfoo',
     title: 'Test your prompts and LLM apps with promptfoo',
     description:
@@ -336,7 +336,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'bazaar',
-    order: 3,
+    order: 4,
     slug: 'search-a-codebase-by-meaning',
     title: 'Search a codebase by meaning',
     description:
@@ -347,7 +347,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'bazaar',
-    order: 4,
+    order: 5,
     slug: 'structured-outputs-and-guaranteed-json',
     title: 'Structured outputs and guaranteed JSON',
     description:
@@ -358,7 +358,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'bazaar',
-    order: 5,
+    order: 6,
     slug: 'build-an-ai-code-reviewer',
     title: 'How to build an AI code reviewer',
     description:
@@ -369,7 +369,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'bazaar',
-    order: 6,
+    order: 7,
     slug: 'teach-a-model-a-book',
     title: 'Teach a model a book: fine-tune Qwen on Paradise Lost',
     description:
@@ -380,7 +380,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'bazaar',
-    order: 7,
+    order: 8,
     slug: 'tracing-agents-and-real-world-coding-tests',
     title: 'Tracing agents and real-world coding tests',
     description:
@@ -391,7 +391,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'bazaar',
-    order: 8,
+    order: 9,
     slug: 'evolve-your-agent-into-pi',
     title: 'Evolve your coding agent into Pi on OpenRouter',
     description:

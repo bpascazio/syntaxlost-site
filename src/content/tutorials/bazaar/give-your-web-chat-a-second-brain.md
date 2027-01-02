@@ -1273,9 +1273,9 @@ Your web chat now has a second brain:
 
 Each of these ideas makes a good next project:
 
-- **Search by meaning.** `search_notes` matches words, so "battery" won't find a note that only says "LiFePO4 pack". Build an embeddings index of the vault with [The Bazaar · Tutorial 3](/tutorials/search-a-codebase-by-meaning/), and add a `semantic_search` tool to `mcp_server.py`.
+- **Search by meaning.** `search_notes` matches words, so "battery" won't find a note that only says "LiFePO4 pack". Build an embeddings index of the vault with [The Bazaar · Tutorial 4](/tutorials/search-a-codebase-by-meaning/), and add a `semantic_search` tool to `mcp_server.py`.
 - **The Obsidian CLI.** Recent versions of Obsidian include a command-line tool that can talk to the running app. Wrap a few of its commands, such as opening a note or searching with Obsidian's own index, in an MCP tool.
 - **Your vault on every device.** Obsidian Sync, iCloud, or a git repository keeps the vault in step across your computers and phone. Run `distill.py` on one always-on machine, so topic notes appear everywhere by morning.
 - **Notes from conversations.** Feed meeting or voice-memo transcripts into the inbox, and let the nightly job pull out the decisions and to-dos.
 
-Next: [Master · Tutorial 3](/tutorials/agent-skills/) teaches the coding agent skills. Until then, point the chat at your real vault, read-only, and ask it what you've forgotten.
+Next: [The Bazaar · Tutorial 2](/tutorials/ai-news-radar-with-horizon/) — write a small LLM judge that ranks Hacker News against a list of your interests. Until then, point the chat at your real vault, read-only, and ask it what you've forgotten.

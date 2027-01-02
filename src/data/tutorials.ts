@@ -46,7 +46,7 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'craftsman',
     label: 'Craftsman',
     description:
-      'Advanced craft — a coding agent, skills, evolving it into Pi on OpenRouter, then reasoning, context, and sharper code edits.',
+      'Advanced craft — a coding agent, then reasoning, context, and sharper code edits.',
   },
   {
     id: 'master',
@@ -227,28 +227,6 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'craftsman',
     order: 2,
-    slug: 'agent-skills',
-    title: 'Give the coding agent skills',
-    description:
-      'Add Agent Skills to the Python coding agent: a SKILL.md folder, a short catalog in the prompt, and the full instructions only when a task needs them.',
-    href: '/tutorials/agent-skills/',
-    status: 'live',
-    meta: ['Craftsman', 'Skills', 'Python'],
-  },
-  {
-    tier: 'craftsman',
-    order: 3,
-    slug: 'evolve-your-agent-into-pi',
-    title: 'Evolve your coding agent into Pi on OpenRouter',
-    description:
-      'Point your 247-line Python coding agent at OpenRouter, install Pi, map every tool to the Pi harness, add AGENTS.md and a confirm-before-bash extension, then run the same task headless.',
-    href: '/tutorials/evolve-your-agent-into-pi/',
-    status: 'live',
-    meta: ['Craftsman', 'Pi', 'OpenRouter', '~45\u00A0min'],
-  },
-  {
-    tier: 'craftsman',
-    order: 4,
     slug: 'reasoning-models-and-thinking-time',
     title: 'Reasoning models and thinking time',
     description:
@@ -259,7 +237,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'craftsman',
-    order: 5,
+    order: 3,
     slug: 'managing-context-and-prompt-caching',
     title: 'Managing context and prompt caching',
     description:
@@ -270,7 +248,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'craftsman',
-    order: 6,
+    order: 4,
     slug: 'smarter-code-editing-and-navigation',
     title: 'Smarter code editing and navigation',
     description:
@@ -399,6 +377,28 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     href: '/tutorials/give-your-web-chat-a-second-brain/',
     status: 'live',
     meta: ['The Bazaar', 'Obsidian', 'MCP tools'],
+  },
+  {
+    tier: 'bazaar',
+    order: 5,
+    slug: 'agent-skills',
+    title: 'Give the coding agent skills',
+    description:
+      'Add Agent Skills to the Python coding agent: a SKILL.md folder, a short catalog in the prompt, and the full instructions only when a task needs them.',
+    href: '/tutorials/agent-skills/',
+    status: 'live',
+    meta: ['The Bazaar', 'Skills', 'Python'],
+  },
+  {
+    tier: 'bazaar',
+    order: 6,
+    slug: 'evolve-your-agent-into-pi',
+    title: 'Evolve your coding agent into Pi on OpenRouter',
+    description:
+      'Point your 247-line Python coding agent at OpenRouter, install Pi, map every tool to the Pi harness, add AGENTS.md and a confirm-before-bash extension, then run the same task headless.',
+    href: '/tutorials/evolve-your-agent-into-pi/',
+    status: 'live',
+    meta: ['The Bazaar', 'Pi', 'OpenRouter', '~45\u00A0min'],
   },
   {
     tier: 'industrial-revolution',

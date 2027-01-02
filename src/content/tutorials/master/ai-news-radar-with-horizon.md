@@ -533,7 +533,7 @@ Horizon also runs as an **MCP server**, the protocol you built in [Journeyman ·
 
 It talks over stdio and exposes each pipeline stage as its own tool: `hz_fetch_items`, `hz_score_items`, `hz_filter_items`, `hz_enrich_items`, `hz_generate_summary`, and `hz_run_pipeline` to do it all at once, plus tools to list and read past runs. That means you can ask an assistant to "fetch the last 12 hours and score them with my-radar", look at the scores, change the threshold, and filter again without refetching. Each MCP run saves its stages under `data/mcp-runs/<run_id>/`, including `scored_items.json` with every score and reason. That file is a ready-made start for the judge's test set.
 
-Horizon also ships as an **agent skill**, in the same `SKILL.md` format you used in [Craftsman · Tutorial 2](/tutorials/agent-skills/). With Node.js 22.20 or newer:
+Horizon also ships as an **agent skill**, in the same `SKILL.md` format you used in [The Bazaar · Tutorial 5](/tutorials/agent-skills/). With Node.js 22.20 or newer:
 
 ```bash
 npx skills add Thysrael/Horizon --skill horizon -g

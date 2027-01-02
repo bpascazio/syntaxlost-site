@@ -368,4 +368,4 @@ Still outside this file:
 
 The format definition is the [Agent Skills specification](https://agentskills.io/specification). The loading steps follow [How to add skills support to your agent](https://agentskills.io/client-implementation/adding-skills-support).
 
-Next: [Craftsman · Tutorial 3](/tutorials/evolve-your-agent-into-pi/) — point this coding agent at OpenRouter and evolve it into the Pi harness, which brings its own tools and asks before it runs a command.
+Next: [The Bazaar · Tutorial 6](/tutorials/evolve-your-agent-into-pi/) — point this coding agent at OpenRouter and evolve it into the Pi harness, which brings its own tools and asks before it runs a command.

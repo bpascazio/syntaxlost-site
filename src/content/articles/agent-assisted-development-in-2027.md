@@ -39,7 +39,7 @@ A few shared conventions mattered more than any single product this year.
 
 **AGENTS.md** became the place to tell an agent how your project works. It's a plain Markdown file at the root of your repo with your build steps, test commands, and house rules. The [agents.md](https://agents.md/) site calls it a README for agents, and over sixty thousand projects use one.
 
-**Skills** are folders of instructions, each with a `SKILL.md` file, that an agent loads only when a task needs them. Your everyday prompt stays short, and the detailed playbook arrives right when it's useful. We build them by hand in [Craftsman · 2](/tutorials/agent-skills/).
+**Skills** are folders of instructions, each with a `SKILL.md` file, that an agent loads only when a task needs them. Your everyday prompt stays short, and the detailed playbook arrives right when it's useful. We build them by hand in [The Bazaar · 5](/tutorials/agent-skills/).
 
 ## Open models, and one key for all of them
 
@@ -115,7 +115,7 @@ These steps match the [Pi README](https://github.com/earendil-works/pi) and [pi.
 
 **3. House rules: `AGENTS.md`.** Put your build steps, test commands, code style, and anything the agent should stay away from in one file at the root of the repo. Big monorepos can add one per package.
 
-**4. A safety extension.** Start with one that asks before running risky shell commands. The [Craftsman Pi lesson](/tutorials/evolve-your-agent-into-pi/) builds exactly that. Add skills once you notice yourself repeating the same instructions.
+**4. A safety extension.** Start with one that asks before running risky shell commands. The [Bazaar Pi lesson](/tutorials/evolve-your-agent-into-pi/) builds exactly that. Add skills once you notice yourself repeating the same instructions.
 
 **5. One or two MCP servers.** [Context7](https://context7.com/), which serves up-to-date library docs, is a great first one ([Journeyman · 4](/tutorials/plug-into-external-mcp-servers/)). Start small and add more as you need them.
 

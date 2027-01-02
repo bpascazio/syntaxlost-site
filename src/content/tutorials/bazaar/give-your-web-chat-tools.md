@@ -608,7 +608,7 @@ The first terminal, running `mcp_server.py`, logs a line for every call to the l
 
 ## 8. Keep it safe
 
-**Start with tools that only read.** Every tool in this lesson looks something up. Before you add one that changes things, such as GitHub with a token, a filesystem server, or email, add a confirm step: the server sends a `confirm` event, and the page asks you before the tool runs. Pi, in [Craftsman · Tutorial 3](/tutorials/evolve-your-agent-into-pi/), has the same idea built in for shell commands.
+**Start with tools that only read.** Every tool in this lesson looks something up. Before you add one that changes things, such as GitHub with a token, a filesystem server, or email, add a confirm step: the server sends a `confirm` event, and the page asks you before the tool runs. Pi, in [The Bazaar · Tutorial 6](/tutorials/evolve-your-agent-into-pi/), has the same idea built in for shell commands.
 
 **Treat tool results as data.** `fetch_url` and Exa bring in text from other people's pages, and a page can contain instructions aimed at your model. The system prompt, the six-round limit, and the visible `Using ...` lines are your defenses, and you see every call the model makes.
 

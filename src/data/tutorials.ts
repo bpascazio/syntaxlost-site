@@ -40,19 +40,19 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'journeyman',
     label: 'Journeyman',
     description:
-      'One continuous project — a ChatGPT-style assistant that gains tools, speaks MCP, then reaches the cloud via OpenRouter.',
+      'One continuous project — a ChatGPT-style assistant that gains tools, speaks MCP, reaches the cloud via OpenRouter, then grows into a web chat with MCP tools.',
   },
   {
     id: 'craftsman',
     label: 'Craftsman',
     description:
-      'Advanced craft — a coding agent, skills, evolving it into Pi on OpenRouter, then reasoning, context, and sharper code edits.',
+      'Advanced craft — a coding agent, then reasoning, context, and sharper code edits.',
   },
   {
     id: 'master',
     label: 'Master',
     description:
-      'Deep systems — an LLM-as-judge news radar, prompt evals, search by meaning, guaranteed JSON, code reviewers, fine-tuning, and tracing.',
+      'A polished web chat with a second brain, and a coding agent that gains skills.',
   },
   {
     id: 'bazaar',
@@ -201,6 +201,28 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     meta: ['Journeyman', 'Cloud gateway', '~25\u00A0min'],
   },
   {
+    tier: 'journeyman',
+    order: 6,
+    slug: 'build-a-chatgpt-style-web-app',
+    title: 'Build a ChatGPT-style web app',
+    description:
+      'Grow the Journeyman assistant into a web chat app — a familiar chat page, a New chat button, saved chat history, and streaming replies from DeepSeek V4.1 Flash 1214 on OpenRouter.',
+    href: '/tutorials/build-a-chatgpt-style-web-app/',
+    status: 'live',
+    meta: ['Journeyman', 'Web chat', 'OpenRouter'],
+  },
+  {
+    tier: 'journeyman',
+    order: 7,
+    slug: 'give-your-web-chat-tools',
+    title: 'Give your web chat tools via MCP',
+    description:
+      'Plug hand-picked MCP servers into the web chat — your Journeyman calculator, clock, and fetch, Context7 for library docs, DeepWiki for GitHub repos, and optional Exa web search — and watch each tool call stream in.',
+    href: '/tutorials/give-your-web-chat-tools/',
+    status: 'live',
+    meta: ['Journeyman', 'MCP tools', 'Web chat'],
+  },
+  {
     tier: 'craftsman',
     order: 1,
     slug: 'coding-agent',
@@ -227,28 +249,6 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'craftsman',
     order: 2,
-    slug: 'agent-skills',
-    title: 'Give the coding agent skills',
-    description:
-      'Add Agent Skills to the Python coding agent: a SKILL.md folder, a short catalog in the prompt, and the full instructions only when a task needs them.',
-    href: '/tutorials/agent-skills/',
-    status: 'live',
-    meta: ['Craftsman', 'Skills', 'Python'],
-  },
-  {
-    tier: 'craftsman',
-    order: 3,
-    slug: 'evolve-your-agent-into-pi',
-    title: 'Evolve your coding agent into Pi on OpenRouter',
-    description:
-      'Point your 247-line Python coding agent at OpenRouter, install Pi, map every tool to the Pi harness, add AGENTS.md and a confirm-before-bash extension, then run the same task headless.',
-    href: '/tutorials/evolve-your-agent-into-pi/',
-    status: 'live',
-    meta: ['Craftsman', 'Pi', 'OpenRouter', '~45\u00A0min'],
-  },
-  {
-    tier: 'craftsman',
-    order: 4,
     slug: 'reasoning-models-and-thinking-time',
     title: 'Reasoning models and thinking time',
     description:
@@ -259,7 +259,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'craftsman',
-    order: 5,
+    order: 3,
     slug: 'managing-context-and-prompt-caching',
     title: 'Managing context and prompt caching',
     description:
@@ -270,7 +270,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'craftsman',
-    order: 6,
+    order: 4,
     slug: 'smarter-code-editing-and-navigation',
     title: 'Smarter code editing and navigation',
     description:
@@ -282,16 +282,49 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   {
     tier: 'master',
     order: 1,
+    slug: 'improve-your-web-chat',
+    title: 'Improve your web chat: Markdown, copy, delete, token stats, and dark mode',
+    description:
+      'Render the model’s Markdown safely, copy any reply as Markdown, delete chats with an ×, show the context size, tokens read and written, and time after every exchange, and switch between light and dark mode in the Syntax Lost style.',
+    href: '/tutorials/improve-your-web-chat/',
+    status: 'live',
+    meta: ['Master', 'Web chat', 'Markdown'],
+  },
+  {
+    tier: 'master',
+    order: 2,
+    slug: 'give-your-web-chat-a-second-brain',
+    title: 'Give your web chat a second brain (Obsidian + MCPVault)',
+    description:
+      'Connect the web chat to your Obsidian notes through MCPVault — answers from your own notes with clickable [[citations]], writes only to AI/ and Inbox/ behind an Allow/Deny box, a Remember button, and a nightly job that files the day’s inbox into topic notes.',
+    href: '/tutorials/give-your-web-chat-a-second-brain/',
+    status: 'live',
+    meta: ['Master', 'Obsidian', 'MCP tools'],
+  },
+  {
+    tier: 'master',
+    order: 3,
+    slug: 'agent-skills',
+    title: 'Give the coding agent skills',
+    description:
+      'Add Agent Skills to the Python coding agent: a SKILL.md folder, a short catalog in the prompt, and the full instructions only when a task needs them.',
+    href: '/tutorials/agent-skills/',
+    status: 'live',
+    meta: ['Master', 'Skills', 'Python'],
+  },
+  {
+    tier: 'bazaar',
+    order: 1,
     slug: 'ai-news-radar-with-horizon',
     title: 'Build an AI news radar: LLM-as-judge with Horizon',
     description:
       'Write a small LLM judge that ranks Hacker News against a Markdown list of your interests, learn to judge the judge, then run Horizon — a self-hosted AI news radar — on DeepSeek or your own llama-server.',
     href: '/tutorials/ai-news-radar-with-horizon/',
     status: 'live',
-    meta: ['Master', 'LLM-as-judge', 'Horizon'],
+    meta: ['The Bazaar', 'LLM-as-judge', 'Horizon'],
   },
   {
-    tier: 'master',
+    tier: 'bazaar',
     order: 2,
     slug: 'test-prompts-with-promptfoo',
     title: 'Test your prompts and LLM apps with promptfoo',
@@ -299,10 +332,10 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Use promptfoo to test prompts and LLM apps against local models — catch brittle prompts and dangerous RAG answers with a pass/fail grid, all on your laptop for free.',
     href: '/tutorials/test-prompts-with-promptfoo/',
     status: 'live',
-    meta: ['Master', 'promptfoo', 'Eval'],
+    meta: ['The Bazaar', 'promptfoo', 'Eval'],
   },
   {
-    tier: 'master',
+    tier: 'bazaar',
     order: 3,
     slug: 'search-a-codebase-by-meaning',
     title: 'Search a codebase by meaning',
@@ -310,10 +343,10 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Ask plain-English questions about a big codebase — Django — with an embedding model, a local vector database, and llama-server, all on your laptop for free.',
     href: '/tutorials/search-a-codebase-by-meaning/',
     status: 'live',
-    meta: ['Master', 'Embeddings', 'RAG'],
+    meta: ['The Bazaar', 'Embeddings', 'RAG'],
   },
   {
-    tier: 'master',
+    tier: 'bazaar',
     order: 4,
     slug: 'structured-outputs-and-guaranteed-json',
     title: 'Structured outputs and guaranteed JSON',
@@ -321,10 +354,10 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Make a model reply in valid JSON every single time, instead of hoping it follows your formatting instructions.',
     href: '/tutorials/structured-outputs-and-guaranteed-json/',
     status: 'coming-soon',
-    meta: ['Master', 'JSON', 'Grammar'],
+    meta: ['The Bazaar', 'JSON', 'Grammar'],
   },
   {
-    tier: 'master',
+    tier: 'bazaar',
     order: 5,
     slug: 'build-an-ai-code-reviewer',
     title: 'How to build an AI code reviewer',
@@ -332,10 +365,10 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Build an AI code reviewer for merge requests: trigger, context builder, structured reviewer model, validator, and publisher — tested on a real buggy change with two local models.',
     href: '/tutorials/build-an-ai-code-reviewer/',
     status: 'live',
-    meta: ['Master', 'Code review', 'CI'],
+    meta: ['The Bazaar', 'Code review', 'CI'],
   },
   {
-    tier: 'master',
+    tier: 'bazaar',
     order: 6,
     slug: 'teach-a-model-a-book',
     title: 'Teach a model a book: fine-tune Qwen on Paradise Lost',
@@ -343,10 +376,10 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Download Paradise Lost, measure what Qwen2.5-0.5B already “knows,” then teach it with LoRA — first continued pretraining on the poem, then a small Q&A fine-tune — and compare before and after.',
     href: '/tutorials/teach-a-model-a-book/',
     status: 'live',
-    meta: ['Master', 'Fine-tuning', 'LoRA'],
+    meta: ['The Bazaar', 'Fine-tuning', 'LoRA'],
   },
   {
-    tier: 'master',
+    tier: 'bazaar',
     order: 7,
     slug: 'tracing-agents-and-real-world-coding-tests',
     title: 'Tracing agents and real-world coding tests',
@@ -354,51 +387,18 @@ export const tutorialSeries: TutorialSeriesItem[] = [
       'Log every step, tool call, and cost your agent takes, then grade it on real repositories with real failing tests.',
     href: '/tutorials/tracing-agents-and-real-world-coding-tests/',
     status: 'coming-soon',
-    meta: ['Master', 'Tracing', 'Benchmarks'],
+    meta: ['The Bazaar', 'Tracing', 'Benchmarks'],
   },
   {
     tier: 'bazaar',
-    order: 1,
-    slug: 'build-a-chatgpt-style-web-app',
-    title: 'Build a ChatGPT-style web app',
+    order: 8,
+    slug: 'evolve-your-agent-into-pi',
+    title: 'Evolve your coding agent into Pi on OpenRouter',
     description:
-      'Grow the Journeyman assistant into a web chat app — a familiar chat page, a New chat button, saved chat history, and streaming replies from DeepSeek V4.1 Flash 1214 on OpenRouter.',
-    href: '/tutorials/build-a-chatgpt-style-web-app/',
+      'Point your 247-line Python coding agent at OpenRouter, install Pi, map every tool to the Pi harness, add AGENTS.md and a confirm-before-bash extension, then run the same task headless.',
+    href: '/tutorials/evolve-your-agent-into-pi/',
     status: 'live',
-    meta: ['The Bazaar', 'Web chat', 'OpenRouter'],
-  },
-  {
-    tier: 'bazaar',
-    order: 2,
-    slug: 'give-your-web-chat-tools',
-    title: 'Give your web chat tools via MCP',
-    description:
-      'Plug hand-picked MCP servers into the web chat — your Journeyman calculator, clock, and fetch, Context7 for library docs, DeepWiki for GitHub repos, and optional Exa web search — and watch each tool call stream in.',
-    href: '/tutorials/give-your-web-chat-tools/',
-    status: 'live',
-    meta: ['The Bazaar', 'MCP tools', 'Web chat'],
-  },
-  {
-    tier: 'bazaar',
-    order: 3,
-    slug: 'improve-your-web-chat',
-    title: 'Improve your web chat: Markdown, copy, delete, token stats, and dark mode',
-    description:
-      'Render the model’s Markdown safely, copy any reply as Markdown, delete chats with an ×, show the context size, tokens read and written, and time after every exchange, and switch between light and dark mode in the Syntax Lost style.',
-    href: '/tutorials/improve-your-web-chat/',
-    status: 'live',
-    meta: ['The Bazaar', 'Web chat', 'Markdown'],
-  },
-  {
-    tier: 'bazaar',
-    order: 4,
-    slug: 'give-your-web-chat-a-second-brain',
-    title: 'Give your web chat a second brain (Obsidian + MCPVault)',
-    description:
-      'Connect the web chat to your Obsidian notes through MCPVault — answers from your own notes with clickable [[citations]], writes only to AI/ and Inbox/ behind an Allow/Deny box, a Remember button, and a nightly job that files the day’s inbox into topic notes.',
-    href: '/tutorials/give-your-web-chat-a-second-brain/',
-    status: 'live',
-    meta: ['The Bazaar', 'Obsidian', 'MCP tools'],
+    meta: ['The Bazaar', 'Pi', 'OpenRouter', '~45\u00A0min'],
   },
   {
     tier: 'industrial-revolution',

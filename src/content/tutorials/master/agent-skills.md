@@ -2,7 +2,7 @@
 title: Give the coding agent skills
 description: Add Agent Skills to the Python coding agent — a SKILL.md folder, a short catalog in the prompt, and the full instructions only when a task needs them.
 pubDate: 2026-12-28
-order: 2
+order: 3
 ---
 
 **TL;DR:** [Craftsman · Tutorial 1](/tutorials/coding-agent/) gave you an agent that writes files and runs them. This lesson teaches it **skills**, in the open [Agent Skills](https://agentskills.io/) format. A skill is a folder with a `SKILL.md` file. At startup the agent reads only each skill's name and description. When a task matches, it loads that file, then any script or note the file points at. Same local `llama-server`, or OpenRouter when `OPENROUTER_API_KEY` is set.
@@ -368,4 +368,4 @@ Still outside this file:
 
 The format definition is the [Agent Skills specification](https://agentskills.io/specification). The loading steps follow [How to add skills support to your agent](https://agentskills.io/client-implementation/adding-skills-support).
 
-Next: [Craftsman · Tutorial 3](/tutorials/evolve-your-agent-into-pi/) — point this coding agent at OpenRouter and evolve it into the Pi harness, which brings its own tools and asks before it runs a command.
+Next: [The Bazaar · Tutorial 8](/tutorials/evolve-your-agent-into-pi/) — point this coding agent at OpenRouter and evolve it into the Pi harness, which brings its own tools and asks before it runs a command.

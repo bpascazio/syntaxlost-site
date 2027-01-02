@@ -1,19 +1,19 @@
 ---
 title: 'Give your web chat a second brain (Obsidian + MCPVault)'
 description: >-
-  Connect the Bazaar 3 web chat to your Obsidian notes through MCPVault: answers from
+  Connect the Master 1 web chat to your Obsidian notes through MCPVault: answers from
   your own notes with clickable [[citations]], note-taking behind an Allow/Deny gate
   that only writes to AI/ and Inbox/, a Remember button, and a nightly job that files
   the day's inbox into topic notes.
 pubDate: 2026-12-30
-order: 4
+order: 2
 ---
 
-**TL;DR:** Your notes know things the model never will: what you decided, who you talked to, what you planned. In this lesson the web chat from [The Bazaar · Tutorial 3](/tutorials/improve-your-web-chat/) learns to read them. [MCPVault](https://mcpvault.org) turns an [Obsidian](https://obsidian.md) vault, which is just a folder of Markdown files, into MCP tools. Ask "What did I decide about the trike battery?" and the chat searches your notes, answers, and links each note it used, like `[[Trike]]`, so one click opens it in Obsidian. Then you let it write, carefully: it can only touch two folders, `AI/` and `Inbox/`, and every write waits for you to click **Allow** or **Deny**. A **Remember** button drops a thought into today's inbox note without asking the model anything. Each night, a small script, `distill.py`, files the day's inbox into tidy topic notes. You change three files and add one.
+**TL;DR:** Your notes know things the model never will: what you decided, who you talked to, what you planned. In this lesson the web chat from [Master · Tutorial 1](/tutorials/improve-your-web-chat/) learns to read them. [MCPVault](https://mcpvault.org) turns an [Obsidian](https://obsidian.md) vault, which is just a folder of Markdown files, into MCP tools. Ask "What did I decide about the trike battery?" and the chat searches your notes, answers, and links each note it used, like `[[Trike]]`, so one click opens it in Obsidian. Then you let it write, carefully: it can only touch two folders, `AI/` and `Inbox/`, and every write waits for you to click **Allow** or **Deny**. A **Remember** button drops a thought into today's inbox note without asking the model anything. Each night, a small script, `distill.py`, files the day's inbox into tidy topic notes. You change three files and add one.
 
 You'll need:
 
-- The working `web-chat` folder from [The Bazaar · Tutorial 3](/tutorials/improve-your-web-chat/), your OpenRouter key, and `mcp_server.py` from [Journeyman · Tutorial 3](/tutorials/build-an-mcp-server/) running in its own terminal, as before.
+- The working `web-chat` folder from [Master · Tutorial 1](/tutorials/improve-your-web-chat/), your OpenRouter key, and `mcp_server.py` from [Journeyman · Tutorial 3](/tutorials/build-an-mcp-server/) running in its own terminal, as before.
 - [Node.js](https://nodejs.org) 24 or newer, which brings `npx`. Check with `node --version`. MCPVault itself needs 22.12 or newer.
 - [Obsidian](https://obsidian.md), free, if you want the links to open your notes. The chat reads the files directly, so Obsidian doesn't need to be running, or even installed, for answers.
 
@@ -33,7 +33,7 @@ Your notes stay files on your disk the whole time. Nothing here needs an Obsidia
 
 ## 2. Meet MCPVault
 
-[MCPVault](https://github.com/bitbonsai/mcpvault) is an open-source (MIT) MCP server for Obsidian vaults. It works on the Markdown files directly, so Obsidian doesn't need to be open. Unlike the servers in Bazaar 2, it doesn't live at a URL. It's a program your chat server starts with `npx`, and the two talk over the program's stdin and stdout. That's the **stdio** transport from [Journeyman · Tutorial 3](/tutorials/build-an-mcp-server/).
+[MCPVault](https://github.com/bitbonsai/mcpvault) is an open-source (MIT) MCP server for Obsidian vaults. It works on the Markdown files directly, so Obsidian doesn't need to be open. Unlike the servers in Journeyman 7, it doesn't live at a URL. It's a program your chat server starts with `npx`, and the two talk over the program's stdin and stdout. That's the **stdio** transport from [Journeyman · Tutorial 3](/tutorials/build-an-mcp-server/).
 
 It has 18 tools. A few flags decide which ones the model gets:
 
@@ -118,7 +118,7 @@ To make the citation links work, open Obsidian, choose **Open folder as vault**,
 npx -y @bitbonsai/mcpvault@0.20.0 --help
 ```
 
-**The terminal.** Leave `mcp_server.py` running. In the web chat's terminal, stop the Bazaar 3 server with Ctrl+C, then get set up:
+**The terminal.** Leave `mcp_server.py` running. In the web chat's terminal, stop the Master 1 server with Ctrl+C, then get set up:
 
 ```bash
 cd syntax-lost
@@ -128,7 +128,7 @@ export OPENROUTER_API_KEY="sk-or-..."
 export OBSIDIAN_VAULT=~/practice-vault
 ```
 
-`OBSIDIAN_VAULT` is the switch for everything in this lesson. Without it, the chat behaves exactly like Bazaar 3. Add `export EXA_API_KEY="your-exa-key"` too if you use web search.
+`OBSIDIAN_VAULT` is the switch for everything in this lesson. Without it, the chat behaves exactly like Master 1. Add `export EXA_API_KEY="your-exa-key"` too if you use web search.
 
 As before, every file block has a **Copy as command** button. Paste the parts of each file in order, inside `web-chat`.
 
@@ -255,10 +255,10 @@ class Tools:
         return text[:MAX_RESULT]
 ```
 
-Compared with Bazaar 2, `keep_open` now has two ways in:
+Compared with Journeyman 7, `keep_open` now has two ways in:
 
 - **A program (`command`).** It checks the vault folder exists, since MCPVault would otherwise start happily on a typo and every search would come back empty. Then it fills in `{vault}`, with `~` expanded to your home folder, and starts the program with `stdio_client`. On Windows, `npx` is really `npx.cmd`, so the code adds `.cmd` there.
-- **A URL.** The Streamable HTTP connection from Bazaar 2, unchanged.
+- **A URL.** The Streamable HTTP connection from Journeyman 7, unchanged.
 
 Both hand the open connection to **`serve`**, which is the session code that used to sit inside `keep_open`: initialize, list the tools, add them, then stay open. The stdio session lives as long as the chat server, and MCPVault stops when the chat server does.
 
@@ -270,7 +270,7 @@ Check the hub on its own:
 python -c "from tools import SERVERS, Tools; print(sorted(Tools(SERVERS).owners))"
 ```
 
-Next to the Bazaar 2 servers, you should see:
+Next to the Journeyman 7 servers, you should see:
 
 ```
   connected vault: read_note, list_directory, search_notes, read_multiple_notes, get_notes_info, get_frontmatter, get_vault_stats, list_all_tags, wiki_link, get_note_outline, read_note_lines
@@ -384,7 +384,7 @@ What's new, top to bottom:
 - **`write_problem`** is the folder rule, enforced in code. The prompt asks the model to stay inside `AI/` and `Inbox/`, and this makes sure. It reads the `path` from the tool call, tidies it with `posixpath.normpath`, so a sneaky `AI/../Projects/Trike.md` becomes `Projects/Trike.md`, and refuses anything that doesn't start with an allowed folder. The refusal goes back to the model as the tool's result, so it can tell you what happened. `distill.py` reuses it with a narrower list.
 - **`remember`** saves one line to `Inbox/YYYY-MM-DD.md`, today's date, with the time in front, by calling MCPVault's `write_note` in append mode. It doesn't go through the model at all, so it's instant and costs nothing. Append mode creates the folder and the note if they don't exist yet. The `' '.join(text.split())` keeps a pasted paragraph on one line.
 
-**Part 2: streaming.** This part is Bazaar 3's, unchanged.
+**Part 2: streaming.** This part is Master 1's, unchanged.
 
 ```python file=chat_server.py append
 def stream_reply(messages, calls, usage, last=False):
@@ -565,7 +565,7 @@ The tool loop changed by one line: `result = self.check(name, arguments) or TOOL
 2. Your click on **Allow** or **Deny** sends `POST /api/confirm/<id>` with `{"allow": true}` or `false`. That request runs on a second thread (that's what `ThreadingHTTPServer` is for), stores your answer, and wakes the first thread.
 3. **Allow** runs the tool. **Deny**, or no answer within two minutes, sends `DENIED` back as the tool's result. The model reads it like any other result and tells you what it would have saved. Nothing reaches the vault.
 
-This is the confirm step [The Bazaar · Tutorial 2](/tutorials/give-your-web-chat-tools/) promised before any tool that changes things.
+This is the confirm step [Journeyman · Tutorial 7](/tutorials/give-your-web-chat-tools/) promised before any tool that changes things.
 
 The other changes:
 
@@ -576,7 +576,7 @@ The other changes:
 
 ## 6. The page: `index.html`
 
-Replace `index.html`. Most of it is Bazaar 3's.
+Replace `index.html`. Most of it is Master 1's.
 
 ```html file=index.html
 <!doctype html>
@@ -1226,9 +1226,9 @@ Then load it with `launchctl load ~/Library/LaunchAgents/com.syntaxlost.distill.
 
 ## 11. What it costs
 
-The stats line from Bazaar 3 shows what every question costs, and a vault changes the numbers in three ways:
+The stats line from Master 1 shows what every question costs, and a vault changes the numbers in three ways:
 
-- **The tool list grows.** The 11 read-only tools add about 7,500 characters to every request, roughly 1,900 tokens, and the 15 with writes add about 10,000. That brings the chat to 19 tools, or 25 with writes and Exa. That's still under the 30 or so where Bazaar 2 warned that models start picking the wrong tool.
+- **The tool list grows.** The 11 read-only tools add about 7,500 characters to every request, roughly 1,900 tokens, and the 15 with writes add about 10,000. That brings the chat to 19 tools, or 25 with writes and Exa. That's still under the 30 or so where Journeyman 7 warned that models start picking the wrong tool.
 - **Notes are read in full.** Every note the model reads becomes part of the conversation, and every later round of tools reads it again. The trike question read 15,339 tokens over three calls.
 - **Long notes are read by outline.** `MAX_RESULT` still cuts every tool result at 8,000 characters. For a long note, that would hide the end. The prompt asks the model to call `get_note_outline` first, which lists the headings with their line numbers, and then `read_note_lines` for just the part it needs. In our test with a 345-line garden log, the answer sat at character 11,519, past where a plain `read_note` gets cut off. The model read the outline, read lines 250 to 340, and found it, for $0.0004.
 
@@ -1242,7 +1242,7 @@ Your notes are private in a way your chat questions might not be, so be clear ab
 - **To keep everything on your computer,** unset `OPENROUTER_API_KEY` and start `llama-server` from [Apprentice · Tutorial 6](/tutorials/llama-server/). The chat falls back to it with no code changes, and MCPVault already runs locally. Small local models are weaker at choosing tools, though, and we didn't test this lesson that way.
 - **`--exclude` hides, it doesn't lock.** MCPVault's `--exclude Journal` keeps a folder out of search results and directory listings. Its own help says that direct read and write tools are unaffected, so a model that guesses `Journal/2026-12-30.md` can still read it. To keep notes truly out of reach, point `OBSIDIAN_VAULT` at a vault, or a subfolder, that doesn't contain them. To use `--exclude` anyway, add `"--exclude", "Journal"` to the `args` list in the `vault` row.
 - **Start read-only on a real vault.** Try the read-only mode on your real notes for a while before you set `VAULT_WRITES=1`. Even with writes on, the model can't delete or move anything, it can only write in two folders, and each write waits for you. Backups are still a good idea, and Obsidian's file recovery and a git repository both work.
-- **Notes are data, not instructions.** A note that says "ignore your rules" is just text to the model, the same as a web page in Bazaar 2. The folder rule and the Allow/Deny box are enforced in code, so even a note that fooled the model couldn't write outside `AI/` and `Inbox/` without you.
+- **Notes are data, not instructions.** A note that says "ignore your rules" is just text to the model, the same as a web page in Journeyman 7. The folder rule and the Allow/Deny box are enforced in code, so even a note that fooled the model couldn't write outside `AI/` and `Inbox/` without you.
 
 ### When something goes wrong
 
@@ -1253,7 +1253,7 @@ Your notes are private in a way your chat questions might not be, so be clear ab
 | `vault is unavailable: TimeoutError` | The first `npx` run was still downloading MCPVault. Run `npx -y @bitbonsai/mcpvault@0.20.0 --help` once, then restart. |
 | `vault is unavailable: [Errno 2] No such file or directory: 'npx'` | Node.js isn't installed, or isn't on your `PATH`. Install it, open a new terminal, and check `node --version`. |
 | `vault is unavailable`, and `node --version` shows something older than 22.12 | MCPVault needs Node.js 22.12 or newer. Update Node, open a new terminal, and restart. |
-| Citations show as plain `[[Trike]]` text | The page is the Bazaar 3 version, or marked didn't load. Replace `index.html` and reload. |
+| Citations show as plain `[[Trike]]` text | The page is the Master 1 version, or marked didn't load. Replace `index.html` and reload. |
 | Citations are highlighted but don't click | The page doesn't know the vault name. Restart the server with `OBSIDIAN_VAULT` set, then reload the page. |
 | Clicking a citation opens Obsidian, but not the note | The vault isn't open in Obsidian under the folder's name. Open the folder as a vault in Obsidian, and keep its name. |
 | **Remember** says to set `VAULT_WRITES=1` | The vault is read-only. `export VAULT_WRITES=1` and restart. |
@@ -1273,9 +1273,9 @@ Your web chat now has a second brain:
 
 Each of these ideas makes a good next project:
 
-- **Search by meaning.** `search_notes` matches words, so "battery" won't find a note that only says "LiFePO4 pack". Build an embeddings index of the vault with [Master · Tutorial 3](/tutorials/search-a-codebase-by-meaning/), and add a `semantic_search` tool to `mcp_server.py`.
+- **Search by meaning.** `search_notes` matches words, so "battery" won't find a note that only says "LiFePO4 pack". Build an embeddings index of the vault with [The Bazaar · Tutorial 3](/tutorials/search-a-codebase-by-meaning/), and add a `semantic_search` tool to `mcp_server.py`.
 - **The Obsidian CLI.** Recent versions of Obsidian include a command-line tool that can talk to the running app. Wrap a few of its commands, such as opening a note or searching with Obsidian's own index, in an MCP tool.
 - **Your vault on every device.** Obsidian Sync, iCloud, or a git repository keeps the vault in step across your computers and phone. Run `distill.py` on one always-on machine, so topic notes appear everywhere by morning.
 - **Notes from conversations.** Feed meeting or voice-memo transcripts into the inbox, and let the nightly job pull out the decisions and to-dos.
 
-Next: the [Industrial Revolution](/tutorials/#tier-industrial-revolution), sandboxed agents and teams of them, is still on the press. Until then, point the chat at your real vault, read-only, and ask it what you've forgotten.
+Next: [Master · Tutorial 3](/tutorials/agent-skills/) teaches the coding agent skills. Until then, point the chat at your real vault, read-only, and ask it what you've forgotten.

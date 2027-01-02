@@ -5,7 +5,7 @@ description: >-
   button, saved chat history, and streaming replies from DeepSeek V4.1 Flash 1214 on
   OpenRouter. Two files you type yourself, nothing to install.
 pubDate: 2026-12-29
-order: 1
+order: 6
 ---
 
 **TL;DR:** The `assistant.py` from [Journeyman · Tutorial 1](/tutorials/build-a-chatgpt-style-assistant/) streams replies and remembers the conversation, but it lives in a terminal and forgets everything when you quit. In this lesson it grows into a **web chat app**: a chat page in your browser with a sidebar of past chats, a **New chat** button, and replies that stream in as they're written. Every chat is saved to disk, so it's still there tomorrow. The brain is **DeepSeek V4.1 Flash 1214** on [OpenRouter](https://openrouter.ai/), and your local `llama-server` still works when the key isn't set. It's two files, a small Python server and one HTML page, built only on what ships with Python.
@@ -462,11 +462,11 @@ You took the three pieces from Journeyman 1 (system prompt, history, streaming) 
 
 Each of these ideas fits in an afternoon:
 
-- **Formatted replies.** Models answer in Markdown. Render it with a library like [marked](https://marked.js.org/), and clean the output with [DOMPurify](https://github.com/cure53/DOMPurify) before it goes on the page. [The Bazaar · Tutorial 3](/tutorials/improve-your-web-chat/) does this.
-- **Rename and delete.** Add a `DELETE /api/chats/<id>` route that calls `path.unlink()`, and a small button next to each chat. Bazaar 3 adds the delete half.
+- **Formatted replies.** Models answer in Markdown. Render it with a library like [marked](https://marked.js.org/), and clean the output with [DOMPurify](https://github.com/cure53/DOMPurify) before it goes on the page. [Master · Tutorial 1](/tutorials/improve-your-web-chat/) does this.
+- **Rename and delete.** Add a `DELETE /api/chats/<id>` route that calls `path.unlink()`, and a small button next to each chat. Master 1 adds the delete half.
 - **A model picker.** Put a dropdown on the page, send the model name along with each message, and save it in the chat file.
 - **A Stop button.** Pass an `AbortController` signal to `fetch` and cancel the stream when you click it.
-- **Tools.** Bring the tool loop from [Journeyman · Tutorial 2](/tutorials/give-it-tools/) into the server, so the web assistant can act as well as talk. [The Bazaar · Tutorial 2](/tutorials/give-your-web-chat-tools/) does exactly that with MCP servers.
+- **Tools.** Bring the tool loop from [Journeyman · Tutorial 2](/tutorials/give-it-tools/) into the server, so the web assistant can act as well as talk. [Journeyman · Tutorial 7](/tutorials/give-your-web-chat-tools/) does exactly that with MCP servers.
 - **Shorter history.** Every message resends the whole chat. Sending only the last 20 messages keeps long chats fast and cheap.
 
-Next: [The Bazaar · Tutorial 2](/tutorials/give-your-web-chat-tools/) — give this web chat tools through MCP: a calculator, a clock, library docs, GitHub repo answers, and web search.
+Next: [Journeyman · Tutorial 7](/tutorials/give-your-web-chat-tools/) — give this web chat tools through MCP: a calculator, a clock, library docs, GitHub repo answers, and web search.

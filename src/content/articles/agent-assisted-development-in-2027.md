@@ -39,7 +39,7 @@ A few shared conventions mattered more than any single product this year.
 
 **AGENTS.md** became the place to tell an agent how your project works. It's a plain Markdown file at the root of your repo with your build steps, test commands, and house rules. The [agents.md](https://agents.md/) site calls it a README for agents, and over sixty thousand projects use one.
 
-**Skills** are folders of instructions, each with a `SKILL.md` file, that an agent loads only when a task needs them. Your everyday prompt stays short, and the detailed playbook arrives right when it's useful. We build them by hand in [Craftsman · 2](/tutorials/agent-skills/).
+**Skills** are folders of instructions, each with a `SKILL.md` file, that an agent loads only when a task needs them. Your everyday prompt stays short, and the detailed playbook arrives right when it's useful. We build them by hand in [Master · 3](/tutorials/agent-skills/).
 
 ## Open models, and one key for all of them
 

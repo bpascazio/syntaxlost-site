@@ -1,23 +1,23 @@
 ---
 title: 'Improve your web chat: Markdown, copy, delete, token stats, and dark mode'
 description: >-
-  Five upgrades to the Bazaar 2 web chat: replies rendered as Markdown, a Copy button
+  Five upgrades to the Journeyman 7 web chat: replies rendered as Markdown, a Copy button
   for each reply's Markdown, an × to delete chats, a one-line report after every
   exchange with context size, tokens read and written, and time, plus light and dark
   modes in the Syntax Lost style.
 pubDate: 2026-12-30
-order: 3
+order: 1
 ---
 
-**TL;DR:** The web chat from [The Bazaar · Tutorial 2](/tutorials/give-your-web-chat-tools/) works, but it shows the model's Markdown as raw `**stars**` and `|pipes|`, it keeps every chat forever, and it hides what each message costs. In this lesson you fix all three and give it a new coat of paint. Replies render as real headings, lists, tables, and code blocks, and a **Copy** button under each one copies the original Markdown. Each chat in the sidebar gets an **×**. After every exchange, one quiet line tells you how big the context is, how many tokens the model read and wrote, and how long it took. And a **Dark / Light** button switches between two themes in the same colors and fonts as this site. You replace two files, `chat_server.py` and `index.html`, and `tools.py` stays as it is.
+**TL;DR:** The web chat from [Journeyman · Tutorial 7](/tutorials/give-your-web-chat-tools/) works, but it shows the model's Markdown as raw `**stars**` and `|pipes|`, it keeps every chat forever, and it hides what each message costs. In this lesson you fix all three and give it a new coat of paint. Replies render as real headings, lists, tables, and code blocks, and a **Copy** button under each one copies the original Markdown. Each chat in the sidebar gets an **×**. After every exchange, one quiet line tells you how big the context is, how many tokens the model read and wrote, and how long it took. And a **Dark / Light** button switches between two themes in the same colors and fonts as this site. You replace two files, `chat_server.py` and `index.html`, and `tools.py` stays as it is.
 
 You'll need:
 
-- The working `web-chat` folder from [The Bazaar · Tutorial 2](/tutorials/give-your-web-chat-tools/), and your OpenRouter key.
-- `mcp_server.py` from [Journeyman · Tutorial 3](/tutorials/build-an-mcp-server/) running in its own terminal, as in Bazaar 2.
+- The working `web-chat` folder from [Journeyman · Tutorial 7](/tutorials/give-your-web-chat-tools/), and your OpenRouter key.
+- `mcp_server.py` from [Journeyman · Tutorial 3](/tutorials/build-an-mcp-server/) running in its own terminal, as in Journeyman 7.
 - A browser with an internet connection. The page loads its fonts and two small JavaScript libraries from the web, and you still install nothing.
 
-> **Side note: what we tested.** On December 30, 2026, we ran the finished app against DeepSeek V4.1 Flash 1214 on OpenRouter with all ten Bazaar 2 tools connected. We asked for answers with headings, tables, code blocks, and links and checked they rendered, asked a calculator question and saw the stats line count two model calls, reopened chats and saw their stats come back, deleted the open chat and a second one, switched themes and reloaded, and opened a chat saved by the Bazaar 2 version. We also fed the Markdown renderer an `<img onerror>`, a `<script>` tag, and a `javascript:` link, and the sanitizer stripped all three. When we added the **Copy** button later that day, we checked it on saved chats, including one from Bazaar 2, and on a streamed reply, and every button handed over the exact Markdown the model wrote. We didn't run this version against `llama-server`.
+> **Side note: what we tested.** On December 30, 2026, we ran the finished app against DeepSeek V4.1 Flash 1214 on OpenRouter with all ten Journeyman 7 tools connected. We asked for answers with headings, tables, code blocks, and links and checked they rendered, asked a calculator question and saw the stats line count two model calls, reopened chats and saw their stats come back, deleted the open chat and a second one, switched themes and reloaded, and opened a chat saved by the Journeyman 7 version. We also fed the Markdown renderer an `<img onerror>`, a `<script>` tag, and a `javascript:` link, and the sanitizer stripped all three. When we added the **Copy** button later that day, we checked it on saved chats, including one from Journeyman 7, and on a streamed reply, and every button handed over the exact Markdown the model wrote. We didn't run this version against `llama-server`.
 
 ---
 
@@ -35,7 +35,7 @@ Your saved chats keep working. Old chats open as before, and new replies also sa
 
 ## 2. Get ready
 
-Leave `mcp_server.py` running in its terminal. In the terminal that runs the web chat, stop the Bazaar 2 server with Ctrl+C. Then make sure you're in the right place, with the environment on and your key set:
+Leave `mcp_server.py` running in its terminal. In the terminal that runs the web chat, stop the Journeyman 7 server with Ctrl+C. Then make sure you're in the right place, with the environment on and your key set:
 
 ```bash
 cd syntax-lost
@@ -44,13 +44,13 @@ cd web-chat
 export OPENROUTER_API_KEY="sk-or-..."
 ```
 
-Add `export EXA_API_KEY="your-exa-key"` too if you used web search in Bazaar 2.
+Add `export EXA_API_KEY="your-exa-key"` too if you used web search in Journeyman 7.
 
 Every file block below has a **Copy as command** button, as in Masters 1 and 2. Click it, paste into this terminal inside `web-chat`, and press Enter. For `chat_server.py`, paste the three parts in order: part 1 starts the file fresh, and parts 2 and 3 add to the end.
 
 ## 3. The server: `chat_server.py`
 
-Most of the file matches Bazaar 2. The notes after each part point out what's new.
+Most of the file matches Journeyman 7. The notes after each part point out what's new.
 
 **Part 1: setup, history, and a token counter.**
 
@@ -113,7 +113,7 @@ def add_usage(stats, usage):
     stats["context"] = read + wrote
 ```
 
-Everything down to `list_chats` is Bazaar 2 unchanged. `add_usage` is new. Every call to the model ends with a report of the tokens it used, and one message can take several calls when tools are involved. `add_usage` adds each call's report to the totals for the whole exchange:
+Everything down to `list_chats` is Journeyman 7 unchanged. `add_usage` is new. Every call to the model ends with a report of the tokens it used, and one message can take several calls when tools are involved. `add_usage` adds each call's report to the totals for the whole exchange:
 
 - **`read`** adds up `prompt_tokens`, the tokens the model read on every call.
 - **`wrote`** adds up `completion_tokens`, the tokens it wrote back.
@@ -269,11 +269,11 @@ except KeyboardInterrupt:
 
 Three things changed in the handler:
 
-1. **`do_DELETE`** answers `DELETE /api/chats/<id>`. It reuses `find_chat`, so the same 32-hex-character check from Bazaar 1 decides which file can be removed, and nothing outside `chats/` can be touched. It deletes the file with `unlink()`. A chat that's already gone gets a 404.
+1. **`do_DELETE`** answers `DELETE /api/chats/<id>`. It reuses `find_chat`, so the same 32-hex-character check from Journeyman 6 decides which file can be removed, and nothing outside `chats/` can be touched. It deletes the file with `unlink()`. A chat that's already gone gets a 404.
 2. **The stats.** `started = time.monotonic()` starts a clock when your message arrives. Each round of the tool loop gets a fresh `usage` dictionary, and `add_usage` adds it to `stats` as soon as that round's stream ends. After the loop, even when it ended in an error, the server records the seconds, sends one last `stats` event, and saves the stats with the reply. `time.monotonic()` is a clock that only moves forward, so it can't jump if your computer adjusts its time mid-reply.
 3. **A clean history.** Assistant messages in the chat file now carry a `stats` field. The model has no use for it, so the history the server sends keeps only each message's `role` and `content`.
 
-The stream of events from Bazaar 2 gets one more kind of line at the end (illustrative):
+The stream of events from Journeyman 7 gets one more kind of line at the end (illustrative):
 
 ```
 {"tool": "calculate", "arguments": "{\"expression\":\"23.5/100 * 1840\"}"}
@@ -605,7 +605,7 @@ Here's what's new, from top to bottom.
 
 **Markdown.** The two `<script src=...>` tags load marked and DOMPurify, pinned to exact versions so they can't change under you. `render` is the heart of it. For an assistant message, `marked.parse` turns the Markdown into HTML, `DOMPurify.sanitize` removes anything that could run code, and the result goes in with `innerHTML`. Your own messages still use `textContent`, so they always show exactly what you typed. If the libraries didn't load, say because you're offline, replies fall back to plain text instead of breaking.
 
-The sanitizing step matters more than it looks. Since Bazaar 2, replies can include text from web pages the model fetched, and a page can contain something like `<img src=x onerror="...">`. Without DOMPurify, that HTML would run inside your chat page. With it, the image tag survives without its `onerror` handler, a `<script>` tag disappears, and a `javascript:` link loses its address. The `afterSanitizeAttributes` hook also makes every link open in a new tab, so clicking one never navigates away from a reply that's still streaming.
+The sanitizing step matters more than it looks. Since Journeyman 7, replies can include text from web pages the model fetched, and a page can contain something like `<img src=x onerror="...">`. Without DOMPurify, that HTML would run inside your chat page. With it, the image tag survives without its `onerror` handler, a `<script>` tag disappears, and a `javascript:` link loses its address. The `afterSanitizeAttributes` hook also makes every link open in a new tab, so clicking one never navigates away from a reply that's still streaming.
 
 While a reply streams, the page renders the whole answer again after each piece arrives. A half-written table or code block looks unfinished for a moment and then snaps into shape. In our test, rendering and cleaning a 6,000-character reply took about 5 milliseconds, so this simple approach keeps up easily.
 
@@ -617,11 +617,11 @@ While a reply streams, the page renders the whole answer again after each piece 
 context 2,918 tokens · read 5,714 · wrote 77 · 1.5 s · 2 model calls · $0.00009
 ```
 
-The model-call count only appears when there was more than one call, and the cost only when the server reported one. If the model sent no token counts at all, the line says so and still shows the time. `openChat` draws the same line under each old reply, with its saved stats, so the numbers come back when you reopen a chat. Replies saved by Bazaar 2 have no stats, so their line is just the button.
+The model-call count only appears when there was more than one call, and the cost only when the server reported one. If the model sent no token counts at all, the line says so and still shows the time. `openChat` draws the same line under each old reply, with its saved stats, so the numbers come back when you reopen a chat. Replies saved by Journeyman 7 have no stats, so their line is just the button.
 
 **Copy.** The page shows the reply as HTML, but the model wrote Markdown, and the Markdown is what you want when you paste into a README, a notes app, or another chat. So each **Copy** button holds on to the reply's original text and hands it to `navigator.clipboard.writeText` when you click. The button says **Copied** for a moment and then goes back. The clipboard only works on pages the browser trusts, and `http://127.0.0.1` counts because it's your own machine. If you ever open the chat from another computer by its network address, the button says **Can't copy** instead of failing silently.
 
-**Scrolling.** The log now scrolls to the bottom with `log.scrollTop = log.scrollHeight`. Bazaar 2's `scrollIntoView()` lined up the top of the reply with the top of the window, which hid the end of a long answer and would have hidden the stats line too.
+**Scrolling.** The log now scrolls to the bottom with `log.scrollTop = log.scrollHeight`. Journeyman 7's `scrollIntoView()` lined up the top of the reply with the top of the window, which hid the end of a long answer and would have hidden the stats line too.
 
 ## 5. Run it
 
@@ -631,7 +631,7 @@ From the `web-chat` folder:
 python chat_server.py
 ```
 
-It prints the same startup lines as Bazaar 2. Open [http://127.0.0.1:8765](http://127.0.0.1:8765) and try these:
+It prints the same startup lines as Journeyman 7. Open [http://127.0.0.1:8765](http://127.0.0.1:8765) and try these:
 
 | Try | What you should see |
 |---|---|
@@ -640,15 +640,15 @@ It prints the same startup lines as Bazaar 2. Open [http://127.0.0.1:8765](http:
 | What's 23.5% of 1,840? Use the calculator. | A `Using calculate ...` line, the answer, and `2 model calls` in the stats line |
 | Click **Dark**, then reload the page. | The page stays dark, and the button now says **Light** |
 | Hover over a chat in the sidebar and click its **×**. | A "Delete?" question, then the chat is gone from the list and from `chats/` |
-| Open a chat you saved in Bazaar 2. | It opens as before. Its old replies have no stats line, and new ones do |
+| Open a chat you saved in Journeyman 7. | It opens as before. Its old replies have no stats line, and new ones do |
 
 ## 6. Reading the stats line
 
 The numbers tell you what's really happening on every message:
 
-- **Short questions aren't tiny.** In our test, a one-sentence question in a new chat read 2,753 tokens. Most of that is the list of ten tool descriptions from Bazaar 2, which goes along with every call, plus the system prompt. Without Exa, the list is eight tools and about 2,000 tokens.
+- **Short questions aren't tiny.** In our test, a one-sentence question in a new chat read 2,753 tokens. Most of that is the list of ten tool descriptions from Journeyman 7, which goes along with every call, plus the system prompt. Without Exa, the list is eight tools and about 2,000 tokens.
 - **Tools make the model read twice.** With the calculator, `read` came to 5,714 while `context` was only 2,918. The model read the conversation once to decide on the tool, then read it all again, plus the result, to write the answer. Every round of tools adds another full read.
-- **Context grows with the chat.** Ask a few follow-ups in one chat and watch `context` climb. Each message sends the whole conversation so far. DeepSeek V4.1 Flash 1214's window holds about a million tokens, so you won't fill it by chatting, but you pay for every one of those tokens on every message. That's the reason behind the "Shorter history" idea from Bazaar 1.
+- **Context grows with the chat.** Ask a few follow-ups in one chat and watch `context` climb. Each message sends the whole conversation so far. DeepSeek V4.1 Flash 1214's window holds about a million tokens, so you won't fill it by chatting, but you pay for every one of those tokens on every message. That's the reason behind the "Shorter history" idea from Journeyman 6.
 - **Writing takes the time.** A short answer comes back in about a second. Long answers, and slow tools like DeepWiki, are what push the seconds up.
 
 At DeepSeek's prices most lines end in a cost of a few thousandths of a cent. Point `OPENROUTER_MODEL` at a frontier model and the same question shows you what that model really costs.
@@ -660,9 +660,9 @@ At DeepSeek's prices most lines end in a cost of a few thousandths of a cent. Po
 | Replies show raw `**stars**` and `#` signs | marked or DOMPurify didn't load. Check your internet connection and reload. The chat still works in plain text. |
 | The text is in a different font | The fonts didn't load from Google Fonts, so the page is using the next font in each list, such as Iowan Old Style or Georgia, and Menlo. Reload when you're online. |
 | Clicking **×** does nothing | A reply is still streaming. Wait for its stats line, then try again. |
-| `code 501, message Unsupported method ('DELETE')` in the terminal | The Bazaar 2 server is still running. Stop it with Ctrl+C and start the new one. |
+| `code 501, message Unsupported method ('DELETE')` in the terminal | The Journeyman 7 server is still running. Stop it with Ctrl+C and start the new one. |
 | **Copy** says **Can't copy** | The page isn't at `http://127.0.0.1:8765` or `http://localhost:8765`, so the browser won't share the clipboard. Open it there. |
-| No stats line appears at all | The page is new but the server is the Bazaar 2 one. Restart it from the `web-chat` folder. |
+| No stats line appears at all | The page is new but the server is the Journeyman 7 one. Restart it from the `web-chat` folder. |
 | The stats line says `no token counts` | The model server didn't send a token report. OpenRouter always does, so this usually means you're on another server. The time is still right. |
 
 ## 7. What you built, and where to take it
@@ -683,4 +683,4 @@ Each of these ideas fits in an afternoon:
 - **Rename a chat.** Double-click a title to edit it, and add a `PATCH /api/chats/<id>` route that saves the new title.
 - **Undo instead of asking.** Move deleted chats to a `trash/` folder and show an **Undo** link for a few seconds, instead of asking first.
 
-Next: [The Bazaar · Tutorial 4](/tutorials/give-your-web-chat-a-second-brain/) — connect the chat to your Obsidian notes, so it answers from what you wrote, links its sources, and files new thoughts for you.
+Next: [Master · Tutorial 2](/tutorials/give-your-web-chat-a-second-brain/) — connect the chat to your Obsidian notes, so it answers from what you wrote, links its sources, and files new thoughts for you.

@@ -444,7 +444,7 @@ Five of six moved toward the book. The Raphael question did not stick on this sh
 
 ## 6. When to fine-tune vs RAG
 
-If the facts live in a book you can search, [Master · Tutorial 3](/tutorials/search-a-codebase-by-meaning/) — search by meaning — is often the better first tool: embed passages, retrieve the right lines, then let the base model answer with evidence. Fine-tuning shines when you want a smaller model to *internalize* a style, a format, or a closed set of behaviors without retrieving every time. Many production systems do both: RAG for evidence, light fine-tuning for tone and tool habits. The [Craftsman · Tutorial 1](/tutorials/coding-agent/) coding agent is the place those habits show up in a tool loop.
+If the facts live in a book you can search, [The Bazaar · Tutorial 3](/tutorials/search-a-codebase-by-meaning/) — search by meaning — is often the better first tool: embed passages, retrieve the right lines, then let the base model answer with evidence. Fine-tuning shines when you want a smaller model to *internalize* a style, a format, or a closed set of behaviors without retrieving every time. Many production systems do both: RAG for evidence, light fine-tuning for tone and tool habits. The [Craftsman · Tutorial 1](/tutorials/coding-agent/) coding agent is the place those habits show up in a tool loop.
 
 ### Hardware and time
 
@@ -480,4 +480,4 @@ Optional next step: convert or quantize for [llama-server](/tutorials/llama-serv
 - **Q&A fine-tuning** is what moved most of our fixed questions — with hand-checked labels, not vibes.
 - **RAG** ([Craftsman search](/tutorials/search-a-codebase-by-meaning/)) and fine-tuning solve different problems; start with the cheaper one that fits the job.
 
-Next: tracing agents (Master · 7) is still on the press. Until then, [The Bazaar · Tutorial 1](/tutorials/build-a-chatgpt-style-web-app/) starts The Bazaar: grow the Journeyman assistant into a web chat app with saved chats, on OpenRouter. When you want a pass/fail grid for prompts like the six questions above, [Master · 2](/tutorials/test-prompts-with-promptfoo/) is still the eval bench.
+Next: tracing agents (The Bazaar · 7) is still on the press. Until then, [The Bazaar · Tutorial 8](/tutorials/evolve-your-agent-into-pi/) evolves the coding agent into Pi on OpenRouter. When you want a pass/fail grid for prompts like the six questions above, [The Bazaar · 2](/tutorials/test-prompts-with-promptfoo/) is still the eval bench.

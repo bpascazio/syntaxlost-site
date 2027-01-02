@@ -162,6 +162,20 @@ export const firstPrinciples: Principle[] = [
       'The billions of numbers inside a model, tuned during training, that store what it has learned.',
     deepDive: {
       body: 'The billions of numbers inside a model, tuned during training, that store what it has learned. Each weight is one number, and they\'re arranged into large matrices. As text moves through the model, each layer multiplies it by these matrices and passes the result on to the next layer. Most of the work a model does is matrix multiplication.',
+      bullets: [
+        {
+          lead: 'Open weights',
+          text: 'the company publishes the file. You can download it and run Inference on your own machine. Meta, DeepSeek, and Qwen have done this. The walkthrough is <a href="/tutorials/open-the-weights/">Open the weights</a>.',
+        },
+        {
+          lead: 'Closed weights',
+          text: 'the company keeps the file private. You send a Prompt to their app or API, as with ChatGPT, Claude, or Gemini, and the numbers stay on their side.',
+        },
+        {
+          lead: 'Open source is a looser name',
+          text: 'people often say a downloadable model is open source. In software, open source means a license that lets you use, study, change, and share the work. A public weight file can still hide the training data and the training code, and its license can limit what you may do with it. Open weights means the file is public. Open source means the license grants those freedoms as well. Check the license before you use the second name.',
+        },
+      ],
     },
   },
   {

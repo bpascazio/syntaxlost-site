@@ -270,6 +270,9 @@ if (!principles.includes('principle-dialog-weights')) fail('first principles mis
 if (!principles.includes('Most of the work a model does is matrix multiplication')) {
   fail('first principles missing Weights deep dive');
 }
+if (!principles.includes('Open source is a looser name')) {
+  fail('first principles missing open vs closed weights');
+}
 if (!principles.includes('prompt injection')) fail('first principles missing prompt injection on Tool use');
 if (!principles.includes('context hygiene')) fail('first principles missing context hygiene on Agent');
 if (!principles.includes('Cloud agent')) fail('first principles missing Cloud agent on Agent');

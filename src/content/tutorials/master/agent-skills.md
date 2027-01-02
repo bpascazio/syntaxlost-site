@@ -5,9 +5,9 @@ pubDate: 2026-12-28
 order: 3
 ---
 
-**TL;DR:** [Craftsman · Tutorial 1](/tutorials/coding-agent/) gave you an agent that writes files and runs them. This lesson teaches it **skills**, in the open [Agent Skills](https://agentskills.io/) format. A skill is a folder with a `SKILL.md` file. At startup the agent reads only each skill's name and description. When a task matches, it loads that file, then any script or note the file points at. Same local `llama-server`, or OpenRouter when `OPENROUTER_API_KEY` is set.
+**TL;DR:** The [Craftsman](/tutorials/coding-agent/) lessons gave you an agent that writes files and runs them. This lesson teaches it **skills**, in the open [Agent Skills](https://agentskills.io/) format. A skill is a folder with a `SKILL.md` file. At startup the agent reads only each skill's name and description. When a task matches, it loads that file, then any script or note the file points at. Same local `llama-server`, or OpenRouter when `OPENROUTER_API_KEY` is set.
 
-You need the finished `agent.py` from Tutorial 1 (Appendix A is the same file) and the [Python]{tool:python} environment you already activated. Leave `llama-server` on port 8080, or export the OpenRouter key in this [terminal]{tool:terminal} the way [Journeyman Tutorial 5](/tutorials/openrouter/) did.
+You need the finished `agent.py` from [Craftsman · Tutorial 8](/tutorials/coding-agent-polish/) and the [Python]{tool:python} environment you already activated. Leave `llama-server` on port 8080, or export the OpenRouter key in this [terminal]{tool:terminal} the way [Journeyman Tutorial 5](/tutorials/openrouter/) did.
 
 ---
 
@@ -292,7 +292,7 @@ python .agents/skills/weekday/scripts/weekday.py
 
 ## 4. Put three tools on the agent
 
-`read_file` in Tutorial 1 only opens files inside `workspace/`. Skills live beside `agent.py`, outside that sandbox, on purpose. Three new tools are the door, and each one is limited to one skill folder.
+`read_file` from [Craftsman · 5](/tutorials/coding-agent-read-and-list/) only opens files inside `workspace/`. Skills live beside `agent.py`, outside that sandbox, on purpose. Three new tools are the door, and each one is limited to one skill folder.
 
 In `agent.py`, under the other imports:
 
@@ -353,7 +353,7 @@ Ask what day it is. A model that follows the catalog calls `activate_skill` with
 
 Then ask about the license of this tutorial. The matching skill is `license-note`. The model should read `references/notice.md` and quote it.
 
-A small local model often skips both and answers from memory. The harness still did its job: the catalog was in the prompt, and the tools were available. Move up to a larger model on `llama-server`, or set `OPENROUTER_API_KEY` and leave the default `qwen/qwen3.5-9b`, the same switch as Tutorial 1. Watch the `[tool]` lines. Those lines are the evidence, more than the wording of the reply.
+A small local model often skips both and answers from memory. The harness still did its job: the catalog was in the prompt, and the tools were available. Move up to a larger model on `llama-server`, or set `OPENROUTER_API_KEY` and leave the default `qwen/qwen3.5-9b`, the same switch as [Craftsman · 1](/tutorials/coding-agent/). Watch the `[tool]` lines. Those lines are the evidence, more than the wording of the reply.
 
 ## 6. What this lesson left on the table
 
@@ -363,7 +363,7 @@ Still outside this file:
 
 - Scanning `~/.agents/skills/` as well as the project folder, with the project copy winning when the names collide.
 - A `/weekday` shortcut so you can load a skill yourself, without waiting for the model to notice the description.
-- Keeping skill text when Tutorial 1's `trim_history` drops old turns. Once the instructions scroll out of the list, the model quietly forgets the procedure.
+- Keeping skill text when `trim_history`, from [Craftsman · 8](/tutorials/coding-agent-polish/), drops old turns. Once the instructions scroll out of the list, the model quietly forgets the procedure.
 - `allowed-tools` in the frontmatter. The spec marks that field experimental. We always ask before a script runs.
 
 The format definition is the [Agent Skills specification](https://agentskills.io/specification). The loading steps follow [How to add skills support to your agent](https://agentskills.io/client-implementation/adding-skills-support).

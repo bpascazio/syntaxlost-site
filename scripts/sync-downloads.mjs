@@ -8,7 +8,6 @@ const src = path.join(root, 'vendor/coding-agent-tutorial');
 const dest = path.join(root, 'public/downloads/coding-agent');
 
 const include = [
-  'index.html',
   'agent.py',
   'requirements.txt',
   'test_agent_offline.py',
@@ -16,7 +15,6 @@ const include = [
   'chapters',
   'extras',
   'tests',
-  'tools',
 ];
 
 fs.rmSync(dest, { recursive: true, force: true });
@@ -24,9 +22,6 @@ fs.mkdirSync(dest, { recursive: true });
 for (const name of include) {
   fs.cpSync(path.join(src, name), path.join(dest, name), { recursive: true });
 }
-
-fs.mkdirSync(path.join(root, 'public/scripts'), { recursive: true });
-fs.copyFileSync(path.join(src, 'tools/app.js'), path.join(root, 'public/scripts/tutorial.js'));
 
 const files = [];
 function walk(dir) {

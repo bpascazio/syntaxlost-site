@@ -254,4 +254,4 @@ You already had an OpenAI-compatible client. A gateway turns it into a menu of b
 
 The same switch works in the [Craftsman · Tutorial 1](/tutorials/coding-agent/) coding agent: change the address, the key, and the model, and the agent loop stays the same. [Master · Tutorial 2](/tutorials/agent-skills/) then teaches that agent skills.
 
-Next: [Journeyman · Tutorial 6](/tutorials/build-a-chatgpt-style-web-app/) turns this assistant into a web chat app. After that, [Craftsman · Tutorial 1](/tutorials/coding-agent/) builds a Python coding agent, [Master · Tutorial 2](/tutorials/agent-skills/) adds skills, and [The Bazaar · Tutorial 3](/tutorials/test-prompts-with-promptfoo/) puts local and cloud models side by side in one pass/fail grid.
+Next: [Journeyman · Tutorial 6](/tutorials/build-a-chatgpt-style-web-app/) turns this assistant into a web chat app. After that, the [Craftsman](/tutorials/coding-agent/) lessons build a Python coding agent step by step, [Master · Tutorial 2](/tutorials/agent-skills/) adds skills, and [The Bazaar · Tutorial 3](/tutorials/test-prompts-with-promptfoo/) puts local and cloud models side by side in one pass/fail grid.

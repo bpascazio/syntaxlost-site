@@ -73,6 +73,14 @@ const pages = [
   'tutorials/build-an-mcp-server/index.html',
   'tutorials/plug-into-external-mcp-servers/index.html',
   'tutorials/coding-agent/index.html',
+  'tutorials/coding-agent-chat-loop/index.html',
+  'tutorials/coding-agent-write-file/index.html',
+  'tutorials/coding-agent-loop/index.html',
+  'tutorials/coding-agent-read-and-list/index.html',
+  'tutorials/coding-agent-run-python/index.html',
+  'tutorials/coding-agent-safety/index.html',
+  'tutorials/coding-agent-polish/index.html',
+  'tutorials/coding-agent-projects/index.html',
   'tutorials/openrouter/index.html',
   'tutorials/search-a-codebase-by-meaning/index.html',
   'tutorials/build-an-ai-code-reviewer/index.html',
@@ -101,7 +109,6 @@ for (const asset of [
   'downloads/coding-agent/agent.py',
   'downloads/coding-agent/requirements.txt',
   'downloads/coding-agent/coding-agent-tutorial.zip',
-  'scripts/tutorial.js',
   'scripts/essay-copy.js',
 ]) {
   const file = path.join(dist, asset);
@@ -189,7 +196,7 @@ if (!home.includes('Plug into external MCP servers')) fail('home missing Journey
 if (!home.includes('/tutorials/plug-into-external-mcp-servers/')) fail('home missing Journeyman Tutorial 4 link');
 if (!home.includes('Connect to a cloud model gateway')) fail('home missing Journeyman Tutorial 5');
 if (!home.includes('/tutorials/openrouter/')) fail('home missing Journeyman Tutorial 5 link');
-if (!home.includes('Build Your Own Coding Agent in Python')) fail('home missing Craftsman Tutorial 1');
+if (!home.includes('Build a coding agent in Python: set up and make the first call')) fail('home missing Craftsman Tutorial 1');
 if (!home.includes('/tutorials/coding-agent/')) fail('home missing Craftsman Tutorial 1 link');
 if (!home.includes('Test your prompts and LLM apps with promptfoo')) fail('home missing Craftsman Tutorial 2');
 if (!home.includes('/tutorials/test-prompts-with-promptfoo/')) fail('home missing Craftsman Tutorial 2 link');
@@ -575,7 +582,7 @@ if (!tutorials.includes('Give the assistant some tools')) fail('tutorials index 
 if (!tutorials.includes('Build your own MCP server')) fail('tutorials index missing Journeyman Tutorial 3');
 if (!tutorials.includes('Plug into external MCP servers')) fail('tutorials index missing Journeyman Tutorial 4');
 if (!tutorials.includes('Connect to a cloud model gateway')) fail('tutorials index missing Journeyman Tutorial 5');
-if (!tutorials.includes('Build Your Own Coding Agent in Python')) fail('tutorials index missing Craftsman Tutorial 1');
+if (!tutorials.includes('Build a coding agent in Python: set up and make the first call')) fail('tutorials index missing Craftsman Tutorial 1');
 if (!tutorials.includes('Test your prompts and LLM apps with promptfoo')) fail('tutorials index missing Craftsman Tutorial 2');
 if (!tutorials.includes('Search a codebase by meaning')) fail('tutorials index missing Craftsman Tutorial 3');
 if (!tutorials.includes('How to build an AI code reviewer')) fail('tutorials index missing Master code reviewer');
@@ -617,7 +624,7 @@ if (!tutorials.includes('Journeyman · Tools')) fail('tutorials index missing Jo
 if (!tutorials.includes('Journeyman · MCP')) fail('tutorials index missing Journeyman Tutorial 3 badge');
 if (!tutorials.includes('Journeyman · MCP clients')) fail('tutorials index missing Journeyman Tutorial 4 badge');
 if (!tutorials.includes('Journeyman · Cloud gateway')) fail('tutorials index missing Journeyman Tutorial 5 badge');
-if (!tutorials.includes('Craftsman · 10 chapters')) fail('tutorials index missing Craftsman Tutorial 1 badge');
+if (!tutorials.includes('Craftsman · Setup · Python')) fail('tutorials index missing Craftsman Tutorial 1 badge');
 if (!tutorials.includes('The Bazaar · promptfoo')) fail('tutorials index missing Bazaar promptfoo badge');
 if (!tutorials.includes('The Bazaar · Embeddings')) fail('tutorials index missing Bazaar search badge');
 if (!tutorials.includes('The Bazaar · JSON · Grammar')) fail('tutorials index missing Bazaar JSON badge');
@@ -668,7 +675,8 @@ if (tutorials.includes('>Preview<') || tutorials.includes('>Preview</a>')) {
   const openAt = tutorials.indexOf('Connect to a cloud model gateway');
   const webChatAtEarly = tutorials.indexOf('Build a ChatGPT-style web app');
   const toolsAtEarly = tutorials.indexOf('Give your web chat tools via MCP');
-  const agentAt = tutorials.indexOf('Build Your Own Coding Agent in Python');
+  const agentAt = tutorials.indexOf('Build a coding agent in Python: set up and make the first call');
+  const projectsAt = tutorials.indexOf('Coding agent: put it to work, and where to take it');
   const promptAt = tutorials.indexOf('Test your prompts and LLM apps with promptfoo');
   const searchAt = tutorials.indexOf('Search a codebase by meaning');
   const jsonAt = tutorials.indexOf('Structured outputs and guaranteed JSON');
@@ -683,12 +691,13 @@ if (tutorials.includes('>Preview<') || tutorials.includes('>Preview</a>')) {
   if (
     !(
       agentAt >= 0 &&
-      reasonAt > agentAt &&
+      projectsAt > agentAt &&
+      reasonAt > projectsAt &&
       cacheAt > reasonAt &&
       editAt > cacheAt
     )
   ) {
-    fail('tutorials index Craftsman order should be coding-agent, reasoning, context, then smarter editing');
+    fail('tutorials index Craftsman order should be the nine coding-agent lessons, reasoning, context, then smarter editing');
   }
   const reviewAt = tutorials.indexOf('How to build an AI code reviewer');
   const bookAt = tutorials.indexOf('Teach a model a book: fine-tune Qwen on Paradise Lost');
@@ -889,16 +898,12 @@ if (!tutorial6.includes('The Bazaar · Tutorial 3')) {
 }
 if (!tutorial6.includes('essay-copy.js')) fail('Journeyman Tutorial 5 missing copy script');
 if (!tutorial.includes('Craftsman · 1')) fail('coding-agent page missing Craftsman Tutorial 1 label');
-if (!tutorial.includes('Craftsman · Tutorial 1')) fail('coding-agent brand missing Craftsman Tutorial 1');
-if (tutorial.includes('Master · 1')) fail('coding-agent page still labeled Master · 1');
-if (!tutorial.includes('Master · Tutorial 2')) fail('coding-agent page missing Master Tutorial 2 Next link');
-if (tutorial.includes('Journeyman · Tutorial 1')) fail('coding-agent page still labeled Journeyman Tutorial 1');
-if (tutorial.includes('Tutorial 5')) fail('coding-agent page still labeled Tutorial 5');
-if (tutorial.includes('Tutorial 4 · in Python')) fail('coding-agent page still labeled Tutorial 4');
-if (!tutorial.includes('/tutorials/agent-skills/')) {
-  fail('coding-agent page missing the skills tutorial link');
+if (tutorial.includes('/scripts/tutorial.js')) fail('coding-agent page still loads the old HTML tutorial script');
+if (!tutorial.includes('/tutorials/coding-agent-chat-loop/') || !tutorial.includes('Craftsman · Tutorial 2')) {
+  fail('coding-agent page should point Next at the chat loop as Craftsman Tutorial 2');
 }
-if (!tutorial.includes('agentskills.io')) fail('coding-agent page missing the Agent Skills link');
+if (!tutorial.includes('coding-agent-tutorial.zip')) fail('coding-agent page missing the download');
+if (!tutorial.includes('ModuleNotFoundError')) fail('coding-agent page missing troubleshooting');
 const skillsLesson = read('tutorials/agent-skills/index.html');
 if (!skillsLesson.includes('Master · 2')) fail('skills lesson missing Master Tutorial 2 badge');
 if (!skillsLesson.includes('Give the coding agent skills')) fail('skills lesson missing title');
@@ -910,34 +915,70 @@ if (!skillsLesson.includes('/tutorials/evolve-your-agent-into-pi/') || !skillsLe
   fail('skills lesson should point Next at Pi as The Bazaar Tutorial 9');
 }
 if (!skillsLesson.includes('essay-copy.js')) fail('skills lesson missing copy script');
-if (!tutorial.includes('id="ch10-harness"')) {
-  fail('coding-agent Chapter 10 missing harness subsection');
+const codingLessons = [
+  ['coding-agent', 'ch01_first_call.py'],
+  ['coding-agent-chat-loop', 'ch02_chat_loop.py'],
+  ['coding-agent-write-file', 'ch03_write_file.py'],
+  ['coding-agent-loop', 'ch04_agent_loop.py'],
+  ['coding-agent-read-and-list', 'ch05_read_list.py'],
+  ['coding-agent-run-python', 'ch06_run_python.py'],
+  ['coding-agent-safety', 'ch07_safety.py'],
+  ['coding-agent-polish', 'ch08_polish.py'],
+  ['coding-agent-projects', null],
+];
+function copiedFile(html, name) {
+  let out = null;
+  const re = /<pre\b([^>]*)>([\s\S]*?)<\/pre>/g;
+  for (const [, attrs, body] of html.matchAll(re)) {
+    if (!attrs.includes(`data-file="${name}"`)) continue;
+    const text = body
+      .replace(/<[^>]+>/g, '')
+      .replace(/&#(\d+);/g, (_, c) => String.fromCodePoint(Number(c)))
+      .replace(/&#x([0-9a-f]+);/gi, (_, c) => String.fromCodePoint(parseInt(c, 16)))
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/&amp;/g, '&');
+    out = attrs.includes('data-append') && out !== null ? `${out}\n\n${text}\n` : `${text}\n`;
+  }
+  return out;
 }
-if (!tutorial.includes('From this 263-line agent to Claude Code')) {
-  fail('coding-agent Chapter 10 missing Claude Code harness heading');
+codingLessons.forEach(([slug, chapter], index) => {
+  const html = read(`tutorials/${slug}/index.html`);
+  const n = index + 1;
+  if (!html.includes(`Craftsman · ${n}`)) fail(`${slug} missing Craftsman · ${n} badge`);
+  if (!html.includes('essay-copy.js')) fail(`${slug} missing copy script`);
+  if (html.includes('PowerShell')) fail(`${slug} should be macOS only`);
+  const next = codingLessons[index + 1];
+  if (next && !html.includes(`/tutorials/${next[0]}/`)) fail(`${slug} should link Next to ${next[0]}`);
+  if (!chapter) return;
+  const built = copiedFile(html, 'agent.py');
+  const tested = fs.readFileSync(path.join(root, 'vendor/coding-agent-tutorial/chapters', chapter), 'utf8');
+  if (built !== tested) fail(`${slug}: agent.py from Copy as command differs from ${chapter}`);
+});
+const polishLesson = read('tutorials/coding-agent-polish/index.html');
+if (copiedFile(polishLesson, 'test_agent_offline.py') !== fs.readFileSync(path.join(root, 'vendor/coding-agent-tutorial/test_agent_offline.py'), 'utf8')) {
+  fail('coding-agent-polish: test_agent_offline.py differs from the tested file');
 }
-if (!tutorial.includes('What separates it from a production coding agent is the')) {
-  fail('coding-agent Chapter 10 missing harness insight');
+const projectsLesson = read('tutorials/coding-agent-projects/index.html');
+for (const needle of [
+  'From this agent to Claude Code',
+  'A real toolbelt',
+  'Context management and prompt caching',
+  'Project instructions and session memory',
+  'Tiered permissions and undo',
+  'Subagents and parallel work',
+  'MCP and external tools',
+  'Terminal polish',
+  'Craftsman, Master, and Industrial Revolution',
+  'search_replace',
+  'stream_reply',
+]) {
+  if (!projectsLesson.includes(needle)) fail(`coding-agent-projects missing ${needle}`);
 }
-if (!tutorial.includes('A real toolbelt')) fail('coding-agent Chapter 10 missing toolbelt harness bullet');
-if (!tutorial.includes('Context management and prompt caching')) {
-  fail('coding-agent Chapter 10 missing context/caching harness bullet');
-}
-if (!tutorial.includes('Project instructions and session memory')) {
-  fail('coding-agent Chapter 10 missing project-instructions harness bullet');
-}
-if (!tutorial.includes('Tiered permissions and undo')) {
-  fail('coding-agent Chapter 10 missing permissions harness bullet');
-}
-if (!tutorial.includes('Subagents and parallel work')) {
-  fail('coding-agent Chapter 10 missing subagents harness bullet');
-}
-if (!tutorial.includes('MCP and external tools')) {
-  fail('coding-agent Chapter 10 missing MCP harness bullet');
-}
-if (!tutorial.includes('Terminal polish')) fail('coding-agent Chapter 10 missing terminal-polish harness bullet');
-if (!tutorial.includes('Craftsman, Master, and Industrial Revolution')) {
-  fail('coding-agent Chapter 10 missing pathway pointer');
+if (!projectsLesson.includes('/tutorials/agent-skills/') || !projectsLesson.includes('Master · Tutorial 2')) {
+  fail('coding-agent-projects should point Next at skills as Master Tutorial 2');
 }
 
 const journeyman1 = read('tutorials/build-a-chatgpt-style-assistant/index.html');
@@ -1424,55 +1465,6 @@ if (!masterPi.includes('Illustrative')) {
 }
 if (!masterPi.includes('essay-copy.js')) fail('Master Pi tutorial missing copy script');
 if (!masterPi.includes('<table')) fail('Master Pi tutorial missing mapping table');
-const ids = [
-  'intro',
-  'ch1',
-  'ch2',
-  'ch3',
-  'ch4',
-  'ch5',
-  'ch6',
-  'ch7',
-  'ch8',
-  'ch9',
-  'ch10',
-  'appendix-a',
-  'appendix-b',
-  'appendix-c',
-];
-for (const id of ids) {
-  if (!tutorial.includes(`id="${id}"`)) fail(`tutorial missing #${id}`);
-}
-const copies = tutorial.match(/class="copy"/g)?.length ?? 0;
-if (copies < 79) fail(`tutorial has ${copies} copy buttons`);
-if (!tutorial.includes('/scripts/tutorial.js')) fail('tutorial copy script missing');
-if (!tutorial.includes('coding-agent-tutorial.zip')) fail('tutorial download missing');
-if (!tutorial.includes('Troubleshooting')) fail('troubleshooting appendix missing');
-if (!tutorial.includes('ModuleNotFoundError')) fail('troubleshooting example missing');
-
-const original = fs.readFileSync(path.join(root, 'vendor/coding-agent-tutorial/index.html'), 'utf8');
-const mainStart = original.indexOf('<main>');
-const mainEnd = original.lastIndexOf('</main>');
-const originalMain = original.slice(mainStart, mainEnd);
-const builtText = decode(tutorial);
-
-function blocks(html, tag) {
-  const re = new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, 'gi');
-  const found = [];
-  for (const match of html.matchAll(re)) {
-    const text = decode(match[1]);
-    if (text.length > 24) found.push(text);
-  }
-  return found;
-}
-
-const pieces = ['p', 'li', 'h1', 'h2', 'h3', 'td', 'pre'].flatMap((tag) => blocks(originalMain, tag));
-const missing = pieces.filter((piece) => !builtText.includes(piece));
-if (missing.length) {
-  fail(`${missing.length} tutorial blocks missing. First: ${missing[0].slice(0, 180)}`);
-}
-if (pieces.length < 80) fail(`only extracted ${pieces.length} tutorial blocks`);
-
 const zip = path.join(dist, 'downloads/coding-agent/coding-agent-tutorial.zip');
 if (fs.existsSync(zip)) {
   const header = fs.readFileSync(zip).subarray(0, 2).toString();
@@ -1506,6 +1498,14 @@ for (const page of [
   'tutorials/build-an-mcp-server/index.html',
   'tutorials/plug-into-external-mcp-servers/index.html',
   'tutorials/coding-agent/index.html',
+  'tutorials/coding-agent-chat-loop/index.html',
+  'tutorials/coding-agent-write-file/index.html',
+  'tutorials/coding-agent-loop/index.html',
+  'tutorials/coding-agent-read-and-list/index.html',
+  'tutorials/coding-agent-run-python/index.html',
+  'tutorials/coding-agent-safety/index.html',
+  'tutorials/coding-agent-polish/index.html',
+  'tutorials/coding-agent-projects/index.html',
   'tutorials/openrouter/index.html',
   'tutorials/search-a-codebase-by-meaning/index.html',
   'tutorials/build-an-ai-code-reviewer/index.html',
@@ -1544,4 +1544,4 @@ if (failures.length) {
   console.error(failures.map((item) => `- ${item}`).join('\n'));
   process.exit(1);
 }
-console.log(`verified dist (${pieces.length} tutorial blocks, ${copies} copy buttons)`);
+console.log(`verified dist (${codingLessons.length} coding-agent lessons rebuild their tested agent.py)`);

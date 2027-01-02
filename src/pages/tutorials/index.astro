@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import {
-  codingAgentTutorial,
   featuredTutorial,
   tutorialTiers,
   tutorialsInTier,
@@ -83,24 +82,6 @@ const description =
                           </a>
                         )}
                       </div>
-                    )}
-                    {tutorial.slug === codingAgentTutorial.slug && tutorial.chapters && (
-                      <>
-                        <ol class="chapter-index">
-                          {tutorial.chapters.map((chapter, index) => (
-                            <li>
-                              <a href={`${tutorial.href}#${chapter.id}`}>
-                                <span>{index + 1}</span>
-                                {chapter.title}
-                              </a>
-                            </li>
-                          ))}
-                        </ol>
-                        <p class="chapter-note">
-                          Plus three appendices: the finished <code>agent.py</code>, how the code was
-                          tested, and a troubleshooting guide. Copy buttons sit on every code block.
-                        </p>
-                      </>
                     )}
                   </article>
                 </li>

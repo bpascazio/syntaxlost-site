@@ -81,7 +81,7 @@ src = AGENT.replace(
 srv2 = FakeServer(seq(reply("via base_url")))
 d = Path(tempfile.mkdtemp())
 (d / "a.py").write_text(src)
-env = {k: v for k, v in os.environ.items() if not k.startswith("OPENAI")}
+env = {k: v for k, v in os.environ.items() if not k.startswith(("OPENAI", "OPENROUTER"))}
 env["MY_BASE"] = srv2.url
 p = subprocess.run([PY, "a.py"], input="hi\nexit\n", capture_output=True, text=True, cwd=d, env=env, timeout=60)
 check("via base_url" in p.stdout, "extras: OpenAI(base_url=..., api_key=...) works without OPENAI_* env vars")

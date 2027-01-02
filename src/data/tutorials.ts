@@ -26,7 +26,6 @@ export type TutorialSeriesItem = {
   status: TutorialStatus;
   meta: string[];
   download?: string;
-  chapters?: Array<{ id: string; title: string }>;
 };
 
 /** Craft tiers for the tutorial workshop. */
@@ -46,7 +45,7 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'craftsman',
     label: 'Craftsman',
     description:
-      'Advanced craft — a coding agent, then reasoning, context, and sharper code edits.',
+      'Build a coding agent in Python, one step at a time: a first call, a chat, tools, the agent loop, running code, safety, and polish. Then reasoning, context, and sharper edits.',
   },
   {
     id: 'master',
@@ -226,29 +225,105 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     tier: 'craftsman',
     order: 1,
     slug: 'coding-agent',
-    title: 'Build Your Own Coding Agent in Python',
+    title: 'Build a coding agent in Python: set up and make the first call',
     description:
-      'Ten short chapters. You write a Python agent that creates files, runs them, reads the errors, and tries again. Every line is yours to type.',
+      'Start a coding agent you build one step at a time: a project folder, a virtual environment, and a first call to your local llama-server or to OpenRouter.',
     href: '/tutorials/coding-agent/',
     status: 'live',
-    meta: ['Craftsman', '10 chapters', 'Python'],
+    meta: ['Craftsman', 'Setup', 'Python'],
     download: '/downloads/coding-agent/coding-agent-tutorial.zip',
-    chapters: [
-      { id: 'ch1', title: 'Setup and the first call' },
-      { id: 'ch2', title: 'A chat loop' },
-      { id: 'ch3', title: 'The first tool: write_file' },
-      { id: 'ch4', title: 'The agent loop' },
-      { id: 'ch5', title: 'Reading and listing files' },
-      { id: 'ch6', title: 'Running programs' },
-      { id: 'ch7', title: 'Safety' },
-      { id: 'ch8', title: 'Polish' },
-      { id: 'ch9', title: 'Demo projects' },
-      { id: 'ch10', title: 'Next steps' },
-    ],
   },
   {
     tier: 'craftsman',
     order: 2,
+    slug: 'coding-agent-chat-loop',
+    title: 'Coding agent: a chat loop, and where the memory lives',
+    description:
+      'Turn the single call into a terminal chat with a system prompt, and see that a model’s memory is a Python list you resend every turn.',
+    href: '/tutorials/coding-agent-chat-loop/',
+    status: 'live',
+    meta: ['Craftsman', 'Chat loop'],
+  },
+  {
+    tier: 'craftsman',
+    order: 3,
+    slug: 'coding-agent-write-file',
+    title: 'Coding agent: the first tool, write_file',
+    description:
+      'Describe write_file to the model with a JSON schema, run it when the model asks, send the result back, and keep every path inside a workspace folder.',
+    href: '/tutorials/coding-agent-write-file/',
+    status: 'live',
+    meta: ['Craftsman', 'Tool calling'],
+  },
+  {
+    tier: 'craftsman',
+    order: 4,
+    slug: 'coding-agent-loop',
+    title: 'Coding agent: the agent loop',
+    description:
+      'Call the model, run the tools it asks for, and repeat until it stops asking, with a step limit so it always ends. The chatbot becomes an agent.',
+    href: '/tutorials/coding-agent-loop/',
+    status: 'live',
+    meta: ['Craftsman', 'Agent loop'],
+  },
+  {
+    tier: 'craftsman',
+    order: 5,
+    slug: 'coding-agent-read-and-list',
+    title: 'Coding agent: look before you write',
+    description:
+      'Add read_file and list_files behind the same workspace check, so the agent edits its earlier work instead of starting over.',
+    href: '/tutorials/coding-agent-read-and-list/',
+    status: 'live',
+    meta: ['Craftsman', 'Tools'],
+  },
+  {
+    tier: 'craftsman',
+    order: 6,
+    slug: 'coding-agent-run-python',
+    title: 'Coding agent: run the code and read the errors',
+    description:
+      'Add run_python, so the agent runs what it writes, reads the traceback, and tries again — and see what happens when its tools run out.',
+    href: '/tutorials/coding-agent-run-python/',
+    status: 'live',
+    meta: ['Craftsman', 'subprocess'],
+  },
+  {
+    tier: 'craftsman',
+    order: 7,
+    slug: 'coding-agent-safety',
+    title: 'Coding agent: ask before running anything',
+    description:
+      'Show every program before it runs, wait for a y, and keep your API keys out of its environment. What these guards protect, and what they don’t.',
+    href: '/tutorials/coding-agent-safety/',
+    status: 'live',
+    meta: ['Craftsman', 'Safety'],
+  },
+  {
+    tier: 'craftsman',
+    order: 8,
+    slug: 'coding-agent-polish',
+    title: 'Coding agent: logs, errors, long sessions, and packages',
+    description:
+      'Finish the 263-line agent: readable logs, errors that never crash it, trimmed history, an install_package tool that asks first, and a test without a model.',
+    href: '/tutorials/coding-agent-polish/',
+    status: 'live',
+    meta: ['Craftsman', 'Polish', 'Tests'],
+  },
+  {
+    tier: 'craftsman',
+    order: 9,
+    slug: 'coding-agent-projects',
+    title: 'Coding agent: put it to work, and where to take it',
+    description:
+      'Three small projects for the finished agent, prompts it can succeed at, five upgrades, and the harness that separates it from Claude Code.',
+    href: '/tutorials/coding-agent-projects/',
+    status: 'live',
+    meta: ['Craftsman', 'Projects'],
+  },
+  {
+    tier: 'craftsman',
+    order: 10,
     slug: 'reasoning-models-and-thinking-time',
     title: 'Reasoning models and thinking time',
     description:
@@ -259,7 +334,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'craftsman',
-    order: 3,
+    order: 11,
     slug: 'managing-context-and-prompt-caching',
     title: 'Managing context and prompt caching',
     description:
@@ -270,7 +345,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
   },
   {
     tier: 'craftsman',
-    order: 4,
+    order: 12,
     slug: 'smarter-code-editing-and-navigation',
     title: 'Smarter code editing and navigation',
     description:
@@ -395,7 +470,7 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     slug: 'evolve-your-agent-into-pi',
     title: 'Evolve your coding agent into Pi on OpenRouter',
     description:
-      'Point your 247-line Python coding agent at OpenRouter, install Pi, map every tool to the Pi harness, add AGENTS.md and a confirm-before-bash extension, then run the same task headless.',
+      'Run your 263-line Python coding agent on OpenRouter, install Pi, map every tool to the Pi harness, add AGENTS.md and a confirm-before-bash extension, then run the same task headless.',
     href: '/tutorials/evolve-your-agent-into-pi/',
     status: 'live',
     meta: ['The Bazaar', 'Pi', 'OpenRouter', '~45\u00A0min'],
@@ -442,6 +517,3 @@ export function tutorialsInTier(tierId: TutorialTierId): TutorialSeriesItem[] {
 
 /** First live tutorial — homepage starting point. */
 export const featuredTutorial = tutorialSeries[0];
-
-/** Long coding-agent tutorial (Craftsman · Tutorial 1). */
-export const codingAgentTutorial = tutorialSeries.find((t) => t.slug === 'coding-agent')!;

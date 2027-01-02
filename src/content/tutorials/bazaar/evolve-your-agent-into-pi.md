@@ -1,16 +1,16 @@
 ---
 title: Evolve your coding agent into Pi on OpenRouter
 description: >-
-  Take the 247-line Python coding agent from Craftsman 1, point it at OpenRouter,
+  Take the 263-line Python coding agent from the Craftsman lessons, run it on OpenRouter,
   then install the Pi harness and map every piece — tools, AGENTS.md, a real
   permission extension, and headless print mode.
 pubDate: 2026-12-29
 order: 8
 ---
 
-**TL;DR:** Your [Craftsman · 1](/tutorials/coding-agent/) `agent.py` is already the core of a coding agent: a model, a tool loop, and a few tools. [Pi](https://pi.dev) is that same loop with a small, MIT-licensed harness around it — terminal UI, OpenRouter and dozens of other providers, `AGENTS.md`, extensions, and a print mode for scripts. In this lesson you point your Python agent at OpenRouter, install Pi **1.12.0**, run the same small task, port your system rules into `AGENTS.md`, load a real confirm-before-bash extension, and finish with a headless `-p` command.
+**TL;DR:** Your [Craftsman](/tutorials/coding-agent/) `agent.py` is already the core of a coding agent: a model, a tool loop, and a few tools. [Pi](https://pi.dev) is that same loop with a small, MIT-licensed harness around it — terminal UI, OpenRouter and dozens of other providers, `AGENTS.md`, extensions, and a print mode for scripts. In this lesson you run your Python agent on OpenRouter, install Pi **1.12.0**, run the same small task, port your system rules into `AGENTS.md`, load a real confirm-before-bash extension, and finish with a headless `-p` command.
 
-You'll need Node.js **22.19+** (this VM ran `v22.24.0`), the finished `agent.py` from Craftsman 1 (or the download zip), and an [OpenRouter](https://openrouter.ai/) key from [Journeyman · 5](/tutorials/openrouter/). Work in a throwaway folder. Pi's `bash` tool runs real shell commands with your user permissions.
+You'll need Node.js **22.19+** (this VM ran `v22.24.0`), the finished `agent.py` from [Craftsman · 8](/tutorials/coding-agent-polish/) (or the download zip), and an [OpenRouter](https://openrouter.ai/) key from [Journeyman · 5](/tutorials/openrouter/). Work in a throwaway folder. Pi's `bash` tool runs real shell commands with your user permissions.
 
 > **Side note: what we verified live.** Pi `@earendil-works/pi-coding-agent@1.12.0` installed with `npm install -g --ignore-scripts`. `pi --version` printed `1.12.0`. `pi --help` documents `--print`/`-p`, `--model`, `--tools`, `--extension`/`-e`, `--approve`, and `OPENROUTER_API_KEY`. OpenRouter model slugs `google/gemma-4-31b-it:free`, `qwen/qwen3.5-9b`, `openai/gpt-4.1-mini`, and `anthropic/claude-sonnet-5.6` were confirmed against `https://openrouter.ai/api/v1/models`. This environment had **no** OpenRouter key, so full agent transcripts were not run; startup paths were exercised through the auth check and a 401 from OpenRouter with a fake key. Where the tutorial shows sample output, it is labeled as illustrative.
 
@@ -18,7 +18,7 @@ You'll need Node.js **22.19+** (this VM ran `v22.24.0`), the finished `agent.py`
 
 ## Why Pi, after you already built an agent
 
-Architecturally, Craftsman 1's 247-line chat + tools + loop is the same engine behind production harnesses. [HarnessTax](https://arxiv.org/abs/2612.05657) (UC Berkeley, December 2026) compared Claude Code, Codex, and Pi on the same models: for a fixed model, success rates rarely differed much, but cost did — Pi's four-tool harness sat on the cost-success Pareto frontier on every benchmark they ran. You do not need that paper to finish this lesson; it is the research backdrop for "minimal harness, same loop."
+Architecturally, the Craftsman agent's 263-line chat + tools + loop is the same engine behind production harnesses. [HarnessTax](https://arxiv.org/abs/2612.05657) (UC Berkeley, December 2026) compared Claude Code, Codex, and Pi on the same models: for a fixed model, success rates rarely differed much, but cost did — Pi's four-tool harness sat on the cost-success Pareto frontier on every benchmark they ran. You do not need that paper to finish this lesson; it is the research backdrop for "minimal harness, same loop."
 
 Pi itself started as Mario Zechner's `badlogic/pi-mono`, was acquired by [Earendil](https://earendil.com/posts/announcing-pi-and-lefos/) in April 2026, and now ships as `@earendil-works/pi-coding-agent` from [pi.dev](https://pi.dev). The older npm name `@mariozechner/pi-coding-agent` is deprecated ("please use `@earendil-works/pi-coding-agent` instead"). License: MIT. Default tools: `read`, `bash`, `edit`, `write`. Optional read-only helpers `grep`, `find`, and `ls` stay off until you allowlist them. Pi deliberately skips built-in sub-agents and plan mode — you add what you want with extensions and packages.
 
@@ -36,33 +36,13 @@ Map your Python agent onto Pi:
 
 ---
 
-## 1. Point your Python agent at OpenRouter
+## 1. Run your Python agent on OpenRouter
 
-Same contract as [Journeyman · 5](/tutorials/openrouter/): OpenAI-compatible `/v1`, one Bearer key, model is a string. Your Craftsman 1 agent already uses the OpenAI Python client:
-
-```python
-client = OpenAI()
-MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
-```
-
-Swap the client (keep every tool and the loop unchanged):
-
-```python
-# agent.py — near the top, replace client = OpenAI()
-client = OpenAI(
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.environ["OPENROUTER_API_KEY"],
-)
-MODEL = os.environ.get("OPENAI_MODEL", "qwen/qwen3.5-9b")
-```
-
-Or set env vars the SDK already reads, matching Craftsman 1 Chapter 10:
+Same contract as [Journeyman · 5](/tutorials/openrouter/): OpenAI-compatible `/v1`, one Bearer key, model is a string. Your agent already switches to OpenRouter when `OPENROUTER_API_KEY` is set, as [Craftsman · 1](/tutorials/coding-agent/) set it up, so every tool and the loop stay unchanged:
 
 ```bash
 export OPENROUTER_API_KEY="sk-or-..."   # your real key; keep it out of git
-export OPENAI_BASE_URL="https://openrouter.ai/api/v1"
-export OPENAI_API_KEY="$OPENROUTER_API_KEY"
-export OPENAI_MODEL="qwen/qwen3.5-9b"   # or google/gemma-4-31b-it:free
+export OPENROUTER_MODEL="qwen/qwen3.5-9b"   # or google/gemma-4-31b-it:free
 cd /path/to/coding-agent   # folder that holds agent.py
 python agent.py
 ```
@@ -202,7 +182,7 @@ pi -e ./confirm-bash.ts --model openrouter/qwen/qwen3.5-9b
 
 Ask Pi to `rm -rf workspace` (in this throwaway folder only). You should get a Yes/No prompt in the TUI; choose **No** and confirm the command did not run. In `-p` mode there is no UI, so the same extension blocks by default — that matches the official example's `!ctx.hasUI` branch.
 
-This is the Craftsman 1 `[y/N]` idea moved into Pi's extension API (`pi.on("tool_call", …)` → `{ block: true }`), not a built-in Pi setting.
+This is the `[y/N]` idea from [Craftsman · 7](/tutorials/coding-agent-safety/) moved into Pi's extension API (`pi.on("tool_call", …)` → `{ block: true }`), not a built-in Pi setting.
 
 ---
 

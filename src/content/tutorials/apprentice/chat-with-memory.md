@@ -21,9 +21,9 @@ Chatbots seem to remember what you said earlier. The model doesn't: as [Tutorial
 
 ## 2. The chatbot
 
-Save this as `chatbot.py` in your `syntax-lost` folder, and run it with `python chatbot.py` in a second terminal while `llama-server` keeps running in the first:
+Paste this to create `chatbot.py` in your `syntax-lost` folder, then run it with `python chatbot.py` in a second terminal while `llama-server` keeps running in the first. The file name sits above the code next to a **Copy as command** button: click it, paste into this terminal, and press Enter, and the file appears. Typing the code yourself works just as well, and it's the surest way to learn each line.
 
-```python
+```python file=chatbot.py
 import json, sys, urllib.request
 
 URL = "http://localhost:8080/v1/chat/completions"   # the llama-server from Tutorial 6

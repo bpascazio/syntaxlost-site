@@ -852,6 +852,12 @@ if (!tutorial4.includes('/tutorials/build-a-chatgpt-style-assistant/')) {
   fail('Apprentice Tutorial 4 missing ChatGPT-style assistant Next link');
 }
 if (!tutorial4.includes('essay-copy.js')) fail('Apprentice Tutorial 4 missing copy script');
+if (!tutorial4.includes('data-file="chatbot.py"')) {
+  fail('Apprentice Tutorial 4 missing data-file tag on chatbot.py block');
+}
+if (!tutorial4.includes('Copy as command')) {
+  fail('Apprentice Tutorial 4 missing Copy as command explanation');
+}
 if (!tutorial6.includes('Journeyman · 5')) fail('Journeyman Tutorial 5 missing tier badge');
 if (tutorial6.includes('Coming soon')) fail('Journeyman Tutorial 5 should be live, not coming soon');
 if (tutorial6.includes('This tutorial is on the way')) fail('Journeyman Tutorial 5 still has placeholder copy');

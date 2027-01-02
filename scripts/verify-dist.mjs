@@ -270,6 +270,12 @@ if (!principles.includes('principle-dialog-weights')) fail('first principles mis
 if (!principles.includes('Most of the work a model does is matrix multiplication')) {
   fail('first principles missing Weights deep dive');
 }
+if (!principles.includes('prompt injection')) fail('first principles missing prompt injection on Tool use');
+if (!principles.includes('context hygiene')) fail('first principles missing context hygiene on Agent');
+if (!principles.includes('Cloud agent')) fail('first principles missing Cloud agent on Agent');
+if (!principles.includes('Give the coding agent skills')) fail('first principles missing skill on Agent harness');
+if (!principles.includes('principle-dialog-mcp')) fail('first principles missing MCP dialog');
+if (!principles.includes('Model Context Protocol')) fail('first principles missing MCP deep dive');
 if (!principles.includes('principle-dialog-agent')) fail('first principles missing Agent dialog');
 if (!principles.includes('Simon Willison')) fail('first principles missing Agent deep dive');
 if (!principles.includes('The real test is who decides the next step')) {

@@ -11,7 +11,12 @@ export type Principle = {
   deepDive?: PrincipleDeepDive;
 };
 
-/** Essential AI vocabulary cards. Add new entries here to grow the section. */
+/**
+ * Essential AI vocabulary cards.
+ * Order is the words a reader needs first: the model and how you talk to it,
+ * then tools and agents, then the machinery underneath.
+ * Add new entries in that same rank, not at the end by default.
+ */
 export const firstPrinciples: Principle[] = [
   {
     term: 'Model',
@@ -32,63 +37,20 @@ export const firstPrinciples: Principle[] = [
     },
   },
   {
-    term: 'Transformer',
-    slug: 'transformer',
-    definition:
-      'The neural network architecture behind modern AI that looks at all parts of an input together to see how words relate.',
-    deepDive: {
-      body: 'The neural network architecture behind modern AI, introduced in the 2017 paper "Attention Is All You Need." Earlier models read text one token at a time and had to squeeze everything they\'d read into a small summary, so they lost track of details in long passages. The Transformer looks at the whole input at once and lets every token relate directly to every other token, using Attention. Because it processes everything in parallel, it runs efficiently on GPUs and can be trained on huge amounts of text, which is what made today\'s large models possible.',
-    },
-  },
-  {
-    term: 'Weights',
-    slug: 'weights',
-    definition:
-      'The billions of numbers inside a model, tuned during training, that store what it has learned.',
-    deepDive: {
-      body: 'The billions of numbers inside a model, tuned during training, that store what it has learned. Each weight is one number, and they\'re arranged into large matrices. As text moves through the model, each layer multiplies it by these matrices and passes the result on to the next layer. Most of the work a model does is matrix multiplication.',
-    },
-  },
-  {
-    term: 'Training',
-    slug: 'training',
-    definition:
-      'Tuning the weights on examples so the model\'s next guess is less wrong.',
-    deepDive: {
-      body: 'Training is how a model gets its Weights. Show it a huge amount of text and ask it, at every step, to guess the next Token. Each wrong guess nudges the weights so that token would have been a little more likely. Repeat this across billions of examples and the weights settle into whatever made those guesses better. The model does not keep the text as a library it can look up. It keeps a compressed habit of what tends to come next. The same guess later, with the weights left alone, is Inference.',
-    },
-  },
-  {
-    term: 'Post-training',
-    slug: 'post-training',
-    definition:
-      'A second round of training that turns a text predictor into a model that follows instructions.',
-    deepDive: {
-      body: 'A model that has only finished Training will continue whatever text you give it, in the style of what it read. Post-training is a further pass that teaches it to answer a person. It practices on examples of instructions paired with helpful replies, then gets steered toward the replies people preferred. After that, the same Transformer follows directions instead of merely finishing your sentence. You will see this called instruction tuning, RLHF, or alignment. Those names are different recipes for this second pass.',
-    },
-  },
-  {
     term: 'Tokens',
     slug: 'tokens',
     definition:
       'The small chunks of text (words or word pieces) that a model actually reads and writes.',
   },
   {
-    term: 'Embeddings',
-    slug: 'embeddings',
-    definition:
-      'Lists of numbers representing meaning, so related concepts sit close together mathematically.',
-  },
-  {
-    term: 'Attention',
-    slug: 'attention',
-    definition:
-      'The mechanism inside a Transformer that decides which words in the input matter most for the current step.',
-  },
-  {
     term: 'Context window',
     slug: 'context-window',
     definition: 'The maximum amount of text a model can hold in view at one time.',
+  },
+  {
+    term: 'Prompt',
+    slug: 'prompt',
+    definition: 'The input text and instructions you give a model to steer its output.',
   },
   {
     term: 'Inference',
@@ -105,26 +67,35 @@ export const firstPrinciples: Principle[] = [
     },
   },
   {
-    term: 'Prompt',
-    slug: 'prompt',
-    definition: 'The input text and instructions you give a model to steer its output.',
-  },
-  {
     term: 'Tool use',
     slug: 'tool-use',
     definition:
       'Giving a model a way to call a program, then read the result back as text.',
     deepDive: {
-      body: 'A model can only write tokens. Tool use is how it reaches anything else. The program calling the model offers a set of tools, such as search, reading a file, or running code. The model writes a request for one of them. The program runs that tool and pastes the result back into the Context window as ordinary text, and the model continues from there. It never runs the tool itself. An Agent is this pattern repeated in a loop, with the model deciding which tool comes next.',
+      body: 'A model can only write tokens. Tool use is how it reaches anything else. The program calling the model offers a set of tools, such as search, reading a file, or running code. The model writes a request for one of them. The program runs that tool and pastes the result back into the Context window as ordinary text, and the model continues from there. It never runs the tool itself. An Agent is this pattern repeated in a loop, with the model deciding which tool comes next. MCP is one open way for a separate program to offer those tools. Text that comes back from a tool is ordinary text, so a web page or a file can carry instructions of its own. That is prompt injection. The program calling the model still decides whether to run the next request.',
     },
   },
   {
-    term: 'Agent harness',
-    slug: 'agent-harness',
+    term: 'MCP',
+    slug: 'mcp',
     definition:
-      'The software around a model: the prompt, the tools, and the loop that calls inference again.',
+      'An open protocol for listing and calling tools, so one set of tools works in any model app.',
     deepDive: {
-      body: 'On Syntax Lost, an Agent harness is the software wrapped around a model. It holds the prompt, the tools, and the loop: call Inference, run what the model asked for, call Inference again. Before AI, a harness meant a test harness, the rig that drives software through fixed checks. Agent builders now use the same word for this kit. Anthropic calls the Claude Agent SDK a harness. LangChain uses harness that way too, and runtime for the engine underneath, such as LangGraph. The longer explanation is <a href="/articles/harness-or-runtime/">Harness or Runtime?</a>',
+      body: 'MCP is the Model Context Protocol, an open way to do Tool use across programs. A server offers tools, readable data, and prompt templates. A client, such as a coding app or the assistant in the tutorials, asks what is available and calls what it needs. They speak ordinary JSON-RPC, over a local process or over HTTP. The model still only writes tokens. The program around it turns a tool request into a call, then pastes the result back into the Context window as text. Write the server once and any client that speaks the protocol can plug it in. The hands-on versions are <a href="/tutorials/build-an-mcp-server/">Build your own MCP server</a> and <a href="/tutorials/plug-into-external-mcp-servers/">Plug into external MCP servers</a>.',
+      bullets: [
+        {
+          lead: 'Tools',
+          text: 'functions the model may call, such as search or reading a file. This is Tool use, with a standard way to discover and run them.',
+        },
+        {
+          lead: 'Resources',
+          text: 'data the application can read, addressed by a URI, such as a note or a file the client already knows how to open.',
+        },
+        {
+          lead: 'Prompts',
+          text: 'named message templates a person chooses from a menu.',
+        },
+      ],
     },
   },
   {
@@ -155,8 +126,73 @@ export const firstPrinciples: Principle[] = [
           lead: 'The older, broader meaning',
           text: 'the classic AI textbook by Russell and Norvig calls an agent anything that perceives its surroundings and acts on them, which even includes a thermostat. Today\'s "AI agent" is the narrower, model-driven version.',
         },
+        {
+          lead: 'Subagent',
+          text: 'an agent the parent starts for one job, with its own Context window and a smaller set of tools. Search hits and wrong turns stay in that window, and the parent reads back a short result. That split is context hygiene: the parent window stays on the original task. It is also a security boundary. The subagent sees the task it was given, and it can call only the tools that job needs.',
+        },
+        {
+          lead: 'Cloud agent',
+          text: 'the same loop on a remote machine, in its own sandbox. People also call this a background agent. It keeps working after you close the editor, then leaves something to review, such as a branch or a pull request. The picture from the end of 2026 is in <a href="/articles/agent-assisted-development-in-2027/">Agent-Assisted Development in 2027</a>.',
+        },
       ],
     },
+  },
+  {
+    term: 'Agent harness',
+    slug: 'agent-harness',
+    definition:
+      'The software around a model: the prompt, the tools, and the loop that calls inference again.',
+    deepDive: {
+      body: 'On Syntax Lost, an Agent harness is the software wrapped around a model. It holds the prompt, the tools, and the loop: call Inference, run what the model asked for, call Inference again. Before AI, a harness meant a test harness, the rig that drives software through fixed checks. Agent builders now use the same word for this kit. Anthropic calls the Claude Agent SDK a harness. LangChain uses harness that way too, and runtime for the engine underneath, such as LangGraph. A skill is a folder of instructions the harness keeps on disk and loads only when the task matches, so the prompt stays small. The lesson is <a href="/tutorials/agent-skills/">Give the coding agent skills</a>. The longer explanation of the word itself is <a href="/articles/harness-or-runtime/">Harness or Runtime?</a>',
+    },
+  },
+  {
+    term: 'Training',
+    slug: 'training',
+    definition:
+      'Tuning the weights on examples so the model\'s next guess is less wrong.',
+    deepDive: {
+      body: 'Training is how a model gets its Weights. Show it a huge amount of text and ask it, at every step, to guess the next Token. Each wrong guess nudges the weights so that token would have been a little more likely. Repeat this across billions of examples and the weights settle into whatever made those guesses better. The model does not keep the text as a library it can look up. It keeps a compressed habit of what tends to come next. The same guess later, with the weights left alone, is Inference.',
+    },
+  },
+  {
+    term: 'Weights',
+    slug: 'weights',
+    definition:
+      'The billions of numbers inside a model, tuned during training, that store what it has learned.',
+    deepDive: {
+      body: 'The billions of numbers inside a model, tuned during training, that store what it has learned. Each weight is one number, and they\'re arranged into large matrices. As text moves through the model, each layer multiplies it by these matrices and passes the result on to the next layer. Most of the work a model does is matrix multiplication.',
+    },
+  },
+  {
+    term: 'Post-training',
+    slug: 'post-training',
+    definition:
+      'A second round of training that turns a text predictor into a model that follows instructions.',
+    deepDive: {
+      body: 'A model that has only finished Training will continue whatever text you give it, in the style of what it read. Post-training is a further pass that teaches it to answer a person. It practices on examples of instructions paired with helpful replies, then gets steered toward the replies people preferred. After that, the same Transformer follows directions instead of merely finishing your sentence. You will see this called instruction tuning, RLHF, or alignment. Those names are different recipes for this second pass.',
+    },
+  },
+  {
+    term: 'Transformer',
+    slug: 'transformer',
+    definition:
+      'The neural network architecture behind modern AI that looks at all parts of an input together to see how words relate.',
+    deepDive: {
+      body: 'The neural network architecture behind modern AI, introduced in the 2017 paper "Attention Is All You Need." Earlier models read text one token at a time and had to squeeze everything they\'d read into a small summary, so they lost track of details in long passages. The Transformer looks at the whole input at once and lets every token relate directly to every other token, using Attention. Because it processes everything in parallel, it runs efficiently on GPUs and can be trained on huge amounts of text, which is what made today\'s large models possible.',
+    },
+  },
+  {
+    term: 'Attention',
+    slug: 'attention',
+    definition:
+      'The mechanism inside a Transformer that decides which words in the input matter most for the current step.',
+  },
+  {
+    term: 'Embeddings',
+    slug: 'embeddings',
+    definition:
+      'Lists of numbers representing meaning, so related concepts sit close together mathematically.',
   },
 ];
 
@@ -167,6 +203,7 @@ const CONCEPT_NAMES = [
   'Transformer',
   'Tool use',
   'Agent harness',
+  'MCP',
   'Attention',
   'Inference',
   'Training',

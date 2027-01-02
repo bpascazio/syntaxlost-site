@@ -45,7 +45,7 @@ export const tutorialTiers: TutorialTier[] = [
     id: 'craftsman',
     label: 'Craftsman',
     description:
-      'Build a coding agent in Python, one step at a time: a first call, a chat, tools, the agent loop, running code, safety, and polish. Then reasoning, context, and sharper edits.',
+      'Build a coding agent in Python, one step at a time: a first call, a chat, tools, the agent loop, running code, safety, and polish.',
   },
   {
     id: 'master',
@@ -320,39 +320,6 @@ export const tutorialSeries: TutorialSeriesItem[] = [
     href: '/tutorials/coding-agent-projects/',
     status: 'live',
     meta: ['Craftsman', 'Projects'],
-  },
-  {
-    tier: 'craftsman',
-    order: 10,
-    slug: 'reasoning-models-and-thinking-time',
-    title: 'Reasoning models and thinking time',
-    description:
-      'See how models “think” step by step before answering, and when giving a model extra thinking time actually helps with tricky bugs.',
-    href: '/tutorials/reasoning-models-and-thinking-time/',
-    status: 'coming-soon',
-    meta: ['Craftsman', 'Reasoning'],
-  },
-  {
-    tier: 'craftsman',
-    order: 11,
-    slug: 'managing-context-and-prompt-caching',
-    title: 'Managing context and prompt caching',
-    description:
-      'Keep long coding sessions fast, cheap, and focused by reusing prompt prefixes, trimming noisy tool output, and loading project rules only when needed.',
-    href: '/tutorials/managing-context-and-prompt-caching/',
-    status: 'coming-soon',
-    meta: ['Craftsman', 'Context', 'Caching'],
-  },
-  {
-    tier: 'craftsman',
-    order: 12,
-    slug: 'smarter-code-editing-and-navigation',
-    title: 'Smarter code editing and navigation',
-    description:
-      'Teach your coding agent to make small, exact edits instead of rewriting whole files, and to jump around a codebase the way an IDE does.',
-    href: '/tutorials/smarter-code-editing-and-navigation/',
-    status: 'coming-soon',
-    meta: ['Craftsman', 'Diffs', 'LSP'],
   },
   {
     tier: 'master',

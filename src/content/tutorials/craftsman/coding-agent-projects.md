@@ -193,6 +193,6 @@ Architecturally, this 263-line chat, tools, and loop is the same core engine beh
 - **MCP and external tools.** Plug in the MCP client from [Journeyman · Tutorial 4](/tutorials/plug-into-external-mcp-servers/), so the agent can pull in live docs, issues, or pull requests next to the local code.
 - **Terminal polish.** Stream replies, show colored diffs before applying edits, and let you interrupt or steer a run without killing the session.
 
-The rest of the Craftsman, Master, and Industrial Revolution lessons on this site pick up those harness pieces one at a time. [The Bazaar · Tutorial 9](/tutorials/evolve-your-agent-into-pi/) maps every piece of your `agent.py` onto Pi, an open-source harness, if you want to see the whole thing at once.
+The Master and Industrial Revolution lessons on this site pick up some of those harness pieces. [The Bazaar · Tutorial 9](/tutorials/evolve-your-agent-into-pi/) maps every piece of your `agent.py` onto Pi, an open-source harness, if you want to see the whole thing at once.
 
 Next: [Master · Tutorial 2](/tutorials/agent-skills/) — teach this agent skills, in the open Agent Skills format.

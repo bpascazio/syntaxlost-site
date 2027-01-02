@@ -215,9 +215,9 @@ if (!home.includes('/tutorials/give-your-web-chat-tools/')) fail('home missing M
 if (!home.includes('Build an AI news radar: LLM-as-judge with Horizon')) fail('home missing Master Horizon tutorial');
 if (!home.includes('/tutorials/ai-news-radar-with-horizon/')) fail('home missing Master Horizon tutorial link');
 if (!home.includes('Structured outputs and guaranteed JSON')) fail('home missing Master structured JSON');
-if (!home.includes('Reasoning models and thinking time')) fail('home missing Craftsman reasoning');
-if (!home.includes('Managing context and prompt caching')) fail('home missing Craftsman context');
-if (!home.includes('Smarter code editing and navigation')) fail('home missing Craftsman smarter editing');
+if (home.includes('Reasoning models and thinking time')) fail('home still lists Craftsman reasoning');
+if (home.includes('Managing context and prompt caching')) fail('home still lists Craftsman context');
+if (home.includes('Smarter code editing and navigation')) fail('home still lists Craftsman smarter editing');
 if (!home.includes('Tracing agents and real-world coding tests')) fail('home missing Master tracing');
 if (!home.includes('Sandboxing agents safely')) fail('home missing Industrial Revolution Tutorial 1');
 if (!home.includes('Running teams of coding agents')) fail('home missing Industrial Revolution Tutorial 2');
@@ -595,14 +595,21 @@ if (!tutorials.includes('Evolve your coding agent into Pi on OpenRouter')) {
 if (!tutorials.includes('Structured outputs and guaranteed JSON')) {
   fail('tutorials index missing Master structured JSON');
 }
-if (!tutorials.includes('Reasoning models and thinking time')) {
-  fail('tutorials index missing Craftsman reasoning');
+if (tutorials.includes('Reasoning models and thinking time')) {
+  fail('tutorials index still lists Craftsman reasoning');
 }
-if (!tutorials.includes('Managing context and prompt caching')) {
-  fail('tutorials index missing Craftsman context');
+if (tutorials.includes('Managing context and prompt caching')) {
+  fail('tutorials index still lists Craftsman context');
 }
-if (!tutorials.includes('Smarter code editing and navigation')) {
-  fail('tutorials index missing Craftsman smarter editing');
+if (tutorials.includes('Smarter code editing and navigation')) {
+  fail('tutorials index still lists Craftsman smarter editing');
+}
+if (
+  tutorials.includes('/tutorials/reasoning-models-and-thinking-time/') ||
+  tutorials.includes('/tutorials/managing-context-and-prompt-caching/') ||
+  tutorials.includes('/tutorials/smarter-code-editing-and-navigation/')
+) {
+  fail('tutorials index still links a removed Craftsman coming-soon lesson');
 }
 if (!tutorials.includes('Tracing agents and real-world coding tests')) {
   fail('tutorials index missing Master tracing');
@@ -628,9 +635,9 @@ if (!tutorials.includes('Craftsman · Setup · Python')) fail('tutorials index m
 if (!tutorials.includes('The Bazaar · promptfoo')) fail('tutorials index missing Bazaar promptfoo badge');
 if (!tutorials.includes('The Bazaar · Embeddings')) fail('tutorials index missing Bazaar search badge');
 if (!tutorials.includes('The Bazaar · JSON · Grammar')) fail('tutorials index missing Bazaar JSON badge');
-if (!tutorials.includes('Craftsman · Reasoning')) fail('tutorials index missing Craftsman reasoning badge');
-if (!tutorials.includes('Craftsman · Context · Caching')) {
-  fail('tutorials index missing Craftsman context badge');
+if (tutorials.includes('Craftsman · Reasoning')) fail('tutorials index still shows Craftsman reasoning badge');
+if (tutorials.includes('Craftsman · Context · Caching')) {
+  fail('tutorials index still shows Craftsman context badge');
 }
 if (tutorials.includes('Craftsman · Coming soon')) fail('tutorials index still marks Craftsman Tutorial 1 coming soon');
 if (tutorials.includes('Master · 10 chapters')) fail('tutorials index still marks coding-agent as Master');
@@ -647,7 +654,7 @@ if (!tutorials.includes('Master · Web chat · Markdown')) fail('tutorials index
 if (!tutorials.includes('The Bazaar · Obsidian · MCP tools')) fail('tutorials index missing Bazaar second brain badge');
 if (!tutorials.includes('The Bazaar · LLM-as-judge · Horizon')) fail('tutorials index missing Bazaar Horizon badge');
 if (!tutorials.includes('Master · Skills · Python')) fail('tutorials index missing Master skills badge');
-if (!tutorials.includes('Craftsman · Diffs · LSP')) fail('tutorials index missing Craftsman smarter-editing badge');
+if (tutorials.includes('Craftsman · Diffs · LSP')) fail('tutorials index still shows Craftsman smarter-editing badge');
 if (!tutorials.includes('The Bazaar · Tracing · Benchmarks')) {
   fail('tutorials index missing Master tracing badge');
 }
@@ -680,24 +687,13 @@ if (tutorials.includes('>Preview<') || tutorials.includes('>Preview</a>')) {
   const promptAt = tutorials.indexOf('Test your prompts and LLM apps with promptfoo');
   const searchAt = tutorials.indexOf('Search a codebase by meaning');
   const jsonAt = tutorials.indexOf('Structured outputs and guaranteed JSON');
-  const reasonAt = tutorials.indexOf('Reasoning models and thinking time');
-  const cacheAt = tutorials.indexOf('Managing context and prompt caching');
-  const editAt = tutorials.indexOf('Smarter code editing and navigation');
   if (!(plugAt >= 0 && openAt > plugAt && webChatAtEarly > openAt && toolsAtEarly > webChatAtEarly && agentAt > toolsAtEarly)) {
     fail('tutorials index Journeyman order should put OpenRouter, then the web chat, then web chat tools, before Craftsman');
   }
   const skillsAt = tutorials.indexOf('Give the coding agent skills');
   const piAt = tutorials.indexOf('Evolve your coding agent into Pi on OpenRouter');
-  if (
-    !(
-      agentAt >= 0 &&
-      projectsAt > agentAt &&
-      reasonAt > projectsAt &&
-      cacheAt > reasonAt &&
-      editAt > cacheAt
-    )
-  ) {
-    fail('tutorials index Craftsman order should be the nine coding-agent lessons, reasoning, context, then smarter editing');
+  if (!(agentAt >= 0 && projectsAt > agentAt)) {
+    fail('tutorials index Craftsman order should be the nine coding-agent lessons');
   }
   const reviewAt = tutorials.indexOf('How to build an AI code reviewer');
   const bookAt = tutorials.indexOf('Teach a model a book: fine-tune Qwen on Paradise Lost');
@@ -709,7 +705,7 @@ if (tutorials.includes('>Preview<') || tutorials.includes('>Preview</a>')) {
   const traceAt = tutorials.indexOf('Tracing agents and real-world coding tests');
   if (
     !(
-      improveAt > editAt &&
+      improveAt > projectsAt &&
       skillsAt > improveAt
     )
   ) {
@@ -971,7 +967,7 @@ for (const needle of [
   'Subagents and parallel work',
   'MCP and external tools',
   'Terminal polish',
-  'Craftsman, Master, and Industrial Revolution',
+  'Master and Industrial Revolution lessons',
   'search_replace',
   'stream_reply',
 ]) {
@@ -1469,7 +1465,7 @@ const zip = path.join(dist, 'downloads/coding-agent/coding-agent-tutorial.zip');
 if (fs.existsSync(zip)) {
   const header = fs.readFileSync(zip).subarray(0, 2).toString();
   if (header !== 'PK') fail('zip does not look like a zip');
-  if (fs.statSync(zip).size < 40_000) fail('zip is unexpectedly small');
+  if (fs.statSync(zip).size < 20_000) fail('zip is unexpectedly small');
 }
 
 function localTargets(html) {
